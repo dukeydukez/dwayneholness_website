@@ -32,10 +32,10 @@ export type Era = {
 
 export const ERAS: Era[] = [
   { id: "origins", from: 1988, to: 2006, name: "Origins", short: "Origins", sub: "Kingston to Jane and Finch", hue: "#D98E3C" },
-  { id: "hustle", from: 2007, to: 2012, name: "The Hustle Years", short: "Hustle", sub: "School, sets, first ventures", hue: "#C64F6D" },
+  { id: "hustle", from: 2007, to: 2012, name: "The Hustle Years", short: "Hustle", sub: "School, sets, first ventures", hue: "#D45F7C" },
   { id: "corex", from: 2013, to: 2016, name: "Corex Begins", short: "Corex", sub: "FEVA TV, incorporation, Africa", hue: "#F37920" },
   { id: "scaling", from: 2017, to: 2018, name: "Scaling", short: "Scaling", sub: "Stages, series, a daily practice", hue: "#3E9E8F" },
-  { id: "legacy", from: 2019, to: 2022, name: "Loss and Legacy", short: "Legacy", sub: "Hodan, the LCBO, the CBC debut", hue: "#6E63B8" },
+  { id: "legacy", from: 2019, to: 2022, name: "Loss and Legacy", short: "Legacy", sub: "Hodan, the LCBO, the CBC debut", hue: "#8A80D0" },
   { id: "factory", from: 2023, to: 2026, name: "The Factory", short: "Factory", sub: "Systems, the book, Jamaica", hue: "#C9A84C" },
 ];
 

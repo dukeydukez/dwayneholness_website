@@ -16,7 +16,7 @@
 }
 .cue:nth-child(2) { margin-left: 12vw; }
 .cue:nth-child(3) { margin-left: 4vw; }
-.cue__text .w { opacity: 0.14; transition: opacity 0.25s linear; }
+.cue__text .w { opacity: 0.4; transition: opacity 0.25s linear; }
 .cue__text .w.on { opacity: 1; }
 .vo__meta {
   display: flex; flex-wrap: wrap; gap: 12px 56px;
