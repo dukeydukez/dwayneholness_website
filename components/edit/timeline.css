@@ -1,0 +1,77 @@
+/* Timeline nav (bottom bar). Animate transform/opacity/filter/clip-path only. */
+.timeline {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 70; height: var(--tl-h);
+  display: grid; grid-template-columns: 150px 1fr 150px; align-items: stretch;
+  /* opaque bar: red small text is 4.66:1 on #050505; any translucency over the light band drops it below AA */
+  background: var(--bar);
+  border-top: 1px solid var(--line);
+}
+.timeline .mono { font-family: var(--f-mono); letter-spacing: 0.01em; }
+.timeline__tc { display: flex; align-items: center; padding-left: 20px; }
+.timeline__tc span { font-size: 15px; color: var(--red); font-weight: 500; font-variant-numeric: tabular-nums; }
+.timeline__meta {
+  display: flex; align-items: center; justify-content: flex-end; gap: 12px;
+  padding-right: 20px; color: var(--paper-dim); font-size: 11px;
+}
+.timeline__track { position: relative; margin: 0 4px; cursor: ew-resize; touch-action: pan-y; }
+.timeline__ruler {
+  position: absolute; left: 0; right: 0; top: 0; height: 16px;
+  background:
+    repeating-linear-gradient(90deg, rgba(236, 229, 214, 0.32) 0 1px, transparent 1px 80px) 0 0 / 100% 10px no-repeat,
+    repeating-linear-gradient(90deg, rgba(236, 229, 214, 0.15) 0 1px, transparent 1px 16px) 0 0 / 100% 5px no-repeat;
+}
+.timeline__clips { position: absolute; left: 0; right: 0; top: 20px; bottom: 9px; }
+
+.tclip {
+  position: absolute; top: 0; bottom: 0; padding: 0 8px; border: 0; margin: 0;
+  display: flex; align-items: center; overflow: hidden; white-space: nowrap;
+  background: #23221f; color: var(--paper-dim); cursor: pointer;
+  font: 500 11px/1 var(--f-mono); text-align: left;
+  border-left: 1px solid #0a0a09; border-right: 1px solid #0a0a09;
+}
+.tclip::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: #4a463f;
+}
+.tclip:hover { background: #34322d; color: var(--paper); }
+.tclip:focus-visible { background: #34322d; color: var(--paper); outline: 2px solid var(--paper); outline-offset: -2px; }
+.tclip:active { background: #3e3b35; }
+.tclip.is-active { background: #3a2a26; color: var(--paper); }
+.tclip.is-active::before { background: var(--red); }
+
+.playhead {
+  position: absolute; top: 0; bottom: 0; left: 0; width: 1px; background: var(--red);
+  pointer-events: none; will-change: transform; z-index: 3;
+}
+.playhead i {
+  position: absolute; top: 0; left: -5px; width: 11px; height: 12px; background: var(--red);
+  clip-path: polygon(0 0, 100% 0, 100% 55%, 50% 100%, 0 55%);
+  transition: transform 0.2s var(--ease);
+}
+.timeline__track.is-scrubbing, .timeline__track.is-scrubbing .tclip { cursor: grabbing; }
+.timeline__track.is-scrubbing .playhead i { transform: scale(1.25); }
+
+.timeline__keys { display: inline-flex; align-items: center; gap: 4px; }
+.timeline__keys kbd {
+  display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 4px;
+  font: 500 11px/1 var(--f-mono); color: var(--paper); background: #23221f; border: 1px solid #34322d;
+}
+.timeline__shuttle { color: var(--red); font-weight: 500; }
+.timeline__shuttle:empty { display: none; }
+.timeline.is-shuttling .timeline__keys { display: none; }
+
+@media (pointer: coarse) {
+  .timeline__keys { display: none; }
+}
+
+@media (max-width: 760px) {
+  .timeline { grid-template-columns: 104px 1fr; }
+  .timeline__tc { padding-left: 12px; }
+  .timeline__tc span { font-size: 12px; }
+  .timeline__meta { display: none; }
+  .tclip { font-size: 0; padding: 0; }
+  .tclip.is-active { font-size: 11px; padding: 0 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .playhead i { transition: none; }
+}
