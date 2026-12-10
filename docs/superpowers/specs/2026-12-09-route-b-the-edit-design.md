@@ -141,3 +141,23 @@ Only these. Anything else needs Dwayne's sign-off first.
 
 - Inner pages: re-skin the whole site now (option b). The HUD gets the "Index" menu so no page is orphaned. The timeline nav, J/K/L and Lenis stay on the homepage only *(my call: article pages need normal scrolling)*.
 - Newsletter popup and floating discovery chat: dropped. The free-resource section goes with the old homepage.
+
+## 13. The idea underneath (written December 10, 2026, after the build)
+
+This section was written after the site was built, at the Design Office's request, and approved by Dwayne on December 10, 2026. It names the truth the build was already reaching for. It is not the original thinking, and it should not be presented as if it were.
+
+**Insight chain**
+1. Founders who come to Dwayne say they need "content" or "a video". Why?
+2. Because they assume what's missing is material: more footage, more posts, more to show. Why does that feel true?
+3. Because they're surrounded by their own story every day and can't see which parts of it matter. Why can't they?
+4. Because meaning isn't in the material. It's made in the cut: in what gets left out, and in the order of what stays.
+
+**Truth:** Your brand has footage. It needs an edit. (Dwayne's own line, on the page at The Edit.)
+
+**Idea (one sentence):** Cut the visitor's first minute the way Dwayne cuts a founder's story, so they feel the edit before they ask for one.
+
+**Ingredients (brand-owned):** his own dailies and portraits; the Hodan's Story masters and burned-in timecode; real frames from CSA Group, Canadian Tire and LCBO films; the GODfidence program still; his offers set out as an edit decision list; his first-person voice.
+
+**Touchpoints:** home (the sequence); inner pages (same mono label system); the social share card (the slate); the export dialog and enquiry email (the hand-off); mobile at 390 px; the hand-off to Corex Creative.
+
+**How each section answers to it:** the leader and dailies are raw footage before the cut; V.O. is the story told in one voice; Scenes show finished cuts you can scrub; Selects are the pulls an editor keeps; Stage is the live switch between angles; The Edit names the truth and offers the cut; Roll camera hands the visitor the export.
