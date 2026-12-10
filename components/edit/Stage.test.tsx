@@ -6,13 +6,16 @@ vi.mock('@/lib/edit/exportStore', () => ({ openExport: vi.fn() }))
 import { openExport } from '@/lib/edit/exportStore'
 import { Stage } from './Stage'
 
+const disconnectSpy = vi.fn()
 let ioCb: ((e: { isIntersecting: boolean }[]) => void) | null = null
 class FakeIO {
   constructor(cb: (e: { isIntersecting: boolean }[]) => void) {
     ioCb = cb
   }
   observe() {}
-  disconnect() {}
+  disconnect() {
+    disconnectSpy()
+  }
   unobserve() {}
 }
 
@@ -36,6 +39,7 @@ const cam = (c: HTMLElement) => c.querySelector('.pgm__cap span')?.textContent
 beforeEach(() => {
   vi.useFakeTimers()
   ioCb = null
+  disconnectSpy.mockClear()
   vi.stubGlobal('IntersectionObserver', FakeIO)
   mm(false)
   vi.mocked(openExport).mockClear()
@@ -70,6 +74,24 @@ describe('Stage', () => {
     inView(false)
     adv(10000)
     expect(cam(container)).toBe('cam a')
+  })
+
+  it('stops cutting after leaving view', () => {
+    const { container } = render(<Stage />)
+    inView(true)
+    adv(2600)
+    expect(cam(container)).toBe('cam b')
+    inView(false)
+    adv(10000)
+    expect(cam(container)).toBe('cam b')
+  })
+
+  it('clears interval and disconnects observer on unmount', () => {
+    const clearSpy = vi.spyOn(globalThis, 'clearInterval')
+    const { unmount } = render(<Stage />)
+    unmount()
+    expect(clearSpy).toHaveBeenCalled()
+    expect(disconnectSpy).toHaveBeenCalled()
   })
 
   it('hover holds for 6 s', () => {
