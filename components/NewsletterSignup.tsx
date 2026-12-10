@@ -80,7 +80,7 @@ export default function NewsletterSignup() {
           letterSpacing: "-0.01em",
         }}
       >
-        Frameworks, not fluff.
+        Notes from the edit.
       </p>
       <p
         style={{
@@ -91,8 +91,8 @@ export default function NewsletterSignup() {
           maxWidth: "50ch",
         }}
       >
-        I write about building creative infrastructure, thought leadership systems, and
-        the real work behind brand authority. No spam, no filler.
+        What I learn cutting founders&rsquo; stories and running a studio that pays its people.
+        Sent when there&rsquo;s something worth reading.
       </p>
       <form onSubmit={handleSubmit} style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
         <input
