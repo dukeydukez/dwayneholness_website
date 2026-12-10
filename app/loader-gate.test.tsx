@@ -1,5 +1,6 @@
 import { describe, it, expect, beforeEach, vi, afterEach } from 'vitest'
 import { LOADER_GATE_SCRIPT } from './loader-gate'
+import '@/components/edit/Loader'
 
 const run = () => new Function(LOADER_GATE_SCRIPT)()
 const root = document.documentElement
@@ -29,6 +30,16 @@ describe('loader gate script', () => {
     window.history.replaceState({}, '', '/?loader=1')
     run()
     expect(root).toHaveClass('is-loading')
+  })
+  it('does not treat ?loader=10 as a force', () => {
+    sessionStorage.setItem('dh-loader', '1')
+    window.history.replaceState({}, '', '/?loader=10')
+    run()
+    expect(root).not.toHaveClass('is-loading')
+  })
+  it('stores the fail-safe timer id on window', () => {
+    run()
+    expect(window.__dhLoaderFailsafe).toBeDefined()
   })
   it('fail-safe removes is-loading after 4 s', () => {
     run()

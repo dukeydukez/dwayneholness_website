@@ -21,7 +21,7 @@ const prefersReduced = (): boolean =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 function shouldRun(): boolean {
-  const forced = /[?&]loader=1/.test(window.location.search)
+  const forced = /[?&]loader=1(?:&|$)/.test(window.location.search)
   let seen = false
   try {
     seen = window.sessionStorage.getItem(LOADER_FLAG) === '1'
@@ -29,6 +29,20 @@ function shouldRun(): boolean {
     seen = false
   }
   return forced || !seen
+}
+
+const IGNORED_KEYS = new Set(['Tab', 'Shift', 'Control', 'Alt', 'Meta', 'CapsLock'])
+
+/** Keys that skip the intro. Tab, bare modifiers and shortcut chords do not. */
+function isSkipKey(e: KeyboardEvent): boolean {
+  if (e.metaKey || e.ctrlKey || e.altKey) return false
+  return !IGNORED_KEYS.has(e.key)
+}
+
+declare global {
+  interface Window {
+    __dhLoaderFailsafe?: number
+  }
 }
 
 interface Props {
@@ -67,6 +81,8 @@ export function Loader({ onDone }: Props) {
     const reduce = prefersReduced()
     setReduced(reduce)
 
+    // The Loader owns removing is-loading from here on; stop the head fail-safe.
+    window.clearTimeout(window.__dhLoaderFailsafe)
     root.classList.add('is-loading')
     lockScroll(true)
     const preload = Array.from({ length: FLIP_N }, (_, i) => {
@@ -80,7 +96,7 @@ export function Loader({ onDone }: Props) {
       finished = true
       cancelAnimationFrame(rafId)
       window.clearTimeout(holdId)
-      window.removeEventListener('keydown', finish)
+      window.removeEventListener('keydown', onKey)
       root.classList.remove('is-loading', 'is-dailies')
       try {
         window.sessionStorage.setItem(LOADER_FLAG, '1')
@@ -93,7 +109,10 @@ export function Loader({ onDone }: Props) {
       onDoneRef.current()
     }
     finishRef.current = finish
-    window.addEventListener('keydown', finish)
+    const onKey = (e: KeyboardEvent) => {
+      if (isSkipKey(e)) finish()
+    }
+    window.addEventListener('keydown', onKey)
 
     if (reduce) {
       root.classList.add('is-dailies')
@@ -119,7 +138,7 @@ export function Loader({ onDone }: Props) {
       finished = true
       cancelAnimationFrame(rafId)
       window.clearTimeout(holdId)
-      window.removeEventListener('keydown', finish)
+      window.removeEventListener('keydown', onKey)
       if (wasRunning) {
         root.classList.remove('is-loading', 'is-dailies')
         lockScroll(false)

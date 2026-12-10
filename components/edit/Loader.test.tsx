@@ -147,4 +147,32 @@ describe('Loader', () => {
     unmount()
     expect(lockScroll).toHaveBeenLastCalledWith(false)
   })
+
+  it('ignores Tab and modifier chords but skips on Escape', () => {
+    const onDone = vi.fn()
+    render(<Loader onDone={onDone} />)
+    advance(200)
+    fireEvent.keyDown(window, { key: 'Tab' })
+    fireEvent.keyDown(window, { key: 'Shift' })
+    fireEvent.keyDown(window, { key: 'r', metaKey: true })
+    fireEvent.keyDown(window, { key: 'l', ctrlKey: true })
+    expect(onDone).not.toHaveBeenCalled()
+    expect(sessionStorage.getItem('dh-loader')).toBeNull()
+    fireEvent.keyDown(window, { key: 'Escape' })
+    expect(onDone).toHaveBeenCalledTimes(1)
+  })
+
+  it('clears the head fail-safe timer when it mounts to run', () => {
+    const spy = vi.spyOn(window, 'clearTimeout')
+    window.__dhLoaderFailsafe = 4242
+    render(<Loader onDone={() => {}} />)
+    expect(spy).toHaveBeenCalledWith(4242)
+  })
+
+  it('does not treat ?loader=10 as a force', () => {
+    sessionStorage.setItem('dh-loader', '1')
+    window.history.replaceState({}, '', '/?loader=10')
+    render(<Loader onDone={() => {}} />)
+    expect(document.querySelector('.loader')).toBeNull()
+  })
 })

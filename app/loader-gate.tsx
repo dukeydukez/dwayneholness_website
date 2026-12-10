@@ -10,12 +10,12 @@ export const LOADER_FAILSAFE_MS = 4000
 export const LOADER_GATE_SCRIPT = `(function(){try{
 var d=document.documentElement;
 if(location.pathname!=='/')return;
-var force=/[?&]loader=1/.test(location.search);
+var force=/[?&]loader=1(?:&|$)/.test(location.search);
 var seen=false;
 try{seen=sessionStorage.getItem('${LOADER_FLAG}')==='1'}catch(e){}
 if(seen&&!force)return;
 d.classList.add('is-loading');
-setTimeout(function(){d.classList.remove('is-loading','is-dailies')},${LOADER_FAILSAFE_MS});
+window.__dhLoaderFailsafe=setTimeout(function(){d.classList.remove('is-loading','is-dailies')},${LOADER_FAILSAFE_MS});
 }catch(e){}})();`
 
 export function LoaderGate() {
