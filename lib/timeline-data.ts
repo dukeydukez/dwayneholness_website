@@ -36,7 +36,7 @@ export const ERAS: Era[] = [
   { id: "corex", from: 2013, to: 2016, name: "Corex Begins", short: "Corex", sub: "FEVA TV, incorporation, Africa", hue: "#F37920" },
   { id: "scaling", from: 2017, to: 2018, name: "Scaling", short: "Scaling", sub: "Stages, series, a daily practice", hue: "#3E9E8F" },
   { id: "legacy", from: 2019, to: 2022, name: "Loss and Legacy", short: "Legacy", sub: "Hodan, the LCBO, the CBC debut", hue: "#8A80D0" },
-  { id: "factory", from: 2023, to: 2026, name: "The Factory", short: "Factory", sub: "Systems, the book, Jamaica", hue: "#C9A84C" },
+  { id: "factory", from: 2023, to: 2026, name: "The Factory", short: "Factory", sub: "Systems, the book, Jamaica", hue: "#7FA6C9" },
 ];
 
 export const LANES: Record<Lane, { label: string; short: string }> = {

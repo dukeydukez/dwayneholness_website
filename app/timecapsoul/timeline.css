@@ -14,13 +14,6 @@
   position: relative;
 }
 
-[data-theme="light"] .tl {
-  --ink: #f2efe8;
-  --ink-raised: #e8e3d9;
-  --hair: rgba(26, 22, 18, 0.12);
-  --hair-strong: rgba(26, 22, 18, 0.26);
-}
-
 /* Ambient era wash. Sits behind everything, recoloured as you scrub. */
 .tl-wash {
   position: fixed;
@@ -41,13 +34,10 @@
   opacity: 0.14;
   mix-blend-mode: overlay;
 }
-/* Multiply over a pale ground reads far heavier than overlay over a dark one,
-   so the light theme needs a fraction of the strength, not double it. */
-[data-theme="light"] .tl-grain { opacity: 0.05; mix-blend-mode: multiply; }
 
 .tl-inner { position: relative; z-index: 2; }
 
-/* Fraunces carries the display roles. Inter (site body face) carries prose. */
+/* Route B display face (Clash Grotesk) carries the display roles; General Sans carries prose. */
 .tl-hero h1,
 .tl-hero-ghost,
 .tl-era h2,
@@ -56,8 +46,7 @@
 .tl-stat-v,
 .tl-rail-year,
 .tl-quote {
-  font-family: var(--font-tl-display), Georgia, "Times New Roman", serif;
-  font-optical-sizing: auto;
+  font-family: var(--f-display), system-ui, sans-serif;
 }
 
 /* ── Hero ─────────────────────────────────────────────────────────────── */
@@ -119,8 +108,7 @@
   line-height: 1.2;
   letter-spacing: -0.02em;
   color: var(--txt);
-  font-family: var(--font-tl-display), Georgia, serif;
-  font-style: italic;
+  font-family: var(--f-display), system-ui, sans-serif;
   opacity: 0.72;
 }
 .tl-hero-lede {
@@ -237,11 +225,11 @@
   background: transparent;
   border-bottom: 1px solid var(--hair);
   padding: clamp(1.4rem, 2.6vw, 2.1rem) 0 clamp(1.4rem, 2.6vw, 2.1rem) clamp(1rem, 2vw, 1.8rem);
-  border-left: 2px solid transparent;
   transition: opacity 350ms ease;
   position: relative;
 }
-.tl-ev:hover { border-left-color: var(--era); background: color-mix(in oklab, var(--era) 7%, transparent); }
+.tl-ev:hover { background: color-mix(in oklab, var(--era) 7%, transparent); }
+.tl-ev:active { opacity: 0.85; }
 .tl-ev.is-muted { opacity: 0.24; }
 .tl-ev-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.6rem 1.1rem; }
 .tl-lane {
@@ -274,11 +262,11 @@
 }
 .tl-quote {
   margin: 1.3rem 0 0;
+  padding-top: 1rem;
   padding-left: 1.4rem;
-  border-left: 2px solid var(--era);
+  border-top: 1px solid var(--hair-strong);
   font-size: clamp(1.05rem, 1.8vw, 1.42rem);
   line-height: 1.5;
-  font-style: italic;
   color: var(--txt);
   max-width: 44ch;
 }
@@ -289,7 +277,7 @@
   padding: 1.05rem 1.2rem 0.9rem;
   border-radius: 0;
   background: color-mix(in oklab, var(--era) 7%, transparent);
-  border-left: 3px solid color-mix(in oklab, var(--era) 55%, transparent);
+  border: 1px solid var(--hair);
   max-width: 52ch;
 }
 .tl-voice blockquote {
@@ -684,7 +672,6 @@ html:has(.tl) { --floating-offset: calc(78px + 1.25rem); }
   filter: grayscale(1) brightness(1.7);
   transition: opacity 350ms ease, filter 350ms ease;
 }
-[data-theme="light"] .tl-logo img { filter: grayscale(1) brightness(0.4); }
 .tl-logo:hover img { opacity: 1; filter: grayscale(0) brightness(1); }
 .tl-clients-more {
   margin: 2rem 0 0;
@@ -708,7 +695,7 @@ html:has(.tl) { --floating-offset: calc(78px + 1.25rem); }
   line-height: 0.9;
   letter-spacing: -0.045em;
   font-weight: 500;
-  font-family: var(--font-tl-display), Georgia, serif;
+  font-family: var(--f-display), system-ui, sans-serif;
 }
 .tl-end h2 em { font-style: normal; color: inherit; }
 .tl-end p { margin: 0; max-width: 56ch; color: var(--txt-dim); line-height: 1.75; }
@@ -909,16 +896,13 @@ html:has(.tl) .discovery-trigger { display: none !important; }
 .tl-row {
   width: 100%; text-align: left; appearance: none; cursor: pointer;
   background: transparent; border: 0;
-  border-left: 2px solid transparent;
+  border-top: 1px solid var(--hair);
   padding: 0.42rem 0.6rem;
   display: flex; align-items: baseline; gap: 0.7rem; flex-wrap: wrap;
 }
-.tl-row:hover { background: color-mix(in oklab, var(--era) 8%, transparent); border-left-color: var(--era); }
+.tl-row:hover { background: color-mix(in oklab, var(--era) 8%, transparent); }
+.tl-row:active { transform: scale(0.97); }
 .tl-row:focus-visible { outline: 2px solid var(--era); outline-offset: -2px; }
-.tl-row.lane-film { border-left-color: color-mix(in oklab, var(--era) 55%, transparent); }
-.tl-row.lane-build { border-left-color: color-mix(in oklab, var(--txt) 22%, transparent); }
-.tl-row.lane-stage { border-left-color: color-mix(in oklab, var(--era) 28%, transparent); }
-.tl-row.lane-life { border-left-color: transparent; }
 .tl-row-date {
   flex: 0 0 7.5rem;
   font-size: 0.6875rem; letter-spacing: 0.06em; text-transform: uppercase;
@@ -929,7 +913,7 @@ html:has(.tl) .discovery-trigger { display: none !important; }
   font-size: 0.6875rem; letter-spacing: 0.1em; text-transform: uppercase;
   color: var(--era); font-weight: 600;
 }
-.tl-row-dot { font-size: 0.6875rem; color: var(--txt-dim); margin-left: auto; }
+.tl-row-dot { font-size: 0.5rem; color: var(--txt-dim); margin-left: auto; }
 @media (max-width: 640px) {
   .tl-row-date { flex-basis: 100%; }
 }
@@ -967,3 +951,11 @@ html:has(.tl) .discovery-trigger { display: none !important; }
 @media (max-width: 760px) {
   .tl-geo-row { grid-template-columns: 1fr; gap: 0.25rem; padding: 1.1rem 0; }
 }
+
+/* Pressed states (Route B: transform/opacity only) */
+.tl-view-btn:active,
+.tl-chip:active,
+.tl-filter:active,
+.tl-play:active,
+.tl-logo:active { transform: scale(0.97); }
+.tl-end-cta:active { opacity: 0.7; } /* inline link: transform would not apply */

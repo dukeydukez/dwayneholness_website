@@ -1,15 +1,6 @@
 import type { Metadata } from "next";
-import { Fraunces } from "next/font/google";
 import TimelineExperience from "@/components/timeline/TimelineExperience";
 import "./timeline.css";
-
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  variable: "--font-tl-display",
-  display: "swap",
-  axes: ["SOFT", "WONK", "opsz"],
-});
 
 export const metadata: Metadata = {
   title: "Time Capsoul",
@@ -24,9 +15,5 @@ export const metadata: Metadata = {
 };
 
 export default function TimelinePage() {
-  return (
-    <div className={fraunces.variable}>
-      <TimelineExperience />
-    </div>
-  );
+  return <TimelineExperience />;
 }
