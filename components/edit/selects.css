@@ -1,0 +1,40 @@
+.strip { position: relative; background: var(--ink); color: var(--paper); }
+.strip .mono { font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.01em; font-weight: 400; }
+.strip__sticky { position: sticky; top: 0; height: 100svh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; }
+.strip__head { display: flex; align-items: baseline; gap: 24px; padding: 0 var(--pad, clamp(20px, 4vw, 64px)); margin-bottom: 40px; }
+.strip .tc { color: var(--red); font-size: 13px; font-weight: 500; }
+.strip__title { font: 600 clamp(40px, 5.4vw, 92px)/1 var(--f-display); letter-spacing: -0.04em; }
+.strip .dim { color: var(--paper-dim); }
+.strip__hint { margin-left: auto; color: var(--paper-dim); }
+.strip__film {
+  position: relative; padding: 30px 0; background: #0a0908;
+  border-top: 1px solid #000; border-bottom: 1px solid #000;
+}
+.strip__film::before, .strip__film::after {
+  content: ''; position: absolute; left: 0; right: 0; height: 12px;
+  background: repeating-linear-gradient(90deg, transparent 0 10px, #2b2925 10px 24px, transparent 24px 34px);
+  border-radius: 2px;
+  transform: translateX(var(--sprocket, 0px));
+}
+.strip__film::before { top: 9px; }
+.strip__film::after { bottom: 9px; }
+.strip__track { display: flex; gap: 14px; padding: 0 0 0 var(--pad, clamp(20px, 4vw, 64px)); margin: 0; list-style: none; width: max-content; will-change: transform; }
+.frame { position: relative; flex: none; width: clamp(280px, 40vw, 680px); }
+.frame__img { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #000; }
+.frame__img img {
+  display: block; width: 100%; height: 100%; object-fit: cover;
+  filter: grayscale(0.85) contrast(0.75) brightness(1.1);
+  transition: filter 0.6s var(--ease), transform 0.8s var(--ease);
+}
+.frame:hover .frame__img img { filter: none; transform: scale(1.03); }
+.frame__edge {
+  position: absolute; left: 0; right: 0; top: -26px; display: flex; justify-content: space-between;
+  color: var(--paper-dim); font-size: 11px;
+}
+.frame__cap { display: flex; gap: 10px; color: var(--paper-dim); position: absolute; left: 10px; bottom: 10px; max-width: calc(100% - 20px); margin: 0; background: rgba(0, 0, 0, 0.62); padding: 7px 10px; z-index: 2; }
+.frame__cap b { color: var(--paper); font-weight: 500; }
+
+@media (max-width: 760px) {
+  .frame { width: 74vw; }
+  .strip__hint { display: none; }
+}
