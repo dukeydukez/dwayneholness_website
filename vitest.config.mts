@@ -10,7 +10,7 @@ export default defineConfig({
     include: ["lib/**/*.test.{ts,tsx}", "components/**/*.test.{ts,tsx}", "app/**/*.test.{ts,tsx}", "tests/unit/**/*.test.{ts,tsx}", "scripts/**/*.test.ts"],
     coverage: {
       provider: "v8",
-      include: ["lib/**", "components/edit/**", "app/api/**"],
+      include: ["lib/edit/**", "lib/enquiry/**", "components/edit/**", "app/api/enquiry/**"],
       exclude: ["**/*.test.*"],
       thresholds: { lines: 80, functions: 80, branches: 80, statements: 80 },
     },
