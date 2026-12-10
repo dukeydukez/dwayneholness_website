@@ -294,7 +294,24 @@ describe('ExportDialog', () => {
     expect(fetchMock).not.toHaveBeenCalled()
   })
 
-  it('with a site key: waits for the token, sends it, and resets the widget after failure', async () => {
+  it('with a site key: a widget error followed by a token recovers and posts once with the token', async () => {
+    vi.stubEnv('NEXT_PUBLIC_TURNSTILE_SITE_KEY', 'site-key')
+    fetchMock.mockResolvedValue(okResponse())
+    const user = userEvent.setup()
+    render(<RollCamera />)
+    await user.click(screen.getByTestId('turnstile-error'))
+    expect(screen.getByRole('status')).toHaveTextContent("security check didn't load")
+    await user.click(screen.getByTestId('turnstile'))
+    expect(screen.getByRole('status')).toHaveTextContent('output · one email to Dwayne')
+    expect(screen.queryByRole('link', { name: 'Email Dwayne directly' })).not.toBeInTheDocument()
+    await fillValid(user)
+    await user.click(screen.getByRole('button', { name: 'Export' }))
+    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('exported'))
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body).turnstileToken).toBe('tok-123')
+  })
+
+  it('with a site key: submit before the token shows verifying and the fallback link, never posts; then sends it with the token, and resets the widget after failure', async () => {
     vi.stubEnv('NEXT_PUBLIC_TURNSTILE_SITE_KEY', 'site-key')
     fetchMock.mockResolvedValue(new Response(JSON.stringify({ ok: false, error: 'Retry the check.' }), { status: 403 }))
     const user = userEvent.setup()

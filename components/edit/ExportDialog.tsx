@@ -103,6 +103,18 @@ export function ExportDialog() {
     return () => clearTimeout(t)
   }, [phase])
 
+  const onToken = (t: string | null): void => {
+    setToken(t)
+    if (!t) return
+    setWidgetFailed(false)
+    // Only clear the widget/verifying messages, never an unrelated server error.
+    if (status === NO_CHECK_STATUS || status.startsWith('verifying')) {
+      setFailed(false)
+      setBad(false)
+      setStatus(IDLE_STATUS)
+    }
+  }
+
   const setFill = (p: number): void => {
     goRef.current?.style.setProperty('--p', String(p))
   }
@@ -290,7 +302,7 @@ export function ExportDialog() {
       </div>
       <TurnstileField
         widgetRef={turnstile}
-        onToken={setToken}
+        onToken={onToken}
         onFailed={() => {
           setToken(null)
           setWidgetFailed(true)
