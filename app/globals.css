@@ -124,6 +124,10 @@
     color: var(--cream);
   }
 
+  /* no one-word widows: balance headings, keep short closing lines from orphaning a word */
+  h1, h2, h3, h4, blockquote { text-wrap: balance; }
+  p, li, dd, figcaption { text-wrap: pretty; }
+
   ::selection {
     background-color: var(--gold);
     color: var(--black);
