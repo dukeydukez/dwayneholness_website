@@ -41,3 +41,59 @@ describe('Hud', () => {
     expect(container.querySelector('header')).toHaveClass('on-light')
   })
 })
+
+describe('Hud scroll states (home)', () => {
+  it('drops at-top past the hero threshold and goes on-light over the Roll band', async () => {
+    const { vi } = await import('vitest')
+    const { act } = await import('@testing-library/react')
+    const { ScrollEngine } = await import('./ScrollEngine')
+    const queue: Array<(t: number) => void> = []
+    vi.stubGlobal('requestAnimationFrame', (cb: (t: number) => void) => {
+      queue.push(cb)
+      return queue.length
+    })
+    vi.stubGlobal('cancelAnimationFrame', () => {})
+    window.matchMedia = vi.fn().mockImplementation((q: string) => ({
+      matches: q.includes('reduce'),
+      media: q,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    })) as unknown as typeof window.matchMedia
+    const flush = () =>
+      act(() => {
+        queue.splice(0).forEach((cb) => cb(16))
+      })
+
+    const hero = document.createElement('section')
+    hero.id = 'sc-hero'
+    Object.defineProperty(hero, 'offsetHeight', { value: window.innerHeight + 1000 })
+    const roll = document.createElement('section')
+    roll.id = 'sc-roll'
+    let rollTop = 2000
+    roll.getBoundingClientRect = () => ({ top: rollTop, bottom: rollTop + 800 }) as DOMRect
+    document.body.append(hero, roll)
+
+    const { container, unmount } = render(
+      <>
+        <Hud variant="home" />
+        <ScrollEngine />
+      </>,
+    )
+    const header = container.querySelector('header')!
+    Object.defineProperty(window, 'scrollY', { value: 0, configurable: true })
+    flush()
+    expect(header).toHaveClass('at-top')
+    expect(header).not.toHaveClass('on-light')
+
+    Object.defineProperty(window, 'scrollY', { value: 600, configurable: true })
+    rollTop = 0
+    flush()
+    expect(header).not.toHaveClass('at-top')
+    expect(header).toHaveClass('on-light')
+
+    unmount()
+    hero.remove()
+    roll.remove()
+    vi.unstubAllGlobals()
+  })
+})

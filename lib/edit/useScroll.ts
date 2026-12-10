@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef } from 'react'
 import Lenis from 'lenis'
 import { easeInOut } from './timecode'
 
@@ -140,7 +140,9 @@ export function stopEngine(): void {
 /** Per-frame callback with { y, vh, vw, max }. Latest callback is used without re-subscribing. */
 export function useScrollFrame(cb: FrameCb): void {
   const ref = useRef(cb)
-  ref.current = cb
+  useLayoutEffect(() => {
+    ref.current = cb
+  })
   useEffect(() => {
     frameSubs.add(ref)
     return () => {
@@ -152,7 +154,9 @@ export function useScrollFrame(cb: FrameCb): void {
 /** Layout read: runs on mount, resize, load and document.fonts.ready. */
 export function useMeasure(cb: MeasureCb): void {
   const ref = useRef(cb)
-  ref.current = cb
+  useLayoutEffect(() => {
+    ref.current = cb
+  })
   useEffect(() => {
     measureSubs.add(ref)
     if (engine) ref.current()
