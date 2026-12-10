@@ -8,13 +8,23 @@ const prefersReducedMotion = (): boolean =>
 
 const now = (): number => Date.now()
 
-/** Program monitor plus six angle buttons. Auto-cuts while in view; hover, focus or click holds the cut. */
+/**
+ * Program monitor plus six angle buttons. Auto-cuts while in view; hover, focus or click holds the cut.
+ * The pause control stops the auto-cut (WCAG 2.2.2) until the visitor presses it again.
+ */
 export function Multicam() {
   const [live, setLive] = useState(0)
+  const [paused, setPaused] = useState(false)
   const root = useRef<HTMLDivElement>(null)
   const holdUntil = useRef(0)
   const inView = useRef(false)
   const liveRef = useRef(0)
+  const pausedRef = useRef(false)
+
+  const togglePause = () => {
+    pausedRef.current = !pausedRef.current
+    setPaused(pausedRef.current)
+  }
 
   const cut = (i: number) => {
     liveRef.current = i
@@ -42,7 +52,7 @@ export function Multicam() {
     let timer: ReturnType<typeof setInterval> | undefined
     if (!prefersReducedMotion()) {
       timer = setInterval(() => {
-        if (inView.current && now() >= holdUntil.current) cut((liveRef.current + 1) % ANGLES.length)
+        if (inView.current && !pausedRef.current && now() >= holdUntil.current) cut((liveRef.current + 1) % ANGLES.length)
       }, CUT_MS)
     }
     return () => {
@@ -85,7 +95,20 @@ export function Multicam() {
           </li>
         ))}
       </ul>
-      <p className="multicam__hint mono">hover an angle to cut it live</p>
+      <div className="multicam__foot">
+        <button
+          type="button"
+          className="multicam__pause mono"
+          aria-pressed={paused}
+          aria-label="Pause auto-cut"
+          data-cursor="cut"
+          onClick={togglePause}
+        >
+          <i className={paused ? 'multicam__icon is-play' : 'multicam__icon'} aria-hidden="true" />
+          <span aria-hidden="true">{paused ? 'play' : 'pause'}</span>
+        </button>
+        <p className="multicam__hint mono">hover an angle to cut it live</p>
+      </div>
     </div>
   )
 }

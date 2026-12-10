@@ -52,7 +52,22 @@
 .angle.is-live { outline: 2px solid var(--red); outline-offset: -2px; }
 .angle.is-live img { filter: none; }
 .angle.is-live:focus-visible { outline: 2px solid var(--paper); outline-offset: -2px; box-shadow: inset 0 0 0 4px var(--red); }
-.multicam__hint { grid-column: 1 / -1; color: var(--paper-dim); }
+.multicam__foot { grid-column: 1 / -1; display: flex; align-items: center; gap: 16px; }
+.multicam__hint { margin: 0; color: var(--paper-dim); }
+.multicam__pause {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px;
+  background: var(--graphite-2); color: var(--paper); border: 1px solid var(--paper-faint); cursor: pointer;
+  transition: transform 0.2s var(--ease), opacity 0.2s var(--ease);
+}
+.multicam__pause:hover { background: var(--graphite-3); border-color: var(--paper-dim); }
+.multicam__pause:focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; }
+.multicam__pause:active { transform: scale(0.97); }
+.multicam__pause[aria-pressed='true'] { border-color: var(--red); }
+.multicam__icon { display: inline-block; width: 10px; height: 11px; border-left: 3px solid currentColor; border-right: 3px solid currentColor; }
+.multicam__icon.is-play {
+  border: 0; background: currentColor; width: 9px;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
 
 @media (max-width: 900px) {
   .stage .sec-head { margin-bottom: 36px; flex-wrap: wrap; gap: 8px 14px; }
@@ -61,5 +76,7 @@
   .angles { grid-template-columns: repeat(6, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .stage .btn, .angle, .angle img { transition: none; }
+  .stage .btn, .angle, .angle img, .multicam__pause { transition: none; }
+  /* no auto-cut runs under reduced motion, so there is nothing to pause */
+  .multicam__pause { display: none; }
 }
