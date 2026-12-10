@@ -73,6 +73,7 @@ export function Multicam() {
               className={`angle${i === live ? ' is-live' : ''}`}
               aria-pressed={i === live}
               aria-label={`Cut to camera ${g.id}, ${g.cap}`}
+              data-cursor="cut"
               onMouseEnter={() => hold(i, HOVER_HOLD_MS)}
               onFocus={() => hold(i, HOVER_HOLD_MS)}
               onClick={() => hold(i, CLICK_HOLD_MS)}

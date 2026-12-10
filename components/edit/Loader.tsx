@@ -165,6 +165,7 @@ export function Loader({ onDone }: Props) {
         <button
           type="button"
           className="loader__skip"
+          data-cursor="skip"
           onClick={(e) => {
             e.stopPropagation()
             finishRef.current()

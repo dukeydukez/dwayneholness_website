@@ -11,7 +11,7 @@ export function BookSpeaker() {
     openExport('speaking')
   }
   return (
-    <a className="btn" href="#sc-roll" onClick={onClick}>
+    <a className="btn" href="#sc-roll" onClick={onClick} data-cursor="book">
       <i className="rec-dot" aria-hidden="true" />
       Book Dwayne to speak
     </a>

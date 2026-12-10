@@ -23,7 +23,7 @@ export function Credits() {
         <div>
           <dt className="mono">book a call</dt>
           <dd>
-            <a href={BOOK_CALL_URL} target="_blank" rel="noopener noreferrer">Pick a time</a>
+            <a href={BOOK_CALL_URL} target="_blank" rel="noopener noreferrer" data-cursor="book">Pick a time</a>
           </dd>
         </div>
       </dl>

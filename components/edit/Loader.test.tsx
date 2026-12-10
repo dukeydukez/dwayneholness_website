@@ -96,6 +96,7 @@ describe('Loader', () => {
     const c = vi.fn()
     render(<Loader onDone={c} />)
     advance(200)
+    expect(screen.getByRole('button', { name: /skip intro/i })).toHaveAttribute('data-cursor', 'skip')
     fireEvent.click(screen.getByRole('button', { name: /skip intro/i }))
     expect(c).toHaveBeenCalledTimes(1)
     advance(3000)

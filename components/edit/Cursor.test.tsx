@@ -73,6 +73,19 @@ describe('Cursor', () => {
     expect(Number(m?.[2])).toBeCloseTo(100, 0)
   })
 
+  it('skips the transform write once settled', () => {
+    mockPointer(true)
+    const { container } = render(<Cursor />)
+    const cursor = container.querySelector('.cursor') as HTMLElement
+    fireEvent.mouseMove(window, { clientX: 50, clientY: 50 })
+    for (let i = 0; i < 80; i++) frames.forEach((f) => f())
+    const settled = cursor.style.transform
+    cursor.style.transform = 'none'
+    frames.forEach((f) => f())
+    expect(cursor.style.transform).toBe('none')
+    expect(settled).not.toBe('')
+  })
+
   it('maps keys to labels and falls back to view', () => {
     const el = document.createElement('div')
     el.setAttribute('data-cursor', 'cut')

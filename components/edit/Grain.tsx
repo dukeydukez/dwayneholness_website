@@ -25,7 +25,7 @@ export function makeGrainTile(rand: () => number = Math.random): string | null {
   return c.toDataURL()
 }
 
-/** Fixed film-grain overlay. The tile steps via CSS; reduced motion holds it still. */
+/** Fixed film-grain + vignette overlays. The grain tile steps via CSS; reduced motion holds it still. */
 export function Grain() {
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -37,5 +37,10 @@ export function Grain() {
     }
     if (url && ref.current) ref.current.style.backgroundImage = `url(${url})`
   }, [])
-  return <div ref={ref} className="grain" aria-hidden="true" />
+  return (
+    <>
+      <div ref={ref} className="grain" aria-hidden="true" />
+      <div className="vignette" aria-hidden="true" />
+    </>
+  )
 }

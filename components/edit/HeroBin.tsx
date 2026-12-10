@@ -52,6 +52,7 @@ export function HeroBin() {
             <a
               className="clip"
               href={d.href}
+              data-cursor={external ? 'open' : 'cut'}
               aria-label={d.name}
               {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
               onClick={(e) => onDoor(e, d.format)}

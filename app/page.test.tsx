@@ -32,5 +32,12 @@ describe('Home page', () => {
     expect(clips).toEqual(['Title', 'V.O.', 'Scenes', 'Selects', 'Stage', 'The Edit', 'Roll'])
     expect(container.querySelector('nav.timeline')).not.toBeNull()
     expect(container.querySelector('.grain')).toHaveAttribute('aria-hidden', 'true')
+    expect(container.querySelector('.vignette')).toHaveAttribute('aria-hidden', 'true')
+    const cursorOf = (sel: string) =>
+      Array.from(container.querySelectorAll(sel)).map((el) => el.getAttribute('data-cursor'))
+    expect(cursorOf('.bin .clip')).toEqual(['open', 'cut', 'cut'])
+    expect(new Set(cursorOf('.angle'))).toEqual(new Set(['cut']))
+    expect(new Set(cursorOf('.edl__row'))).toEqual(new Set(['book']))
+    expect(cursorOf('.stage .btn')).toEqual(['book'])
   })
 })

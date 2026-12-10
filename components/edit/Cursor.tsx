@@ -20,6 +20,7 @@ const FINE_QUERY = '(pointer: fine)'
 const REDUCE_QUERY = '(prefers-reduced-motion: reduce)'
 const FOLLOW = 0.28
 const OFFSCREEN = -100
+const SETTLED_PX = 0.1
 
 const matches = (q: string): boolean =>
   typeof window.matchMedia === 'function' && window.matchMedia(q).matches
@@ -87,14 +88,23 @@ function CursorFine() {
 
   useScrollFrame(() => {
     const p = pos.current
+    const dx = p.tx - p.x
+    const dy = p.ty - p.y
+    // Settled: skip the style write so an idle pointer costs nothing per frame.
+    if (Math.abs(dx) < SETTLED_PX && Math.abs(dy) < SETTLED_PX) return
     const k = p.reduce ? 1 : FOLLOW
-    p.x += (p.tx - p.x) * k
-    p.y += (p.ty - p.y) * k
+    p.x += dx * k
+    p.y += dy * k
     if (rootRef.current) rootRef.current.style.transform = `translate3d(${p.x}px,${p.y}px,0)`
   })
 
   return (
-    <div ref={rootRef} className="cursor" aria-hidden="true">
+    <div
+      ref={rootRef}
+      className="cursor"
+      aria-hidden="true"
+      style={{ transform: `translate3d(${OFFSCREEN}px,${OFFSCREEN}px,0)` }}
+    >
       <span className="cursor__cross" />
       <span ref={chipRef} className="cursor__chip">view</span>
     </div>

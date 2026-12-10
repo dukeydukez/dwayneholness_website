@@ -20,6 +20,11 @@ body:has(.timeline) button[aria-label='Scroll to top'] { display: none !importan
   83% { transform: translate(-9%, -4%); }
 }
 
+.vignette {
+  position: fixed; inset: 0; z-index: 89; pointer-events: none;
+  background: radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(0, 0, 0, 0.45) 100%);
+}
+
 /* ---------- cursor ---------- */
 .cursor { display: none; }
 @media (pointer: fine) {

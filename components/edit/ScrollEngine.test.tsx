@@ -7,6 +7,8 @@ const lenisInstances: Array<{
   scrollTo: ReturnType<typeof vi.fn>
   start: ReturnType<typeof vi.fn>
   stop: ReturnType<typeof vi.fn>
+  resize: ReturnType<typeof vi.fn>
+  dimensions: { resize: ReturnType<typeof vi.fn> }
   scroll: number
 }> = []
 const LenisCtor = vi.fn()
@@ -18,6 +20,8 @@ vi.mock('lenis', () => ({
     scrollTo = vi.fn()
     start = vi.fn()
     stop = vi.fn()
+    resize = vi.fn()
+    dimensions = { resize: vi.fn() }
     scroll = 120
     constructor(opts: unknown) {
       LenisCtor(opts)
@@ -128,6 +132,23 @@ describe('ScrollEngine', () => {
     })
     flushFrame()
     expect(order).toEqual(['measure', 'frame'])
+  })
+
+  it('refreshes Lenis dimensions (not lenis.resize) after each measure pass', () => {
+    const order: string[] = []
+    render(
+      <ScrollEngine>
+        <Probe onFrame={() => {}} onMeasure={() => order.push('measure')} />
+      </ScrollEngine>,
+    )
+    const lenis = lenisInstances[0]
+    lenis.dimensions.resize.mockImplementation(() => order.push('dimensions'))
+    act(() => {
+      window.dispatchEvent(new Event('resize'))
+    })
+    flushFrame()
+    expect(order).toEqual(['measure', 'measure', 'dimensions'])
+    expect(lenis.resize).not.toHaveBeenCalled()
   })
 
   it('uses native scroll under reduced motion', () => {

@@ -50,6 +50,47 @@ describe('HomeLoader', () => {
     target.remove()
   })
 
+  it('re-seats once more after fonts settle, unless the visitor scrolled', async () => {
+    const target = document.createElement('section')
+    target.id = 'sc-edit'
+    let top = 1000
+    Object.defineProperty(target, 'offsetTop', { get: () => top })
+    document.body.append(target)
+    window.history.replaceState(null, '', '/#sc-edit')
+    let resolveFonts: () => void = () => {}
+    const ready = new Promise<void>((r) => {
+      resolveFonts = r
+    })
+    Object.defineProperty(document, 'fonts', { configurable: true, value: { ready } })
+    const flush = () => queue.splice(0).forEach((cb) => cb(0))
+
+    // Case 1: page still where we seated it -> re-seat at the new top.
+    Object.defineProperty(window, 'scrollY', { configurable: true, value: 1000 })
+    render(<HomeLoader />)
+    captured?.()
+    flush()
+    expect(scrollToY).toHaveBeenLastCalledWith(1000, { immediate: true })
+    top = 1200
+    resolveFonts()
+    await ready
+    flush()
+    expect(scrollToY).toHaveBeenCalledTimes(2)
+    expect(scrollToY).toHaveBeenLastCalledWith(1200, { immediate: true })
+
+    // Case 2: visitor moved away before fonts settled -> leave them be.
+    scrollToY.mockClear()
+    captured?.()
+    flush()
+    Object.defineProperty(window, 'scrollY', { configurable: true, value: 3000 })
+    await ready
+    await Promise.resolve()
+    flush()
+    expect(scrollToY).toHaveBeenCalledTimes(1)
+
+    target.remove()
+    Reflect.deleteProperty(document, 'fonts')
+  })
+
   it('resolves hash targets safely', () => {
     expect(hashTarget('')).toBeNull()
     expect(hashTarget('#nope')).toBeNull()

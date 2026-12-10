@@ -86,7 +86,7 @@ export function TheEdit() {
             key={r.no}
             type="button"
             className="edl__row"
-           
+            data-cursor="book"
             onClick={() => openExport(r.format, r.offer)}
           >
             <span className="edl__no">{r.no}</span>

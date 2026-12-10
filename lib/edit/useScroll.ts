@@ -55,8 +55,9 @@ function runMeasures(): void {
       reportSubscriberError(err)
     }
   })
-  // Measures can resize sections (Selects sets its height); Lenis clamps scrollTo to its cached limit.
-  engine?.lenis?.resize?.()
+  // Measures can resize sections (Selects sets its height) and Lenis clamps scrollTo to its cached
+  // limit. Refresh dimensions only: lenis.resize() would also reset target scroll and kill a glide.
+  engine?.lenis?.dimensions?.resize()
 }
 
 function applyLock(e: Engine, locked: boolean): void {
