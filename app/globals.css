@@ -116,3 +116,17 @@
     color: var(--black);
   }
 }
+
+/* Inner pages (Route B re-skin): shared interaction states.
+   Inline styles own colour, so states move only opacity, transform and outline. */
+.rb-press {
+  transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
+}
+.rb-press:hover { opacity: 0.72; }
+.rb-press:active { transform: scale(0.97); }
+.rb-press:disabled { opacity: 0.4; }
+.rb-press:disabled:active { transform: none; }
+:where(main) :where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
