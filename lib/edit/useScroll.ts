@@ -55,6 +55,8 @@ function runMeasures(): void {
       reportSubscriberError(err)
     }
   })
+  // Measures can resize sections (Selects sets its height); Lenis clamps scrollTo to its cached limit.
+  engine?.lenis?.resize?.()
 }
 
 function applyLock(e: Engine, locked: boolean): void {

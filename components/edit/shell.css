@@ -81,8 +81,13 @@
   .hud__nav { gap: 14px; }
   .hud__nav > a:not(.hud__cta) { display: none; }
   .hud__rec { font-size: 11px; }
+  .hud__mark, .hud__cta { white-space: nowrap; }
   .credits__list div { grid-template-columns: 1fr; gap: 4px; text-align: center; }
   .credits__list dt { text-align: center; }
+}
+/* Mark + Index + CTA need the row on phones; the REC clock gives way. */
+@media (max-width: 420px) {
+  .hud__rec { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .rec-dot, .index__panel { animation: none; }
