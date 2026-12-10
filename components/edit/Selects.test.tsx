@@ -13,6 +13,8 @@ vi.mock('@/lib/edit/useScroll', () => ({
 }))
 
 import { Selects } from './Selects'
+import { SELECTS } from '@/lib/edit/selects'
+import { SCENES } from '@/lib/edit/scenes'
 
 const setup = () => {
   const utils = render(<Selects />)
@@ -39,6 +41,12 @@ describe('Selects', () => {
     expect(first.querySelector('img')?.getAttribute('alt')).toBe("Hodan's Story, cbc short docs")
     expect(frames[3].querySelector('.frame__cap b')?.textContent).toBe('Canadian Tire × MLSE')
     expect(frames[11].querySelector('.frame__cap span')?.textContent).toBe('uganda, 2019')
+  })
+
+  it('no Selects frame repeats a Scenes still (frame 1 is a clean production still, not the logo poster)', () => {
+    const sceneStills = new Set(SCENES.map((s) => s.still))
+    expect(SELECTS.filter((s) => sceneStills.has(s.src))).toEqual([])
+    expect(SELECTS[0].src).toBe('/images/edit/stills/hodan-on-location.jpg')
   })
 
   it('frames are not links and carry no cursor label', () => {

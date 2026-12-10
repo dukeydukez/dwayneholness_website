@@ -9,7 +9,7 @@ export interface Select {
 
 /** The 12 frames on the Selects strip, in strip order. */
 export const SELECTS: ReadonlyArray<Select> = [
-  { src: '/images/edit/stills/hodans-story.jpg', title: "Hodan's Story", note: 'cbc short docs' },
+  { src: '/images/edit/stills/hodan-on-location.jpg', title: "Hodan's Story", note: 'cbc short docs' },
   { src: '/images/edit/archive/somalia-2015.jpg', title: 'On location', note: 'somalia, 2015', w: 1400, h: 933 },
   { src: '/images/edit/stills/soul-circle-writing-camp.jpg', title: 'Soul Circle Writing Camp', note: 'chronixx · documentary' },
   { src: '/images/edit/stills/canadian-tire-x-mlse.jpg', title: 'Canadian Tire × MLSE', note: 'brand film' },
