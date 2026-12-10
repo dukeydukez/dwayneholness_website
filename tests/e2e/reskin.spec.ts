@@ -19,6 +19,17 @@ async function settle(page: Page) {
 async function contrastViolations(page: Page) {
   // .tl-hero-ghost is the aria-hidden backdrop year on /timecapsoul: pure decoration (WCAG 1.4.3 exempt).
   const results = await new AxeBuilder({ page }).withRules(["color-contrast"]).exclude(".tl-hero-ghost").analyze()
+  // axe marks text over images, gradients or overlapping layers as "incomplete" (it can't compute a
+  // background). Those need a human eye, so they are logged and attached to the report rather than failed:
+  // failing on them would flake on media-heavy pages (video posters, timeline wash) whose pixels axe never reads.
+  const incomplete = results.incomplete.flatMap((v) =>
+    v.nodes.map((n) => `${n.target.join(" ")} :: ${n.any.map((c) => c.message).join(" ")}`),
+  )
+  if (incomplete.length > 0) {
+    const url = page.url()
+    test.info().annotations.push({ type: "axe-incomplete", description: `${url}: ${incomplete.length} node(s)` })
+    console.log(`[axe incomplete color-contrast] ${url} (${incomplete.length})\n  ${incomplete.slice(0, 15).join("\n  ")}`)
+  }
   return results.violations.flatMap((v) =>
     v.nodes.map((n) => `${n.target.join(" ")} :: ${n.failureSummary?.split("\n").slice(1).join(" ").trim()}`),
   )
