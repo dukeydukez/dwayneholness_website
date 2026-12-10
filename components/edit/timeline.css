@@ -56,7 +56,7 @@
   font: 500 11px/1 var(--f-mono); color: var(--paper); background: #23221f; border: 1px solid #34322d;
 }
 .timeline__shuttle { color: var(--red); font-weight: 500; }
-.timeline__shuttle:empty { display: none; }
+.timeline__shuttle:empty { opacity: 0; } /* stays in the a11y tree so the live region announces */
 .timeline.is-shuttling .timeline__keys { display: none; }
 
 @media (pointer: coarse) {

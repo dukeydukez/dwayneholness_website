@@ -100,7 +100,7 @@ describe('Timeline', () => {
     setup()
     const clips = screen.getAllByRole('button')
     expect(clips.map((c) => c.textContent)).toEqual(['Title', 'V.O.', 'Roll'])
-    expect(screen.getByRole('button', { name: 'V.O.' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Go to V.O.' })).toBeInTheDocument()
     expect(clips[0].style.left).toBe('0%')
     expect(clips[0].style.width).toBe('25%')
     expect(clips[1].style.left).toBe('25%')
@@ -132,18 +132,18 @@ describe('Timeline', () => {
 
   it('clicking a clip scrolls to its section', () => {
     setup()
-    fireEvent.click(screen.getByRole('button', { name: 'Roll' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Go to Roll' }))
     expect(scrollToEl).toHaveBeenCalledWith(document.getElementById('sc-roll'))
   })
 
   it('drag > 4 px scrubs (scrollToY immediate) and suppresses the clip click', () => {
     const { track } = setup()
-    const clip = screen.getByRole('button', { name: 'Title' })
+    const clip = screen.getByRole('button', { name: 'Go to Title' })
     fireEvent.pointerDown(clip, { button: 0, pointerId: 1, clientX: 200 })
-    fireEvent.pointerMove(clip, { pointerId: 1, clientX: 203 })
+    fireEvent.pointerMove(clip, { pointerId: 1, buttons: 1, clientX: 203 })
     expect(track.setPointerCapture).not.toHaveBeenCalled()
     expect(scrollToY).not.toHaveBeenCalled()
-    fireEvent.pointerMove(clip, { pointerId: 1, clientX: 600 })
+    fireEvent.pointerMove(clip, { pointerId: 1, buttons: 1, clientX: 600 })
     expect(track.setPointerCapture).toHaveBeenCalledWith(1)
     expect(track).toHaveClass('is-scrubbing')
     // (600 - 100) / 1000 * 4000
@@ -152,6 +152,30 @@ describe('Timeline', () => {
     expect(track).not.toHaveClass('is-scrubbing')
     fireEvent.click(clip)
     expect(scrollToEl).not.toHaveBeenCalled()
+  })
+
+  it('a hover with no button held after an outside release does not scrub', () => {
+    const { track, container } = setup()
+    const ruler = container.querySelector('.timeline__ruler') as HTMLElement
+    fireEvent.pointerDown(ruler, { button: 0, buttons: 1, pointerId: 4, clientX: 300 })
+    // released off the bar: no pointerup reaches the track
+    fireEvent.pointerMove(ruler, { pointerId: 4, buttons: 0, clientX: 700 })
+    fireEvent.pointerMove(ruler, { pointerId: 4, buttons: 0, clientX: 900 })
+    expect(scrollToY).not.toHaveBeenCalled()
+    expect(track.setPointerCapture).not.toHaveBeenCalled()
+  })
+
+  it('lost pointer capture ends the scrub', () => {
+    const { track, container } = setup()
+    const ruler = container.querySelector('.timeline__ruler') as HTMLElement
+    fireEvent.pointerDown(ruler, { button: 0, buttons: 1, pointerId: 5, clientX: 300 })
+    fireEvent.pointerMove(ruler, { pointerId: 5, buttons: 1, clientX: 400 })
+    expect(track).toHaveClass('is-scrubbing')
+    fireEvent(track, new PointerEvent('lostpointercapture', { pointerId: 5, bubbles: true }))
+    expect(track).not.toHaveClass('is-scrubbing')
+    scrollToY.mockClear()
+    fireEvent.pointerMove(ruler, { pointerId: 5, buttons: 1, clientX: 800 })
+    expect(scrollToY).not.toHaveBeenCalled()
   })
 
   it('click on ruler parks the playhead there', () => {
@@ -164,7 +188,7 @@ describe('Timeline', () => {
 
   it('a plain click on a clip does not park the playhead', () => {
     setup()
-    const clip = screen.getByRole('button', { name: 'V.O.' })
+    const clip = screen.getByRole('button', { name: 'Go to V.O.' })
     fireEvent.pointerDown(clip, { button: 0, pointerId: 3, clientX: 500 })
     fireEvent.pointerUp(clip, { pointerId: 3, clientX: 500 })
     fireEvent.click(clip)
@@ -220,16 +244,73 @@ describe('Timeline', () => {
     now.mockRestore()
   })
 
+  it('a clip click stops the shuttle', () => {
+    const { readout } = setup()
+    key('l')
+    fireEvent.click(screen.getByRole('button', { name: 'Go to Roll' }))
+    expect(readout.textContent).toBe('')
+    expect(scrollToEl).toHaveBeenCalled()
+  })
+
+  it('yields when something else moves the page', () => {
+    const now = vi.spyOn(performance, 'now')
+    const { readout } = setup()
+    act(() => hooks.frame?.({ y: 500, vh: 800, vw: 1200, max: MAX }))
+    key('l')
+    now.mockReturnValue(1000)
+    act(() => hooks.frame?.({ y: 500, vh: 800, vw: 1200, max: MAX }))
+    now.mockReturnValue(1050)
+    act(() => hooks.frame?.({ y: 500, vh: 800, vw: 1200, max: MAX }))
+    expect(readout.textContent).toBe('▶ 1x')
+    scrollToY.mockClear()
+    // PageDown / anchor jump
+    now.mockReturnValue(1100)
+    act(() => hooks.frame?.({ y: 1300, vh: 800, vw: 1200, max: MAX }))
+    expect(readout.textContent).toBe('')
+    expect(scrollToY).not.toHaveBeenCalled()
+    now.mockRestore()
+  })
+
+  it('ignores auto-repeat keydowns', () => {
+    const { readout } = setup()
+    key('l')
+    key('l', { repeat: true })
+    key('l', { repeat: true })
+    expect(readout.textContent).toBe('▶ 1x')
+  })
+
+  it('a second measure with new layout updates clips and timecode labels', () => {
+    setup()
+    const roll = document.getElementById('sc-roll') as HTMLElement
+    Object.defineProperty(roll, 'offsetTop', { configurable: true, value: 2000 })
+    Object.defineProperty(document.documentElement, 'scrollHeight', { configurable: true, value: 8800 })
+    act(() => hooks.measure?.())
+    const clips = screen.getAllByRole('button')
+    // max 8000: tops 0, 1000, 2000
+    expect(clips[0].style.width).toBe('12.5%')
+    expect(clips[1].style.left).toBe('12.5%')
+    expect(clips[1].style.width).toBe('12.5%')
+    expect(clips[2].style.left).toBe('25%')
+    expect(clips[2].style.width).toBe('75%')
+    // 2000 / 2 = 1000 frames = 41s 16f
+    expect(document.querySelector('[data-tc-of="sc-roll"]')?.textContent).toBe('01:00:41:16')
+  })
+
   it('ignores shuttle keys inside form fields', () => {
     const { readout } = setup()
     const input = document.createElement('input')
     const textarea = document.createElement('textarea')
+    const select = document.createElement('select')
     const editable = document.createElement('div')
     editable.setAttribute('contenteditable', 'true')
-    fixture.append(input, textarea, editable)
+    const nested = document.createElement('span')
+    editable.appendChild(nested)
+    fixture.append(input, textarea, select, editable)
     key('l', {}, input)
     key('l', {}, textarea)
+    key('l', {}, select)
     key('j', {}, editable)
+    key('l', {}, nested)
     expect(readout.textContent).toBe('')
     act(() => hooks.frame?.({ y: 100, vh: 800, vw: 1200, max: MAX }))
     expect(scrollToY).not.toHaveBeenCalled()

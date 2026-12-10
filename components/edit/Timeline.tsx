@@ -11,6 +11,8 @@ import './timeline.css'
 const DRAG_PX = 4
 const ACTIVE_PROBE = 0.35
 const COARSE_QUERY = '(pointer: coarse)'
+/** px of drift between where the shuttle put the page and where it is: someone else moved it. */
+const SHUTTLE_YIELD_PX = 2
 
 interface Clip {
   label: string
@@ -100,14 +102,25 @@ export function Timeline() {
     )
   })
 
+  // New clip buttons start unmarked; re-apply the active state on the next frame.
+  useEffect(() => {
+    lastActive.current = -1
+  }, [clips])
+
   useScrollFrame(({ y, vh, max }) => {
     const sh = shuttle.current
     sh.y = y
     if (sh.speed !== 0) {
       const now = performance.now()
-      const dt = sh.last ? (now - sh.last) / 1000 : 0
+      const first = sh.last === 0
+      const dt = first ? 0 : (now - sh.last) / 1000
       sh.last = now
-      if (dt > 0) {
+      if (first) {
+        sh.pos = y
+      } else if (Math.abs(y - sh.pos) > SHUTTLE_YIELD_PX) {
+        // Anchor link, PageDown/End, scrollbar drag or a clip jump moved the page: yield to it.
+        stopShuttle()
+      } else if (dt > 0) {
         const next = stepShuttle(sh.pos, sh.speed, dt, max)
         sh.pos = next.y
         scrollToY(next.y, { immediate: true })
@@ -140,9 +153,9 @@ export function Timeline() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent): void => {
-      if (e.metaKey || e.ctrlKey || e.altKey || isTypingTarget(e.target)) return
+      if (e.repeat || e.metaKey || e.ctrlKey || e.altKey || isTypingTarget(e.target)) return
       if (document.documentElement.classList.contains('is-loading')) return
-      const k = e.key.toLowerCase()
+      const k = e.key?.toLowerCase() ?? ''
       if (!isShuttleKey(k)) return
       const sh = shuttle.current
       const was = sh.speed
@@ -179,6 +192,12 @@ export function Timeline() {
   const onPointerMove = (e: ReactPointerEvent<HTMLDivElement>): void => {
     const d = drag.current
     if (!d || e.pointerId !== d.id) return
+    if (e.buttons === 0) {
+      // Released outside the track without a pointerup reaching us: drop the stale press.
+      e.currentTarget.classList.remove('is-scrubbing')
+      drag.current = null
+      return
+    }
     if (!d.dragging && Math.abs(e.clientX - d.x) > DRAG_PX) {
       d.dragging = true
       e.currentTarget.setPointerCapture?.(e.pointerId)
@@ -205,7 +224,14 @@ export function Timeline() {
     drag.current = null
   }
 
+  const onLostCapture = (e: ReactPointerEvent<HTMLDivElement>): void => {
+    if (drag.current?.id !== e.pointerId) return
+    e.currentTarget.classList.remove('is-scrubbing')
+    drag.current = null
+  }
+
   const onClipClick = (i: number): void => {
+    stopShuttle()
     if (suppressClick.current) return
     const s = sections.current[i]
     if (s) scrollToEl(s)
@@ -224,6 +250,7 @@ export function Timeline() {
         onPointerMove={onPointerMove}
         onPointerUp={onPointerEnd}
         onPointerCancel={onPointerEnd}
+        onLostPointerCapture={onLostCapture}
       >
         <div className="timeline__ruler" aria-hidden="true" />
         <div ref={clipsRef} className="timeline__clips">
@@ -232,6 +259,7 @@ export function Timeline() {
               key={`${i}-${c.label}`}
               type="button"
               className="tclip"
+              aria-label={`Go to ${c.label}`}
               data-cursor="cut"
               style={{ left: `${c.left}%`, width: `${c.width}%` }}
               onClick={() => onClipClick(i)}
