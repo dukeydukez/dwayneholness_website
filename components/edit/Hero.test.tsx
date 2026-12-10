@@ -60,7 +60,9 @@ describe('Hero', () => {
 
   it('ambient copy is decorative and not priority', () => {
     const { container } = setup()
-    const amb = container.querySelector('.hero__ambient') as HTMLElement
+    const wrap = container.querySelector('.hero__ambient') as HTMLElement
+    expect(wrap).toHaveAttribute('aria-hidden', 'true')
+    const amb = wrap.querySelector('img') as HTMLElement
     expect(amb).toHaveAttribute('alt', '')
     expect(amb).toHaveAttribute('aria-hidden', 'true')
     expect(amb.getAttribute('loading')).toBe('lazy')
@@ -81,6 +83,20 @@ describe('Hero', () => {
     expect(openExport).toHaveBeenLastCalledWith('speaking')
     fireEvent.click(screen.getByRole('link', { name: 'Strategy & brand' }))
     expect(openExport).toHaveBeenLastCalledWith('strategy')
+    openExport.mockClear()
+    fireEvent.click(screen.getByRole('link', { name: 'Book Dwayne to speak' }), { ctrlKey: true })
+    fireEvent.click(screen.getByRole('link', { name: 'Book Dwayne to speak' }), { metaKey: true })
+    fireEvent.click(screen.getByRole('link', { name: 'Book Dwayne to speak' }), { shiftKey: true })
+    fireEvent.click(screen.getByRole('link', { name: 'Book Dwayne to speak' }), { button: 1 })
+    expect(openExport).not.toHaveBeenCalled()
+  })
+
+  it('bin thumbs match the preview', () => {
+    const { container } = setup()
+    const srcs = Array.from(container.querySelectorAll('.clip__thumb img')).map((i) => decodeURIComponent(i.getAttribute('src') ?? ''))
+    expect(srcs[0]).toContain('/images/edit/bin/hodans-story.jpg')
+    expect(srcs[1]).toContain('/images/edit/bin/godfidence-2026.jpg')
+    expect(srcs[2]).toContain('/images/edit/bin/DH1.jpg')
   })
 
   it('frame callback at progress 0.62 translates top bar to -101% and bottom bar to 101%', () => {

@@ -17,15 +17,9 @@ export function Hero() {
             <span className="hero__name-line">Dwayne</span>
             <span className="hero__name-line">Holness</span>
           </h1>
-          <Image
-            className="hero__ambient"
-            src={HERO_SRC}
-            alt=""
-            aria-hidden="true"
-            fill
-            sizes="40vw"
-            quality={40}
-          />
+          <div className="hero__ambient" aria-hidden="true">
+            <Image src={HERO_SRC} alt="" aria-hidden="true" fill sizes="40vw" quality={40} />
+          </div>
           <div className="hero__pgm">
             <figure className="hero__monitor">
               <Image

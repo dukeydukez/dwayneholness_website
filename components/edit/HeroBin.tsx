@@ -16,20 +16,20 @@ const DOORS: readonly Door[] = [
   {
     name: 'Tell your story with Corex',
     meta: 'a001_founders.mov',
-    thumb: '/images/edit/stage/godfidence-DSC03490.jpg',
+    thumb: '/images/edit/bin/hodans-story.jpg',
     href: 'https://corexcreative.com',
   },
   {
     name: 'Book Dwayne to speak',
     meta: 'a002_event_organizers.mov',
-    thumb: '/images/edit/stage/godfidence-DSC03487.jpg',
+    thumb: '/images/edit/bin/godfidence-2026.jpg',
     href: '#sc-roll',
     format: 'speaking',
   },
   {
     name: 'Strategy & brand',
     meta: 'a003_entrepreneurs.mov',
-    thumb: '/images/edit/stage/godfidence-DSC03551.jpg',
+    thumb: '/images/edit/bin/DH1.jpg',
     href: '#sc-roll',
     format: 'strategy',
   },
@@ -38,6 +38,8 @@ const DOORS: readonly Door[] = [
 export function HeroBin() {
   const onDoor = (e: MouseEvent, format: Door['format']) => {
     if (!format) return
+    const m = e as MouseEvent & { button: number; metaKey: boolean; ctrlKey: boolean; shiftKey: boolean }
+    if (m.button !== 0 || m.metaKey || m.ctrlKey || m.shiftKey) return
     e.preventDefault()
     openExport(format)
   }
