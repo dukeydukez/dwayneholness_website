@@ -9,10 +9,11 @@ export const turnstileSiteKey = (): string => process.env.NEXT_PUBLIC_TURNSTILE_
 interface Props {
   widgetRef: RefObject<TurnstileInstance | null>
   onToken: (token: string | null) => void
+  onFailed: () => void
 }
 
 /** Cloudflare Turnstile in interaction-only mode: invisible unless Cloudflare wants a click. */
-export function TurnstileField({ widgetRef, onToken }: Props) {
+export function TurnstileField({ widgetRef, onToken, onFailed }: Props) {
   const siteKey = turnstileSiteKey()
   if (!siteKey) return null
   return (
@@ -23,7 +24,7 @@ export function TurnstileField({ widgetRef, onToken }: Props) {
         options={{ action: 'enquiry', appearance: 'interaction-only', theme: 'dark', size: 'flexible' }}
         onSuccess={(t) => onToken(t)}
         onExpire={() => onToken(null)}
-        onError={() => onToken(null)}
+        onError={() => onFailed()}
       />
     </div>
   )

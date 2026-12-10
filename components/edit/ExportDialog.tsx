@@ -15,6 +15,8 @@ const FALLBACK = `Something went wrong sending that. Please email ${EMAIL}.`
 const IDLE_STATUS = 'output · one email to Dwayne'
 const MIN_FILL_MS = 1200
 const DONE_RESET_MS = 4000
+const HOLD_FILL = 0.9
+const NO_CHECK_STATUS = "export failed · the security check didn't load"
 
 type Phase = 'idle' | 'sending' | 'done'
 
@@ -80,6 +82,9 @@ export function ExportDialog() {
   const [bad, setBad] = useState(false)
   const [errors, setErrors] = useState<EnquiryFieldErrors>({})
   const [failed, setFailed] = useState(false)
+  const [widgetFailed, setWidgetFailed] = useState(false)
+  const stopFillRef = useRef<() => void>(() => {})
+  useEffect(() => () => stopFillRef.current(), [])
 
   const touch = useCallback(() => {
     if (startedAt.current === null) startedAt.current = Date.now()
@@ -110,15 +115,16 @@ export function ExportDialog() {
     const t0 = performance.now()
     let raf = 0
     let last = -1
+    // Hold below 100% until the response lands, so a slow API never shows a finished bar.
     const step = (now: number): void => {
-      const p = Math.min(1, (now - t0) / MIN_FILL_MS)
+      const p = Math.min(HOLD_FILL, (now - t0) / MIN_FILL_MS)
       setFill(p)
-      const pct = Math.min(99, Math.round(p * 100))
+      const pct = Math.round(p * 100)
       if (pct !== last) {
         last = pct
         setStatus(`encoding · ${pct}%`)
       }
-      if (p < 1) raf = requestAnimationFrame(step)
+      if (p < HOLD_FILL) raf = requestAnimationFrame(step)
     }
     raf = requestAnimationFrame(step)
     return () => cancelAnimationFrame(raf)
@@ -162,9 +168,17 @@ export function ExportDialog() {
       if (id) document.getElementById(id)?.focus()
       return
     }
+    if (turnstileSiteKey() && widgetFailed) {
+      setErrors({})
+      setBad(true)
+      setFailed(true)
+      setStatus(NO_CHECK_STATUS)
+      return
+    }
     if (turnstileSiteKey() && !token) {
       setErrors({})
       setBad(false)
+      setFailed(true)
       setStatus('verifying · checking you are human, then hit export again')
       return
     }
@@ -175,6 +189,7 @@ export function ExportDialog() {
     setPhase('sending')
     setStatus('encoding · 0%')
     const stopFill = runFill()
+    stopFillRef.current = stopFill
     const minFill = prefersReduced() ? Promise.resolve() : wait(MIN_FILL_MS)
     const result = await postEnquiry(check.data)
     if (!result.ok) {
@@ -182,7 +197,7 @@ export function ExportDialog() {
       turnstile.current?.reset()
       setToken(null)
       const label = result.fieldErrors ? failedLabels(result.fieldErrors) : ''
-      fail(label ? `export failed · check ${label}` : result.error, result.fieldErrors)
+      fail(`export failed · ${label ? `check ${label}` : result.error}`, result.fieldErrors)
       return
     }
     await minFill
@@ -273,7 +288,17 @@ export function ExportDialog() {
           </div>
         </div>
       </div>
-      <TurnstileField widgetRef={turnstile} onToken={setToken} />
+      <TurnstileField
+        widgetRef={turnstile}
+        onToken={setToken}
+        onFailed={() => {
+          setToken(null)
+          setWidgetFailed(true)
+          setBad(true)
+          setFailed(true)
+          setStatus(NO_CHECK_STATUS)
+        }}
+      />
       <footer className="export__foot">
         <div className="export__msg">
           <p className={`export__status mono${bad ? ' is-bad' : ''}`} role="status" aria-live="polite">{status}</p>

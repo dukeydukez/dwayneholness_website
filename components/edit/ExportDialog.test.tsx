@@ -9,11 +9,14 @@ vi.mock('@marsidev/react-turnstile', async () => {
   const React = await import('react')
   return {
     Turnstile: React.forwardRef(function Fake(
-      props: { onSuccess?: (t: string) => void },
+      props: { onSuccess?: (t: string) => void; onError?: () => void },
       ref: React.Ref<{ reset: () => void }>,
     ) {
       React.useImperativeHandle(ref, () => ({ reset: turnstileReset }))
-      return <button type="button" data-testid="turnstile" onClick={() => props.onSuccess?.('tok-123')}>ts</button>
+      return <>
+        <button type="button" data-testid="turnstile" onClick={() => props.onSuccess?.('tok-123')}>ts</button>
+        <button type="button" data-testid="turnstile-error" onClick={() => props.onError?.()}>te</button>
+      </>
     }),
   }
 })
@@ -169,7 +172,7 @@ describe('ExportDialog', () => {
     render(<RollCamera />)
     await fillValid(user)
     await user.click(screen.getByRole('button', { name: 'Export' }))
-    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent(FALLBACK))
+    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent(`export failed · ${FALLBACK}`))
     expect(screen.getByRole('button', { name: 'Export' })).toBeEnabled()
     const links = screen.getAllByRole('link', { name: /dwayne@corexcreative\.com/ })
     expect(links.some((l) => l.getAttribute('href') === 'mailto:dwayne@corexcreative.com')).toBe(true)
@@ -188,6 +191,44 @@ describe('ExportDialog', () => {
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2))
     await waitFor(() => expect(screen.getByRole('button', { name: 'Export' })).toBeEnabled())
     expect(screen.getByRole('status')).toHaveTextContent(FALLBACK)
+  })
+
+  it('400 with an error and no fieldErrors reads export failed with the fallback link', async () => {
+    fetchMock.mockResolvedValue(new Response(JSON.stringify({ ok: false, error: 'Bad request body.' }), { status: 400 }))
+    const user = userEvent.setup()
+    render(<RollCamera />)
+    await fillValid(user)
+    await user.click(screen.getByRole('button', { name: 'Export' }))
+    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('export failed · Bad request body.'))
+    expect(screen.getByRole('link', { name: 'Email Dwayne directly' })).toBeVisible()
+  })
+
+  it('holds the bar below 100% while a slow API is pending', async () => {
+    vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} }))
+    vi.useFakeTimers()
+    let resolve!: (r: Response) => void
+    fetchMock.mockReturnValue(new Promise<Response>((r) => { resolve = r }))
+    render(<RollCamera />)
+    fireEvent.change(screen.getByLabelText('file name'), { target: { value: 'Ada' } })
+    fireEvent.change(screen.getByLabelText('destination'), { target: { value: 'ada@example.com' } })
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: /Export/ })) })
+    await act(async () => { await vi.advanceTimersByTimeAsync(3000) })
+    expect(screen.getByRole('status')).toHaveTextContent('encoding · 90%')
+    await act(async () => { resolve(okResponse()) })
+    expect(screen.getByRole('status')).toHaveTextContent('exported · on its way to Dwayne')
+  })
+
+  it('unmounting mid-render stops the fill loop', async () => {
+    vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} }))
+    vi.useFakeTimers()
+    fetchMock.mockReturnValue(new Promise<Response>(() => {}))
+    const cancel = vi.spyOn(window, 'cancelAnimationFrame')
+    const { unmount } = render(<RollCamera />)
+    fireEvent.change(screen.getByLabelText('file name'), { target: { value: 'Ada' } })
+    fireEvent.change(screen.getByLabelText('destination'), { target: { value: 'ada@example.com' } })
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: /Export/ })) })
+    unmount()
+    expect(cancel).toHaveBeenCalled()
   })
 
   it('maps server fieldErrors onto the fields', async () => {
@@ -240,6 +281,19 @@ describe('ExportDialog', () => {
     expect(screen.queryByTestId('turnstile')).not.toBeInTheDocument()
   })
 
+  it('with a site key: a widget error shows export failed and the fallback, and never posts', async () => {
+    vi.stubEnv('NEXT_PUBLIC_TURNSTILE_SITE_KEY', 'site-key')
+    const user = userEvent.setup()
+    render(<RollCamera />)
+    await user.click(screen.getByTestId('turnstile-error'))
+    expect(screen.getByRole('status')).toHaveTextContent("export failed · the security check didn't load")
+    expect(screen.getByRole('link', { name: 'Email Dwayne directly' })).toBeVisible()
+    await fillValid(user)
+    await user.click(screen.getByRole('button', { name: 'Export' }))
+    expect(screen.getByRole('status')).toHaveTextContent("the security check didn't load")
+    expect(fetchMock).not.toHaveBeenCalled()
+  })
+
   it('with a site key: waits for the token, sends it, and resets the widget after failure', async () => {
     vi.stubEnv('NEXT_PUBLIC_TURNSTILE_SITE_KEY', 'site-key')
     fetchMock.mockResolvedValue(new Response(JSON.stringify({ ok: false, error: 'Retry the check.' }), { status: 403 }))
@@ -249,6 +303,7 @@ describe('ExportDialog', () => {
     await user.click(screen.getByRole('button', { name: 'Export' }))
     expect(fetchMock).not.toHaveBeenCalled()
     expect(screen.getByRole('status')).toHaveTextContent('checking you are human')
+    expect(screen.getByRole('link', { name: 'Email Dwayne directly' })).toBeVisible()
     await user.click(screen.getByTestId('turnstile'))
     await user.click(screen.getByRole('button', { name: 'Export' }))
     await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('Retry the check.'))
