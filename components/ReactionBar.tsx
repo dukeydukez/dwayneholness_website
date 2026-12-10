@@ -84,7 +84,7 @@ export default function ReactionBar({ slug }: { slug: string }) {
       style={{
         marginTop: "3rem",
         paddingTop: "2.5rem",
-        borderTop: "1px solid rgba(200,194,180,0.1)",
+        borderTop: "1px solid var(--line)",
       }}
     >
       <p
@@ -92,9 +92,8 @@ export default function ReactionBar({ slug }: { slug: string }) {
           fontSize: "0.6875rem",
           letterSpacing: "0.2em",
           textTransform: "uppercase",
-          color: "var(--cream-dim)",
+          color: "var(--paper-dim)",
           marginBottom: "1.25rem",
-          opacity: 0.65,
         }}
       >
         If this resonated
@@ -109,7 +108,7 @@ export default function ReactionBar({ slug }: { slug: string }) {
         }}
       >
         {REACTIONS.map(({ type, emoji, label }) => (
-          <button
+          <button className="rb-press"
             key={type}
             onClick={(e) => handleReact(type, emoji, e)}
             aria-label={label}
@@ -119,22 +118,13 @@ export default function ReactionBar({ slug }: { slug: string }) {
               alignItems: "center",
               gap: "0.625rem",
               padding: "0.625rem 1.25rem",
-              backgroundColor: "rgba(201,168,76,0.06)",
-              border: "1px solid rgba(201,168,76,0.25)",
+              backgroundColor: "var(--graphite)",
+              border: "1px solid var(--paper-faint)",
               color: "var(--gold)",
               fontSize: "0.9375rem",
               fontWeight: 700,
               letterSpacing: "0.04em",
               cursor: "pointer",
-              transition: "background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease",
-            }}
-            onMouseEnter={(e) => {
-              (e.currentTarget as HTMLElement).style.backgroundColor = "rgba(201,168,76,0.12)";
-              (e.currentTarget as HTMLElement).style.borderColor = "rgba(201,168,76,0.5)";
-            }}
-            onMouseLeave={(e) => {
-              (e.currentTarget as HTMLElement).style.backgroundColor = "rgba(201,168,76,0.06)";
-              (e.currentTarget as HTMLElement).style.borderColor = "rgba(201,168,76,0.25)";
             }}
           >
             <span

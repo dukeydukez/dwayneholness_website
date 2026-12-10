@@ -6,19 +6,13 @@ import { motion, AnimatePresence } from "framer-motion";
 import type { Article } from "@/lib/articles";
 import { INITIAL_LIKES } from "@/lib/likes";
 
-/** Render a title string that may contain *highlighted* segments and \n line breaks. */
+/** Render a title string with \n line breaks. *Highlight* markers render as plain text (Route B: no accent words). */
 function renderInlineTitle(text: string): React.ReactNode {
   const lines = text.split("\n");
   return lines.flatMap((line, lineIdx) => {
     const parts = line.split(/(\*[^*]+\*)/g);
-    const rendered: React.ReactNode[] = parts.map((part, i) =>
-      part.startsWith("*") && part.endsWith("*") ? (
-        <em key={`${lineIdx}-${i}`} style={{ fontStyle: "italic", color: "var(--gold)" }}>
-          {part.slice(1, -1)}
-        </em>
-      ) : (
-        part
-      )
+    const rendered: React.ReactNode[] = parts.map((part) =>
+      part.startsWith("*") && part.endsWith("*") ? part.slice(1, -1) : part
     );
     if (lineIdx < lines.length - 1) rendered.push(<br key={`br-${lineIdx}`} />);
     return rendered;
@@ -134,11 +128,10 @@ export default function WritingList({ articles = [] }: { articles: Article[] }) 
     fontWeight: 600,
     padding: "0.4rem 1rem",
     border: "1px solid",
-    borderColor: active ? "var(--gold)" : "rgba(200,194,180,0.2)",
-    color: active ? "var(--gold)" : "var(--cream-dim)",
-    backgroundColor: active ? "rgba(201,168,76,0.08)" : "transparent",
+    borderColor: active ? "var(--paper)" : "var(--paper-faint)",
+    color: active ? "var(--ink)" : "var(--cream-dim)",
+    backgroundColor: active ? "var(--paper)" : "transparent",
     cursor: "pointer" as const,
-    transition: "all 0.2s ease",
   });
 
   return (
@@ -149,7 +142,7 @@ export default function WritingList({ articles = [] }: { articles: Article[] }) 
           maxWidth: "1200px",
           margin: "0 auto",
           padding: "5rem 2rem 4rem",
-          borderBottom: "1px solid rgba(200,194,180,0.1)",
+          borderBottom: "1px solid var(--line)",
         }}
       >
         <motion.p
@@ -181,10 +174,7 @@ export default function WritingList({ articles = [] }: { articles: Article[] }) 
             maxWidth: "16ch",
           }}
         >
-          Thinking{" "}
-          <em style={{ fontStyle: "italic", color: "var(--gold)" }}>
-            out loud.
-          </em>
+          Thinking out loud.
         </motion.h1>
       </div>
 
@@ -206,14 +196,14 @@ export default function WritingList({ articles = [] }: { articles: Article[] }) 
       >
         {/* Tag filters */}
         <div style={{ display: "flex", gap: "0.625rem", flexWrap: "wrap" }}>
-          <button onClick={() => handleTagChange(null)} style={sortBtnStyle(activeTag === null)}>
+          <button onClick={() => handleTagChange(null)} className="rb-press" style={sortBtnStyle(activeTag === null)}>
             All
           </button>
           {allTags.map((tag) => (
             <button
               key={tag}
               onClick={() => handleTagChange(activeTag === tag ? null : tag)}
-              style={sortBtnStyle(activeTag === tag)}
+              className="rb-press" style={sortBtnStyle(activeTag === tag)}
             >
               {tag}
             </button>
@@ -222,10 +212,10 @@ export default function WritingList({ articles = [] }: { articles: Article[] }) 
 
         {/* Sort toggle */}
         <div style={{ display: "flex", gap: "0.5rem" }}>
-          <button onClick={() => handleSortChange("recent")} style={sortBtnStyle(sortMode === "recent")}>
+          <button onClick={() => handleSortChange("recent")} className="rb-press" style={sortBtnStyle(sortMode === "recent")}>
             Recent
           </button>
-          <button onClick={() => handleSortChange("popular")} style={sortBtnStyle(sortMode === "popular")}>
+          <button onClick={() => handleSortChange("popular")} className="rb-press" style={sortBtnStyle(sortMode === "popular")}>
             Popular
           </button>
         </div>
@@ -249,7 +239,7 @@ export default function WritingList({ articles = [] }: { articles: Article[] }) 
                   gridTemplateColumns: "4rem 1fr auto",
                   gap: "2rem",
                   padding: "3.5rem 0",
-                  borderBottom: "1px solid rgba(200,194,180,0.08)",
+                  borderBottom: "1px solid var(--line)",
                   alignItems: "start",
                 }}
               >
@@ -258,9 +248,8 @@ export default function WritingList({ articles = [] }: { articles: Article[] }) 
                   style={{
                     fontFamily: "var(--font-display), Georgia, serif",
                     fontSize: "0.75rem",
-                    color: "var(--cream-dim)",
+                    color: "var(--paper-dim)",
                     paddingTop: "0.25rem",
-                    opacity: 0.5,
                   }}
                 >
                   {String((page - 1) * PAGE_SIZE + i + 1).padStart(2, "0")}
@@ -292,7 +281,7 @@ export default function WritingList({ articles = [] }: { articles: Article[] }) 
                   >
                     <span>{date} · {readTime}</span>
                     {viewCounts[slug] > 0 && (
-                      <span style={{ opacity: 0.6 }}>
+                      <span style={{ color: "var(--paper-dim)" }}>
                         · {viewCounts[slug].toLocaleString()} views
                       </span>
                     )}
@@ -309,6 +298,7 @@ export default function WritingList({ articles = [] }: { articles: Article[] }) 
                   >
                     <Link
                       href={`/writing/${slug}`}
+                      className="rb-press"
                       style={{ color: "var(--cream)", textDecoration: "none" }}
                     >
                       {renderInlineTitle(title)}
@@ -338,18 +328,18 @@ export default function WritingList({ articles = [] }: { articles: Article[] }) 
                         onClick={(e) => handleListReaction(slug, type, e)}
                         aria-label={label}
                         title={label}
+                        className="rb-press"
                         style={{
                           display: "inline-flex",
                           alignItems: "center",
                           gap: "0.4rem",
                           padding: "0.4rem 0.75rem",
-                          backgroundColor: "rgba(201,168,76,0.06)",
-                          border: "1px solid rgba(201,168,76,0.25)",
+                          backgroundColor: "var(--graphite)",
+                          border: "1px solid var(--paper-faint)",
                           color: "var(--gold)",
                           fontSize: "0.875rem",
                           fontWeight: 700,
                           cursor: "pointer",
-                          transition: "background-color 0.15s ease",
                           lineHeight: 1,
                         }}
                       >
@@ -363,10 +353,11 @@ export default function WritingList({ articles = [] }: { articles: Article[] }) 
                 {/* Arrow */}
                 <Link
                   href={`/writing/${slug}`}
+                  aria-label={`Read ${title.replace(/[*\n]/g, " ")}`}
+                  className="rb-press"
                   style={{
                     fontSize: "1.5rem",
-                    color: "var(--gold)",
-                    opacity: 0.6,
+                    color: "var(--paper-dim)",
                     alignSelf: "center",
                     textDecoration: "none",
                   }}
@@ -385,13 +376,16 @@ export default function WritingList({ articles = [] }: { articles: Article[] }) 
               display: "flex",
               alignItems: "center",
               justifyContent: "space-between",
+              flexWrap: "wrap",
+              gap: "1rem",
               paddingTop: "3rem",
-              borderTop: "1px solid rgba(200,194,180,0.08)",
+              borderTop: "1px solid var(--line)",
             }}
           >
             <button
               onClick={() => changePage(page - 1)}
               disabled={page === 1}
+              className="rb-press"
               style={{
                 fontSize: "0.6875rem",
                 letterSpacing: "0.14em",
@@ -399,11 +393,10 @@ export default function WritingList({ articles = [] }: { articles: Article[] }) 
                 fontWeight: 600,
                 padding: "0.5rem 1.25rem",
                 border: "1px solid",
-                borderColor: page === 1 ? "rgba(200,194,180,0.1)" : "rgba(200,194,180,0.25)",
-                color: page === 1 ? "rgba(200,194,180,0.25)" : "var(--cream-dim)",
+                borderColor: page === 1 ? "var(--line)" : "var(--paper-faint)",
+                color: page === 1 ? "var(--paper-faint)" : "var(--cream-dim)",
                 backgroundColor: "transparent",
                 cursor: page === 1 ? "default" : "pointer",
-                transition: "all 0.2s ease",
               }}
             >
               ← Prev
@@ -414,17 +407,17 @@ export default function WritingList({ articles = [] }: { articles: Article[] }) 
                 <button
                   key={p}
                   onClick={() => changePage(p)}
+                  className="rb-press"
                   style={{
                     width: "2rem",
                     height: "2rem",
                     fontSize: "0.75rem",
                     fontWeight: 600,
                     border: "1px solid",
-                    borderColor: p === page ? "var(--gold)" : "rgba(200,194,180,0.15)",
-                    color: p === page ? "var(--gold)" : "var(--cream-dim)",
-                    backgroundColor: p === page ? "rgba(201,168,76,0.08)" : "transparent",
+                    borderColor: p === page ? "var(--paper)" : "var(--paper-faint)",
+                    color: p === page ? "var(--ink)" : "var(--cream-dim)",
+                    backgroundColor: p === page ? "var(--paper)" : "transparent",
                     cursor: "pointer",
-                    transition: "all 0.2s ease",
                   }}
                 >
                   {p}
@@ -435,6 +428,7 @@ export default function WritingList({ articles = [] }: { articles: Article[] }) 
             <button
               onClick={() => changePage(page + 1)}
               disabled={page === totalPages}
+              className="rb-press"
               style={{
                 fontSize: "0.6875rem",
                 letterSpacing: "0.14em",
@@ -442,11 +436,10 @@ export default function WritingList({ articles = [] }: { articles: Article[] }) 
                 fontWeight: 600,
                 padding: "0.5rem 1.25rem",
                 border: "1px solid",
-                borderColor: page === totalPages ? "rgba(200,194,180,0.1)" : "rgba(200,194,180,0.25)",
-                color: page === totalPages ? "rgba(200,194,180,0.25)" : "var(--cream-dim)",
+                borderColor: page === totalPages ? "var(--line)" : "var(--paper-faint)",
+                color: page === totalPages ? "var(--paper-faint)" : "var(--cream-dim)",
                 backgroundColor: "transparent",
                 cursor: page === totalPages ? "default" : "pointer",
-                transition: "all 0.2s ease",
               }}
             >
               Next →

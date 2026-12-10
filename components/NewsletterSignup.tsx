@@ -34,7 +34,7 @@ export default function NewsletterSignup() {
         style={{
           marginTop: "3rem",
           padding: "2.5rem",
-          backgroundColor: "rgba(201,168,76,0.06)",
+          backgroundColor: "var(--graphite)",
           borderLeft: "3px solid var(--gold)",
         }}
       >
@@ -47,10 +47,10 @@ export default function NewsletterSignup() {
             marginBottom: "0.5rem",
           }}
         >
-          You're in.
+          You&apos;re in.
         </p>
         <p style={{ fontSize: "0.9375rem", color: "var(--cream-dim)", lineHeight: 1.7 }}>
-          You'll hear from me when there's something worth reading.
+          You&apos;ll hear from me when there&apos;s something worth reading.
         </p>
       </div>
     );
@@ -61,8 +61,8 @@ export default function NewsletterSignup() {
       style={{
         marginTop: "3rem",
         padding: "2.5rem",
-        backgroundColor: "rgba(201,168,76,0.04)",
-        border: "1px solid rgba(201,168,76,0.15)",
+        backgroundColor: "var(--graphite)",
+        border: "1px solid var(--paper-faint)",
       }}
     >
       <p
@@ -112,14 +112,13 @@ export default function NewsletterSignup() {
           style={{
             flex: "1 1 240px",
             padding: "0.75rem 1.25rem",
-            backgroundColor: "rgba(200,194,180,0.06)",
-            border: "1px solid rgba(201,168,76,0.3)",
+            backgroundColor: "var(--graphite)",
+            border: "1px solid var(--paper-faint)",
             color: "var(--cream)",
             fontSize: "0.9375rem",
-            outline: "none",
           }}
         />
-        <button
+        <button className="rb-press"
           type="submit"
           disabled={status === "loading"}
           style={{
@@ -132,8 +131,7 @@ export default function NewsletterSignup() {
             fontWeight: 700,
             border: "none",
             cursor: status === "loading" ? "wait" : "pointer",
-            transition: "opacity 0.15s ease",
-            opacity: status === "loading" ? 0.7 : 1,
+            ...(status === "loading" ? { opacity: 0.7 } : {}),
           }}
         >
           {status === "loading" ? "Joining..." : "Join"}
@@ -146,7 +144,7 @@ export default function NewsletterSignup() {
         </Link>
       </p>
       {status === "error" && (
-        <p style={{ fontSize: "0.8125rem", color: "#e55", marginTop: "0.75rem" }}>
+        <p style={{ fontSize: "0.8125rem", color: "#ff8a7d", marginTop: "0.75rem" }}>
           Something went wrong. Please try again.
         </p>
       )}

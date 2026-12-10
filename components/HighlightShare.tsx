@@ -122,12 +122,11 @@ export default function HighlightShare() {
         display: "flex",
         gap: "2px",
         backgroundColor: "var(--charcoal)",
-        border: "1px solid rgba(201,168,76,0.3)",
+        border: "1px solid var(--paper-faint)",
         padding: "4px",
-        boxShadow: "0 8px 24px rgba(0,0,0,0.4)",
       }}
     >
-      <button
+      <button className="rb-press"
         onMouseDown={(e) => e.preventDefault()}
         onClick={shareOnX}
         style={{
@@ -143,13 +142,6 @@ export default function HighlightShare() {
           letterSpacing: "0.08em",
           textTransform: "uppercase",
           cursor: "pointer",
-          transition: "background-color 0.15s ease",
-        }}
-        onMouseEnter={(e) => {
-          (e.currentTarget as HTMLElement).style.backgroundColor = "rgba(201,168,76,0.1)";
-        }}
-        onMouseLeave={(e) => {
-          (e.currentTarget as HTMLElement).style.backgroundColor = "transparent";
         }}
       >
         <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
@@ -157,7 +149,7 @@ export default function HighlightShare() {
         </svg>
         Post
       </button>
-      <button
+      <button className="rb-press"
         onMouseDown={(e) => e.preventDefault()}
         onClick={shareOnLinkedIn}
         style={{
@@ -173,13 +165,6 @@ export default function HighlightShare() {
           letterSpacing: "0.08em",
           textTransform: "uppercase",
           cursor: "pointer",
-          transition: "background-color 0.15s ease",
-        }}
-        onMouseEnter={(e) => {
-          (e.currentTarget as HTMLElement).style.backgroundColor = "rgba(201,168,76,0.1)";
-        }}
-        onMouseLeave={(e) => {
-          (e.currentTarget as HTMLElement).style.backgroundColor = "transparent";
         }}
       >
         <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
@@ -190,8 +175,8 @@ export default function HighlightShare() {
         Share
       </button>
       {/* Divider */}
-      <div style={{ width: "1px", backgroundColor: "rgba(200,194,180,0.15)", margin: "2px 0" }} />
-      <button
+      <div style={{ width: "1px", backgroundColor: "var(--paper-faint)", margin: "2px 0" }} />
+      <button className="rb-press"
         onMouseDown={(e) => e.preventDefault()}
         onClick={copyQuote}
         style={{
@@ -207,13 +192,6 @@ export default function HighlightShare() {
           letterSpacing: "0.08em",
           textTransform: "uppercase",
           cursor: "pointer",
-          transition: "background-color 0.15s ease, color 0.15s ease",
-        }}
-        onMouseEnter={(e) => {
-          (e.currentTarget as HTMLElement).style.backgroundColor = "rgba(200,194,180,0.08)";
-        }}
-        onMouseLeave={(e) => {
-          (e.currentTarget as HTMLElement).style.backgroundColor = "transparent";
         }}
       >
         {copied ? (
@@ -238,8 +216,8 @@ export default function HighlightShare() {
           width: "10px",
           height: "10px",
           backgroundColor: "var(--charcoal)",
-          borderRight: "1px solid rgba(201,168,76,0.3)",
-          borderBottom: "1px solid rgba(201,168,76,0.3)",
+          borderRight: "1px solid var(--paper-faint)",
+          borderBottom: "1px solid var(--paper-faint)",
         }}
       />
     </div>

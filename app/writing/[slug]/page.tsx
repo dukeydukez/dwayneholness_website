@@ -18,7 +18,7 @@ function renderInlineText(text: string): React.ReactNode {
     const linkMatch = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
     if (linkMatch) {
       return (
-        <a
+        <a className="rb-press"
           key={i}
           href={linkMatch[2]}
           target="_blank"
@@ -37,19 +37,13 @@ function renderInlineText(text: string): React.ReactNode {
   });
 }
 
-/** Render a title string that may contain *highlighted* segments and \n line breaks. */
+/** Render a title string with \n line breaks. *Highlight* markers render as plain text (Route B: no accent words). */
 function renderInlineTitle(text: string): React.ReactNode {
   const lines = text.split("\n");
   return lines.flatMap((line, lineIdx) => {
     const parts = line.split(/(\*[^*]+\*)/g);
-    const rendered: React.ReactNode[] = parts.map((part, i) =>
-      part.startsWith("*") && part.endsWith("*") ? (
-        <em key={`${lineIdx}-${i}`} style={{ fontStyle: "italic", color: "var(--gold)" }}>
-          {part.slice(1, -1)}
-        </em>
-      ) : (
-        part
-      )
+    const rendered: React.ReactNode[] = parts.map((part) =>
+      part.startsWith("*") && part.endsWith("*") ? part.slice(1, -1) : part
     );
     if (lineIdx < lines.length - 1) rendered.push(<br key={`br-${lineIdx}`} />);
     return rendered;
@@ -128,10 +122,10 @@ export default async function WritingPostPage({
           maxWidth: "1200px",
           margin: "0 auto",
           padding: "5rem 2rem 5rem",
-          borderBottom: "1px solid rgba(200,194,180,0.1)",
+          borderBottom: "1px solid var(--line)",
         }}
       >
-        <Link
+        <Link className="rb-press"
           href="/writing"
           style={{
             fontSize: "0.75rem",
@@ -158,9 +152,9 @@ export default async function WritingPostPage({
           }}
         >
           <span style={{ fontSize: "0.8125rem", color: "var(--cream-dim)" }}>{date}</span>
-          <span style={{ color: "rgba(200,194,180,0.3)", fontSize: "0.8125rem" }}>·</span>
+          <span style={{ color: "var(--paper-dim)", fontSize: "0.8125rem" }}>·</span>
           <ReadingProgress readTime={readTime} />
-          <span style={{ color: "rgba(200,194,180,0.3)", fontSize: "0.8125rem" }}>·</span>
+          <span style={{ color: "var(--paper-dim)", fontSize: "0.8125rem" }}>·</span>
           <ViewCounter slug={slug} />
           <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
             {tags.slice(0, 2).map((tag) => (
@@ -172,7 +166,7 @@ export default async function WritingPostPage({
                   textTransform: "uppercase",
                   color: "var(--cream-dim)",
                   padding: "0.25rem 0.625rem",
-                  border: "1px solid rgba(200,194,180,0.15)",
+                  border: "1px solid var(--paper-faint)",
                 }}
               >
                 {tag}
@@ -201,7 +195,6 @@ export default async function WritingPostPage({
             color: "var(--cream-dim)",
             lineHeight: 1.7,
             maxWidth: "60ch",
-            fontStyle: "italic",
           }}
         >
           {subtitle}
@@ -248,14 +241,14 @@ export default async function WritingPostPage({
                       src={imgSrc}
                       alt={block.text}
                       className="themed-img-dark"
-                      style={{ width: "100%", height: "auto", display: "block", borderRadius: "12px" }}
+                      style={{ width: "100%", height: "auto", display: "block", borderRadius: 0 }}
                     />
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={lightSrc}
                       alt={block.text}
                       className="themed-img-light"
-                      style={{ width: "100%", height: "auto", display: "none", borderRadius: "12px" }}
+                      style={{ width: "100%", height: "auto", display: "none", borderRadius: 0 }}
                     />
                   </>
                 ) : (
@@ -290,7 +283,6 @@ export default async function WritingPostPage({
                     fontSize: "1.25rem",
                     color: "var(--cream)",
                     lineHeight: 1.5,
-                    fontStyle: "italic",
                     letterSpacing: "-0.01em",
                   }}
                 >
@@ -307,13 +299,13 @@ export default async function WritingPostPage({
                 style={{
                   margin: "2.5rem 0",
                   padding: "1.5rem 2rem",
-                  backgroundColor: "rgba(201,168,76,0.06)",
+                  backgroundColor: "var(--graphite)",
                   borderLeft: "3px solid var(--gold)",
                 }}
               >
                 <p
                   style={{
-                    fontSize: "0.625rem",
+                    fontSize: "0.6875rem",
                     letterSpacing: "0.22em",
                     textTransform: "uppercase",
                     color: "var(--gold)",
@@ -328,7 +320,6 @@ export default async function WritingPostPage({
                     fontSize: "1rem",
                     color: "var(--cream)",
                     lineHeight: 1.75,
-                    fontStyle: "italic",
                     margin: 0,
                   }}
                 >
@@ -357,7 +348,7 @@ export default async function WritingPostPage({
           style={{
             marginTop: "4rem",
             paddingTop: "3rem",
-            borderTop: "1px solid rgba(200,194,180,0.1)",
+            borderTop: "1px solid var(--line)",
             display: "flex",
             gap: "2rem",
             alignItems: "flex-start",
@@ -414,7 +405,7 @@ export default async function WritingPostPage({
       {(prevArticle || nextArticle) && (
         <div
           style={{
-            borderTop: "1px solid rgba(200,194,180,0.1)",
+            borderTop: "1px solid var(--line)",
             maxWidth: "1200px",
             margin: "0 auto",
             padding: "4rem 2rem",
@@ -436,7 +427,7 @@ export default async function WritingPostPage({
               >
                 ← Previous Thought
               </p>
-              <Link
+              <Link className="rb-press"
                 href={`/writing/${prevArticle.slug}`}
                 style={{
                   fontFamily: "var(--font-display), sans-serif",
@@ -466,7 +457,7 @@ export default async function WritingPostPage({
               >
                 Next Thought →
               </p>
-              <Link
+              <Link className="rb-press"
                 href={`/writing/${nextArticle.slug}`}
                 style={{
                   fontFamily: "var(--font-display), sans-serif",
