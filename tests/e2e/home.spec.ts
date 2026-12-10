@@ -34,7 +34,8 @@ test.describe("loader", () => {
 
     await page.reload()
     await ready(page)
-    await page.waitForTimeout(300)
+    // The Loader decides on mount; once the scroll engine has run a frame it would already be in the DOM.
+    await page.evaluate(() => new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r()))))
     await expect(page.locator("#loader")).toHaveCount(0)
   })
 
@@ -181,10 +182,89 @@ test("export submits to a mocked /api/enquiry and shows exported", async ({ page
   await form.locator('input[name="name"]').fill("Test Visitor")
   await form.locator('input[name="email"]').fill("test@example.com")
   await form.locator('textarea[name="notes"]').fill("End-to-end check.")
+  await form.locator('input[name="format"][value="speaking"]').check({ force: true })
   await form.locator(".export__go").click()
   await expect(form.locator(".export__status")).toHaveText("exported · on its way to Dwayne", { timeout: 8000 })
   expect(body).not.toBeNull()
-  expect(body).toMatchObject({ format: "corex", name: "Test Visitor", email: "test@example.com", when: "This quarter" })
+  expect(body).toMatchObject({ format: "speaking", name: "Test Visitor", email: "test@example.com", when: "This quarter" })
+
+  // After the form resets, the radios must agree with what the next export sends.
+  const checked = (name: string) =>
+    form.locator(`input[name="${name}"]`).evaluateAll((els) =>
+      (els as HTMLInputElement[]).filter((e) => e.checked).map((e) => e.value),
+    )
+  // Format is a store-backed choice and survives the reset; exactly one radio shows it.
+  const formatAfter = await checked("format")
+  expect(formatAfter).toEqual(["speaking"])
+  expect(await checked("when")).toEqual(["This quarter"])
+  await expect(form.locator(".export__go")).toBeEnabled({ timeout: 8000 })
+  body = null
+  await form.locator('input[name="name"]').fill("Second Visitor")
+  await form.locator('input[name="email"]').fill("second@example.com")
+  await form.locator(".export__go").click()
+  await expect.poll(() => body).not.toBeNull()
+  expect(body).toMatchObject({ format: formatAfter[0], when: "This quarter" })
+})
+
+test.describe("Review Focus: scroll restore, deep links and resize", () => {
+  const settle = (page: Page) =>
+    page.evaluate(() => new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r()))))
+
+  test("reload mid-page keeps the scroll position and shows no loader", async ({ page }) => {
+    await skipLoader(page)
+    await page.goto("/")
+    await ready(page)
+    await page.evaluate(() => {
+      const el = document.getElementById("sc-edit")!
+      window.scrollTo({ top: el.offsetTop, behavior: "instant" })
+    })
+    await settle(page)
+    const before = await page.evaluate(() => window.scrollY)
+    expect(before).toBeGreaterThan(1000)
+    await page.reload()
+    await ready(page)
+    await page.evaluate(() => document.fonts.ready.then(() => undefined))
+    await settle(page)
+    await expect.poll(() => page.evaluate(() => window.scrollY), { timeout: 5000 }).toBeGreaterThan(before - 50)
+    const after = await page.evaluate(() => window.scrollY)
+    expect(Math.abs(after - before)).toBeLessThanOrEqual(50)
+    await expect(page.locator("#loader")).toHaveCount(0)
+  })
+
+  test("deep link /#sc-stage seats the section at the top after fonts settle", async ({ page }) => {
+    await skipLoader(page)
+    await page.goto("/#sc-stage")
+    await ready(page)
+    await page.evaluate(() => document.fonts.ready.then(() => undefined))
+    await expect
+      .poll(() => page.evaluate(() => Math.abs(document.getElementById("sc-stage")!.getBoundingClientRect().top)), {
+        timeout: 5000,
+      })
+      .toBeLessThanOrEqual(4)
+  })
+
+  test("resizing mid-page re-measures the Timeline clips and the Selects height", async ({ page }) => {
+    await skipLoader(page)
+    await page.goto("/")
+    await ready(page)
+    await page.evaluate(() => {
+      const el = document.getElementById("sc-scenes")!
+      window.scrollTo({ top: el.offsetTop, behavior: "instant" })
+    })
+    await settle(page)
+    const read = () =>
+      page.evaluate(() => ({
+        clips: Array.from(document.querySelectorAll<HTMLElement>(".timeline .tclip")).map((c) => c.style.left),
+        selects: document.getElementById("sc-selects")!.offsetHeight,
+      }))
+    const before = await read()
+    const vp = page.viewportSize()!
+    await page.setViewportSize({ width: vp.width < 600 ? 768 : 1024, height: vp.height })
+    await expect.poll(async () => (await read()).selects, { timeout: 5000 }).not.toBe(before.selects)
+    await expect.poll(async () => (await read()).clips.join(","), { timeout: 5000 }).not.toBe(before.clips.join(","))
+    const after = await read()
+    expect(after.clips.length).toBe(before.clips.length)
+  })
 })
 
 test("mobile: no horizontal overflow, name does not overlap the face box", async ({ page }) => {
