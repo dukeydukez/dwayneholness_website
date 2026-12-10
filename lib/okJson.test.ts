@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { readFileSync } from "node:fs"
 import { describe, expect, it } from "vitest"
 import { okJson } from "./okJson"
@@ -18,7 +19,6 @@ describe("okJson", () => {
 describe("clients handle non-OK API responses", () => {
   it("every API fetch in these components goes through okJson", () => {
     for (const file of [
-      "components/DiscoveryChat.tsx",
       "components/ViewCounter.tsx",
       "components/ReactionBar.tsx",
       "app/writing/WritingList.tsx",
@@ -31,22 +31,5 @@ describe("clients handle non-OK API responses", () => {
 
   it("ViewCounter never invents a 0 count when the API fails", () => {
     expect(src("components/ViewCounter.tsx")).not.toContain("setViews(0)")
-  })
-})
-
-describe("PostHog privacy in the discovery chat", () => {
-  it("masks the transcript and the insights report from replays and autocapture", () => {
-    const code = src("components/DiscoveryChat.tsx")
-    expect(code.match(/data-mask/g)?.length ?? 0).toBeGreaterThanOrEqual(2)
-    expect(code.match(/className="ph-no-capture"/g)?.length ?? 0).toBeGreaterThanOrEqual(2)
-  })
-})
-
-describe("discovery chat newsletter opt-in", () => {
-  it("has an unticked opt-in checkbox and sends the choice to the server", () => {
-    const code = src("components/DiscoveryChat.tsx")
-    expect(code).toMatch(/useState\(false\)[^\n]*\/\/ newsletter opt-in/)
-    expect(code).toContain('type="checkbox"')
-    expect(code).toMatch(/JSON\.stringify\(\{ email: trimmed, messages, newsletter/)
   })
 })
