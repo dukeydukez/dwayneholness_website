@@ -1,8 +1,13 @@
 'use client'
 
+import './scenes.css'
 import './theedit.css'
+import { useRef } from 'react'
+import { useMeasure } from '@/lib/edit/useScroll'
 import { openExport } from '@/lib/edit/exportStore'
 import { OFFER_LABEL, type Format, type Offer } from '@/lib/enquiry/schema'
+
+const PORTRAIT = '/images/edit/cutouts/DH1.webp'
 
 interface Row {
   no: string
@@ -42,6 +47,11 @@ const ROWS: readonly Row[] = [
 
 /** SC 06: strategy offers laid out as an edit decision list. Each row opens the Roll form preselected. */
 export function TheEdit() {
+  const portrait = useRef<HTMLElement>(null)
+  useMeasure(() => {
+    const p = portrait.current
+    if (p) p.style.setProperty('--gw', `${p.offsetWidth}px`)
+  })
   return (
     <section className="edit" id="sc-edit" data-clip="The Edit">
       <div className="sec-head">
@@ -57,40 +67,36 @@ export function TheEdit() {
             You have traction and no media system. We find the story, cut what&apos;s noise, and leave you with positioning you can say out loud and a plan you can run.
           </p>
         </div>
-        <figure className="edit__portrait">
+        <figure ref={portrait} className="edit__portrait grade grade--still" data-cursor="grade" tabIndex={0}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/edit/cutouts/DH1.webp"
-            alt="Dwayne Holness, hand on chin, thinking"
-            width={1200}
-            height={1500}
-            loading="lazy"
-            decoding="async"
-          />
+          <img className="grade__log" src={PORTRAIT} alt="Dwayne Holness, hand on chin, thinking" width={1200} height={1500} loading="lazy" decoding="async" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="grade__rec" src={PORTRAIT} alt="" aria-hidden="true" width={1200} height={1500} loading="lazy" decoding="async" />
+          <i className="grade__line" aria-hidden="true" />
         </figure>
       </div>
 
-      <div className="edl mono" role="table" aria-label="Edit decision list of strategy offers">
-        <div className="edl__head" role="row">
-          <span role="columnheader">title: dh_strategy.edl</span>
-          <span role="columnheader">fcm: non-drop frame</span>
+      <div className="edl mono" role="group" aria-label="Edit decision list of strategy offers">
+        <div className="edl__head">
+          <span>title: dh_strategy.edl</span>
+          <span>fcm: non-drop frame</span>
         </div>
         {ROWS.map((r) => (
           <button
             key={r.no}
             type="button"
             className="edl__row"
-            role="row"
+           
             onClick={() => openExport(r.format, r.offer)}
           >
-            <span className="edl__no" role="cell">{r.no}</span>
-            <span className="edl__src" role="cell">ax v c</span>
-            <span className="edl__tc" role="cell">{r.tc}</span>
-            <span className="edl__body" role="cell">
+            <span className="edl__no">{r.no}</span>
+            <span className="edl__src">ax v c</span>
+            <span className="edl__tc">{r.tc}</span>
+            <span className="edl__body">
               <b className="edl__name">{OFFER_LABEL[r.offer]}</b>
               <span className="edl__desc">{r.desc}</span>
             </span>
-            <span className="edl__go" role="cell">{r.go}</span>
+            <span className="edl__go">{r.go}</span>
           </button>
         ))}
       </div>
