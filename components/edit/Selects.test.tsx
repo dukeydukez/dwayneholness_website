@@ -63,4 +63,20 @@ describe('Selects', () => {
     hooks.frame?.({ y: 99999, vh: 800, vw: 1200, max: 99999 })
     expect(track.style.transform).toBe('translate3d(-3840px,0,0)')
   })
+
+  it('resize re-measures strip length', () => {
+    const { section, track } = setup()
+    hooks.frame?.({ y: 1000 + 1920, vh: 800, vw: 1200, max: 9000 })
+    expect(track.style.transform).toBe('translate3d(-1920px,0,0)')
+    window.innerWidth = 1000
+    window.innerHeight = 700
+    Object.defineProperty(track, 'scrollWidth', { configurable: true, value: 6000 })
+    hooks.measure?.()
+    // dist = 6000 - 1000 + 40 = 5040
+    expect(section.style.height).toBe('5740px')
+    hooks.frame?.({ y: 1000 + 1920, vh: 700, vw: 1000, max: 9000 })
+    expect(track.style.transform).toBe('translate3d(-1920px,0,0)')
+    hooks.frame?.({ y: 1000 + 5040, vh: 700, vw: 1000, max: 9000 })
+    expect(track.style.transform).toBe('translate3d(-5040px,0,0)')
+  })
 })

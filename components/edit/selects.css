@@ -38,3 +38,7 @@
   .frame { width: 74vw; }
   .strip__hint { display: none; }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .frame__img img { transition: none; }
+}

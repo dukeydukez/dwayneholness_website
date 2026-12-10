@@ -62,7 +62,7 @@ export function Selects() {
                 </span>
                 <div className="frame__img">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={s.src} alt={`${s.title}, ${s.note}`} width={1600} height={900} loading="lazy" decoding="async" />
+                  <img src={s.src} alt={`${s.title}, ${s.note}`} width={s.w ?? 1600} height={s.h ?? 900} loading="lazy" decoding="async" />
                 </div>
                 <p className="frame__cap mono">
                   <b>{s.title}</b>
