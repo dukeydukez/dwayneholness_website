@@ -97,7 +97,7 @@ const testimonials = [
   },
   {
     quote:
-      "Dwayne is a gifted creative leader who has a unique ability to bring initiatives to life through powerful storytelling, photography, and videography. His team's work captured the essence of our programming, events, and milestones in ways that truly validated their impact — many of which are now featured in Canadian Tire's annual DIB Year in Review.",
+      "Dwayne is a gifted creative leader who has a unique ability to bring initiatives to life through powerful storytelling, photography, and videography. His team's work captured the essence of our programming, events, and milestones in ways that truly validated their impact, many of which are now featured in Canadian Tire's annual DIB Year in Review.",
     name: "Letecia Rose",
     role: "Former Chief Equity, Diversity & Inclusion Officer, Canadian Tire",
   },
@@ -126,7 +126,7 @@ export default function SpeakingPage() {
           maxWidth: "1200px",
           margin: "0 auto",
           padding: "5rem 2rem 4rem",
-          borderBottom: "1px solid rgba(200,194,180,0.1)",
+          borderBottom: "1px solid var(--line)",
         }}
       >
         <motion.p
@@ -161,9 +161,7 @@ export default function SpeakingPage() {
         >
           Ideas worth
           <br />
-          <em style={{ fontStyle: "italic", color: "var(--gold)" }}>
-            building systems around.
-          </em>
+          building systems around.
         </motion.h1>
         <motion.p
           initial={{ opacity: 0, y: 20 }}
@@ -186,7 +184,7 @@ export default function SpeakingPage() {
       <div
         style={{
           backgroundColor: "var(--charcoal)",
-          borderBottom: "1px solid rgba(200,194,180,0.1)",
+          borderBottom: "1px solid var(--line)",
         }}
       >
         <div
@@ -255,7 +253,7 @@ export default function SpeakingPage() {
               width: "100%",
               paddingBottom: "56.25%",
               marginBottom: "3rem",
-              border: "1px solid rgba(201,168,76,0.15)",
+              border: "1px solid var(--paper-faint)",
               overflow: "hidden",
             }}
           >
@@ -327,7 +325,7 @@ export default function SpeakingPage() {
                 style={{
                   padding: "1.75rem",
                   backgroundColor: "var(--charcoal-light)",
-                  borderLeft: "3px solid rgba(201,168,76,0.4)",
+                  borderLeft: "3px solid var(--paper-dim)",
                 }}
               >
                 <p
@@ -335,7 +333,6 @@ export default function SpeakingPage() {
                     fontSize: "1rem",
                     color: "var(--cream)",
                     lineHeight: 1.7,
-                    fontStyle: "italic",
                     marginBottom: "0.75rem",
                   }}
                 >
@@ -364,7 +361,7 @@ export default function SpeakingPage() {
           maxWidth: "1200px",
           margin: "0 auto",
           padding: "5rem 2rem",
-          borderBottom: "1px solid rgba(200,194,180,0.1)",
+          borderBottom: "1px solid var(--line)",
         }}
       >
         <motion.p
@@ -401,7 +398,7 @@ export default function SpeakingPage() {
               style={{
                 padding: "2rem",
                 backgroundColor: "var(--charcoal)",
-                borderTop: "2px solid rgba(201,168,76,0.3)",
+                borderTop: "2px solid var(--paper-faint)",
               }}
             >
               <p
@@ -436,7 +433,7 @@ export default function SpeakingPage() {
           maxWidth: "1200px",
           margin: "0 auto",
           padding: "5rem 2rem",
-          borderBottom: "1px solid rgba(200,194,180,0.1)",
+          borderBottom: "1px solid var(--line)",
         }}
       >
         <motion.p
@@ -470,11 +467,11 @@ export default function SpeakingPage() {
                 padding: "2.5rem 0",
                 borderTop:
                   i === 0
-                    ? "1px solid rgba(200,194,180,0.15)"
-                    : "1px solid rgba(200,194,180,0.08)",
+                    ? "1px solid var(--paper-faint)"
+                    : "1px solid var(--line)",
                 borderBottom:
                   i === topics.length - 1
-                    ? "1px solid rgba(200,194,180,0.15)"
+                    ? "1px solid var(--paper-faint)"
                     : "none",
               }}
               className="md-grid-cols-2"
@@ -510,8 +507,8 @@ export default function SpeakingPage() {
         style={{
           backgroundColor: "var(--charcoal)",
           padding: "5rem 2rem",
-          borderTop: "1px solid rgba(200,194,180,0.08)",
-          borderBottom: "1px solid rgba(200,194,180,0.08)",
+          borderTop: "1px solid var(--line)",
+          borderBottom: "1px solid var(--line)",
         }}
       >
         <div style={{ maxWidth: "1200px", margin: "0 auto" }}>
@@ -561,7 +558,7 @@ export default function SpeakingPage() {
                 <div
                   style={{
                     overflow: "hidden",
-                    border: "1px solid rgba(201,168,76,0.12)",
+                    border: "1px solid var(--line)",
                     lineHeight: 0,
                   }}
                 >
@@ -582,12 +579,11 @@ export default function SpeakingPage() {
                 {label ? (
                   <p
                     style={{
-                      fontSize: "0.625rem",
+                      fontSize: "0.6875rem",
                       letterSpacing: "0.14em",
                       textTransform: "uppercase",
-                      color: "var(--cream-dim)",
+                      color: "var(--paper-dim)",
                       marginTop: "0.5rem",
-                      opacity: 0.55,
                       lineHeight: 0,
                     }}
                   >
@@ -605,7 +601,7 @@ export default function SpeakingPage() {
         style={{
           backgroundColor: "var(--charcoal)",
           padding: "5rem 2rem",
-          borderBottom: "1px solid rgba(200,194,180,0.1)",
+          borderBottom: "1px solid var(--line)",
         }}
       >
         <div style={{ maxWidth: "1200px", margin: "0 auto" }}>
@@ -641,7 +637,7 @@ export default function SpeakingPage() {
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ duration: 0.6, delay: i * 0.1, ease }}
                 style={{
-                  borderTop: "2px solid rgba(201,168,76,0.25)",
+                  borderTop: "2px solid var(--paper-faint)",
                   paddingTop: "2rem",
                 }}
               >
@@ -651,7 +647,6 @@ export default function SpeakingPage() {
                     color: "var(--cream)",
                     lineHeight: 1.75,
                     marginBottom: "1.5rem",
-                    fontStyle: "italic",
                   }}
                 >
                   &ldquo;{quote}&rdquo;
@@ -724,9 +719,7 @@ export default function SpeakingPage() {
         >
           Ready to bring Dwayne
           <br />
-          <em style={{ fontStyle: "italic", color: "var(--gold)" }}>
-            to your stage?
-          </em>
+          to your stage?
         </motion.h2>
         <motion.p
           initial={{ opacity: 0, y: 20 }}
@@ -750,7 +743,7 @@ export default function SpeakingPage() {
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.3, ease }}
         >
-          <a
+          <a className="rb-press"
             href="mailto:dwayne@corexcreative.com?subject=Speaking%20Inquiry"
             style={{
               display: "inline-flex",
@@ -764,10 +757,7 @@ export default function SpeakingPage() {
               textTransform: "uppercase",
               fontWeight: 600,
               textDecoration: "none",
-              transition: "background-color 0.2s ease",
             }}
-            onMouseEnter={(e) => { (e.currentTarget as HTMLAnchorElement).style.backgroundColor = "var(--gold-light)"; }}
-            onMouseLeave={(e) => { (e.currentTarget as HTMLAnchorElement).style.backgroundColor = "var(--gold)"; }}
           >
             Send an Inquiry <span aria-hidden>→</span>
           </a>
