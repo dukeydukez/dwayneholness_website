@@ -84,7 +84,7 @@ export default function WorkPage() {
           maxWidth: "1200px",
           margin: "0 auto",
           padding: "5rem 2rem 4rem",
-          borderBottom: "1px solid rgba(200,194,180,0.1)",
+          borderBottom: "1px solid var(--line)",
         }}
       >
         <motion.p
@@ -116,8 +116,7 @@ export default function WorkPage() {
             maxWidth: "16ch",
           }}
         >
-          Work that{" "}
-          <em style={{ fontStyle: "italic", color: "var(--gold)" }}>endures</em>.
+          Work that endures.
         </motion.h1>
       </div>
 
@@ -135,7 +134,7 @@ export default function WorkPage() {
           flexWrap: "wrap",
         }}
       >
-        <button
+        <button className="rb-press"
           onClick={() => handleTagChange(null)}
           style={{
             fontSize: "0.6875rem",
@@ -144,17 +143,16 @@ export default function WorkPage() {
             fontWeight: 600,
             padding: "0.4rem 1rem",
             border: "1px solid",
-            borderColor: activeTag === null ? "var(--gold)" : "rgba(200,194,180,0.2)",
-            color: activeTag === null ? "var(--gold)" : "var(--cream-dim)",
-            backgroundColor: activeTag === null ? "rgba(201,168,76,0.08)" : "transparent",
+            borderColor: activeTag === null ? "var(--paper)" : "var(--paper-faint)",
+            color: activeTag === null ? "var(--ink)" : "var(--cream-dim)",
+            backgroundColor: activeTag === null ? "var(--paper)" : "transparent",
             cursor: "pointer",
-            transition: "all 0.2s ease",
           }}
         >
           All
         </button>
         {allTags.map((tag) => (
-          <button
+          <button className="rb-press"
             key={tag}
             onClick={() => handleTagChange(activeTag === tag ? null : tag)}
             style={{
@@ -164,11 +162,10 @@ export default function WorkPage() {
               fontWeight: 600,
               padding: "0.4rem 1rem",
               border: "1px solid",
-              borderColor: activeTag === tag ? "var(--gold)" : "rgba(200,194,180,0.2)",
-              color: activeTag === tag ? "var(--gold)" : "var(--cream-dim)",
-              backgroundColor: activeTag === tag ? "rgba(201,168,76,0.08)" : "transparent",
+              borderColor: activeTag === tag ? "var(--paper)" : "var(--paper-faint)",
+              color: activeTag === tag ? "var(--ink)" : "var(--cream-dim)",
+              backgroundColor: activeTag === tag ? "var(--paper)" : "transparent",
               cursor: "pointer",
-              transition: "all 0.2s ease",
             }}
           >
             {tag}
@@ -190,14 +187,15 @@ export default function WorkPage() {
             >
               <Link href={`/work/${slug}`} style={{ textDecoration: "none", display: "block" }}>
                 <motion.div
-                  whileHover={{ x: 6, backgroundColor: "rgba(201,168,76,0.03)" }}
+                  whileHover={{ x: 6 }}
+                  whileTap={{ x: 3 }}
                   transition={{ duration: 0.2, ease: "easeOut" }}
                   style={{
                     display: "grid",
                     gridTemplateColumns: "4rem 1fr auto",
                     gap: "2.5rem",
                     padding: "3.5rem 1rem 3.5rem 0",
-                    borderBottom: "1px solid rgba(200,194,180,0.08)",
+                    borderBottom: "1px solid var(--line)",
                     alignItems: "center",
                     cursor: "pointer",
                   }}
@@ -282,11 +280,10 @@ export default function WorkPage() {
                             border: "1px solid",
                             borderColor:
                               activeTag === tag
-                                ? "rgba(201,168,76,0.4)"
-                                : "rgba(200,194,180,0.15)",
+                                ? "var(--paper-dim)"
+                                : "var(--paper-faint)",
                             backgroundColor:
-                              activeTag === tag ? "rgba(201,168,76,0.06)" : "transparent",
-                            transition: "all 0.2s ease",
+                              activeTag === tag ? "var(--line)" : "transparent",
                           }}
                         >
                           {tag}
@@ -296,11 +293,10 @@ export default function WorkPage() {
                   </div>
                   <span
                     style={{
-                      color: "var(--gold)",
+                      color: "var(--paper-dim)",
                       fontSize: "1.5rem",
                       fontWeight: 300,
                       flexShrink: 0,
-                      opacity: 0.6,
                     }}
                   >
                     →
@@ -318,11 +314,13 @@ export default function WorkPage() {
               display: "flex",
               alignItems: "center",
               justifyContent: "space-between",
+              flexWrap: "wrap",
+              gap: "1rem",
               paddingTop: "3rem",
-              borderTop: "1px solid rgba(200,194,180,0.08)",
+              borderTop: "1px solid var(--line)",
             }}
           >
-            <button
+            <button className="rb-press"
               onClick={() => changePage(page - 1)}
               disabled={page === 1}
               style={{
@@ -332,11 +330,10 @@ export default function WorkPage() {
                 fontWeight: 600,
                 padding: "0.5rem 1.25rem",
                 border: "1px solid",
-                borderColor: page === 1 ? "rgba(200,194,180,0.1)" : "rgba(200,194,180,0.25)",
-                color: page === 1 ? "rgba(200,194,180,0.25)" : "var(--cream-dim)",
+                borderColor: page === 1 ? "var(--line)" : "var(--paper-faint)",
+                color: page === 1 ? "var(--paper-faint)" : "var(--cream-dim)",
                 backgroundColor: "transparent",
                 cursor: page === 1 ? "default" : "pointer",
-                transition: "all 0.2s ease",
               }}
             >
               ← Prev
@@ -344,7 +341,7 @@ export default function WorkPage() {
 
             <div style={{ display: "flex", gap: "0.5rem" }}>
               {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
-                <button
+                <button className="rb-press"
                   key={p}
                   onClick={() => changePage(p)}
                   style={{
@@ -353,11 +350,10 @@ export default function WorkPage() {
                     fontSize: "0.75rem",
                     fontWeight: 600,
                     border: "1px solid",
-                    borderColor: p === page ? "var(--gold)" : "rgba(200,194,180,0.15)",
-                    color: p === page ? "var(--gold)" : "var(--cream-dim)",
-                    backgroundColor: p === page ? "rgba(201,168,76,0.08)" : "transparent",
+                    borderColor: p === page ? "var(--paper)" : "var(--paper-faint)",
+                    color: p === page ? "var(--ink)" : "var(--cream-dim)",
+                    backgroundColor: p === page ? "var(--paper)" : "transparent",
                     cursor: "pointer",
-                    transition: "all 0.2s ease",
                   }}
                 >
                   {p}
@@ -365,7 +361,7 @@ export default function WorkPage() {
               ))}
             </div>
 
-            <button
+            <button className="rb-press"
               onClick={() => changePage(page + 1)}
               disabled={page === totalPages}
               style={{
@@ -375,11 +371,10 @@ export default function WorkPage() {
                 fontWeight: 600,
                 padding: "0.5rem 1.25rem",
                 border: "1px solid",
-                borderColor: page === totalPages ? "rgba(200,194,180,0.1)" : "rgba(200,194,180,0.25)",
-                color: page === totalPages ? "rgba(200,194,180,0.25)" : "var(--cream-dim)",
+                borderColor: page === totalPages ? "var(--line)" : "var(--paper-faint)",
+                color: page === totalPages ? "var(--paper-faint)" : "var(--cream-dim)",
                 backgroundColor: "transparent",
                 cursor: page === totalPages ? "default" : "pointer",
-                transition: "all 0.2s ease",
               }}
             >
               Next →

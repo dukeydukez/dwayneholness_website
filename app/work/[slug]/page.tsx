@@ -153,10 +153,10 @@ export default async function WorkDetailPage({
           maxWidth: "1200px",
           margin: "0 auto",
           padding: "5rem 2rem 4rem",
-          borderBottom: "1px solid rgba(200,194,180,0.1)",
+          borderBottom: "1px solid var(--line)",
         }}
       >
-        <Link
+        <Link className="rb-press"
           href="/work"
           style={{
             fontSize: "0.75rem",
@@ -253,7 +253,7 @@ export default async function WorkDetailPage({
               width: "100%",
               aspectRatio: "16/7",
               backgroundColor: "var(--charcoal)",
-              backgroundImage: "radial-gradient(ellipse 80% 80% at 50% 50%, rgba(201,168,76,0.08) 0%, transparent 70%)",
+              backgroundImage: "radial-gradient(ellipse 80% 80% at 50% 50%, var(--line) 0%, transparent 70%)",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -265,7 +265,7 @@ export default async function WorkDetailPage({
                 fontSize: "0.6875rem",
                 letterSpacing: "0.2em",
                 textTransform: "uppercase",
-                color: "rgba(200,194,180,0.2)",
+                color: "var(--paper-dim)",
               }}
             >
               {id} / {title}
@@ -390,7 +390,7 @@ export default async function WorkDetailPage({
                 </p>
                 <div style={{ display: "flex", flexDirection: "row", flexWrap: "wrap", gap: "0.75rem", marginBottom: "3rem" }}>
                   {links.map(({ label, href }) => (
-                    <a
+                    <a className="rb-press"
                       key={href}
                       href={href}
                       target="_blank"
@@ -411,7 +411,7 @@ export default async function WorkDetailPage({
               </>
             )}
 
-            <Link
+            <Link className="rb-press"
               href="/speaking#book"
               style={{
                 display: "inline-flex",
@@ -444,7 +444,7 @@ export default async function WorkDetailPage({
       {/* Next project */}
       <div
         style={{
-          borderTop: "1px solid rgba(200,194,180,0.1)",
+          borderTop: "1px solid var(--line)",
           maxWidth: "1200px",
           margin: "0 auto",
           padding: "4rem 2rem",
@@ -461,7 +461,7 @@ export default async function WorkDetailPage({
         >
           Next Project
         </p>
-        <Link
+        <Link className="rb-press"
           href={`/work/${nextSlug}`}
           style={{
             fontFamily: "var(--font-display), sans-serif",
