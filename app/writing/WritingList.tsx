@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import type { Article } from "@/lib/articles";
 import { INITIAL_LIKES } from "@/lib/likes";
 import { formatDisplayDate } from "@/lib/dates";
+import { monoLabel } from "@/lib/ui/monoLabel";
 
 /** Render a title string with \n line breaks. *Highlight* markers render as plain text (Route B: no accent words). */
 function renderInlineTitle(text: string): React.ReactNode {
@@ -123,11 +124,9 @@ export default function WritingList({ articles = [] }: { articles: Article[] }) 
   }
 
   const sortBtnStyle = (active: boolean) => ({
-    fontSize: "0.6875rem" as const,
-    letterSpacing: "0.14em",
-    textTransform: "uppercase" as const,
-    fontWeight: 600,
-    padding: "0.4rem 1rem",
+    ...monoLabel,
+    minHeight: "2.75rem",
+    padding: "0 1rem",
     border: "1px solid",
     borderColor: active ? "var(--paper)" : "var(--paper-faint)",
     color: active ? "var(--ink)" : "var(--cream-dim)",
@@ -150,14 +149,7 @@ export default function WritingList({ articles = [] }: { articles: Article[] }) 
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease }}
-          style={{
-            fontSize: "0.6875rem",
-            letterSpacing: "0.25em",
-            textTransform: "uppercase",
-            color: "var(--gold)",
-            fontWeight: 500,
-            marginBottom: "1.5rem",
-          }}
+          style={{ ...monoLabel, color: "var(--cream-dim)", marginBottom: "1.5rem" }}
         >
           Thoughts
         </motion.p>
@@ -234,40 +226,15 @@ export default function WritingList({ articles = [] }: { articles: Article[] }) 
               transition={{ duration: 0.4, delay: i * 0.05, ease }}
               layout
             >
-              <div
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: "4rem 1fr auto",
-                  gap: "2rem",
-                  padding: "3.5rem 0",
-                  borderBottom: "1px solid var(--line)",
-                  alignItems: "start",
-                }}
-              >
+              <div className="rb-post">
                 {/* Number */}
-                <div
-                  style={{
-                    fontFamily: "var(--font-display), Georgia, serif",
-                    fontSize: "0.75rem",
-                    color: "var(--paper-dim)",
-                    paddingTop: "0.25rem",
-                  }}
-                >
+                <div style={{ ...monoLabel, color: "var(--cream-dim)", paddingTop: "0.25rem" }}>
                   {String((page - 1) * PAGE_SIZE + i + 1).padStart(2, "0")}
                 </div>
 
                 {/* Content */}
                 <div>
-                  <p
-                    style={{
-                      fontSize: "0.6875rem",
-                      letterSpacing: "0.18em",
-                      textTransform: "uppercase",
-                      color: "var(--gold)",
-                      fontWeight: 500,
-                      marginBottom: "0.5rem",
-                    }}
-                  >
+                  <p style={{ ...monoLabel, color: "var(--cream-dim)", marginBottom: "0.5rem" }}>
                     {category}
                   </p>
                   <p
@@ -276,13 +243,14 @@ export default function WritingList({ articles = [] }: { articles: Article[] }) 
                       color: "var(--cream-dim)",
                       marginBottom: "0.875rem",
                       display: "flex",
-                      gap: "0.75rem",
+                      flexWrap: "wrap",
+                      gap: "0 0.5rem",
                       alignItems: "center",
                     }}
                   >
                     <span>{formatDisplayDate(date)} · {readTime}</span>
                     {viewCounts[slug] > 0 && (
-                      <span style={{ color: "var(--paper-dim)" }}>
+                      <span style={{ color: "var(--cream-dim)" }}>
                         · {viewCounts[slug].toLocaleString()} views
                       </span>
                     )}
@@ -319,11 +287,11 @@ export default function WritingList({ articles = [] }: { articles: Article[] }) 
                   {/* Reactions */}
                   <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
                     {([
-                      { type: "heart", emoji: "♥", label: "Love" },
-                      { type: "fire", emoji: "🔥", label: "Fire" },
-                      { type: "lightbulb", emoji: "💡", label: "Insightful" },
-                      { type: "accurate", emoji: "🎯", label: "Accurate" },
-                    ] as const).map(({ type, emoji, label }) => (
+                      { type: "heart", label: "Love" },
+                      { type: "fire", label: "Fire" },
+                      { type: "lightbulb", label: "Insightful" },
+                      { type: "accurate", label: "Accurate" },
+                    ] as const).map(({ type, label }) => (
                       <button
                         key={type}
                         onClick={(e) => handleListReaction(slug, type, e)}
@@ -331,21 +299,20 @@ export default function WritingList({ articles = [] }: { articles: Article[] }) 
                         title={label}
                         className="rb-press"
                         style={{
+                          ...monoLabel,
                           display: "inline-flex",
                           alignItems: "center",
-                          gap: "0.4rem",
-                          padding: "0.4rem 0.75rem",
+                          gap: "0.5rem",
+                          minHeight: "2.75rem",
+                          padding: "0 0.75rem",
                           backgroundColor: "var(--graphite)",
                           border: "1px solid var(--paper-faint)",
-                          color: "var(--gold)",
-                          fontSize: "0.875rem",
-                          fontWeight: 700,
+                          color: "var(--cream-dim)",
                           cursor: "pointer",
-                          lineHeight: 1,
                         }}
                       >
-                        <span style={{ fontSize: "0.9375rem" }}>{emoji}</span>
-                        <span>{(reactionCounts[slug] ?? {})[type] ?? 0}</span>
+                        <span>{label}</span>
+                        <span style={{ color: "var(--cream)", fontVariantNumeric: "tabular-nums" }}>{(reactionCounts[slug] ?? {})[type] ?? 0}</span>
                       </button>
                     ))}
                   </div>
@@ -355,10 +322,10 @@ export default function WritingList({ articles = [] }: { articles: Article[] }) 
                 <Link
                   href={`/writing/${slug}`}
                   aria-label={`Read ${title.replace(/\*/g, "").replace(/\s+/g, " ").trim()}`}
-                  className="rb-press"
+                  className="rb-press rb-post__arrow"
                   style={{
                     fontSize: "1.5rem",
-                    color: "var(--paper-dim)",
+                    color: "var(--cream-dim)",
                     alignSelf: "center",
                     textDecoration: "none",
                   }}
@@ -372,30 +339,18 @@ export default function WritingList({ articles = [] }: { articles: Article[] }) 
 
         {/* Pagination */}
         {totalPages > 1 && (
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-              flexWrap: "wrap",
-              gap: "1rem",
-              paddingTop: "3rem",
-              borderTop: "1px solid var(--line)",
-            }}
-          >
+          <nav className="rb-pager" aria-label="Pages">
             <button
               onClick={() => changePage(page - 1)}
               disabled={page === 1}
-              className="rb-press"
+              className="rb-press rb-pager__prev"
               style={{
-                fontSize: "0.6875rem",
-                letterSpacing: "0.14em",
-                textTransform: "uppercase",
-                fontWeight: 600,
-                padding: "0.5rem 1.25rem",
+                ...monoLabel,
+                minHeight: "2.75rem",
+                padding: "0 1.25rem",
                 border: "1px solid",
                 borderColor: page === 1 ? "var(--line)" : "var(--paper-faint)",
-                color: page === 1 ? "var(--paper-faint)" : "var(--cream-dim)",
+                color: "var(--cream-dim)",
                 backgroundColor: "transparent",
                 cursor: page === 1 ? "default" : "pointer",
               }}
@@ -403,17 +358,17 @@ export default function WritingList({ articles = [] }: { articles: Article[] }) 
               ← Prev
             </button>
 
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
+            <div className="rb-pager__nums">
               {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
                 <button
                   key={p}
                   onClick={() => changePage(p)}
                   className="rb-press"
+                  aria-current={p === page ? "page" : undefined}
                   style={{
-                    width: "2rem",
-                    height: "2rem",
-                    fontSize: "0.75rem",
-                    fontWeight: 600,
+                    ...monoLabel,
+                    width: "2.75rem",
+                    height: "2.75rem",
                     border: "1px solid",
                     borderColor: p === page ? "var(--paper)" : "var(--paper-faint)",
                     color: p === page ? "var(--ink)" : "var(--cream-dim)",
@@ -429,23 +384,21 @@ export default function WritingList({ articles = [] }: { articles: Article[] }) 
             <button
               onClick={() => changePage(page + 1)}
               disabled={page === totalPages}
-              className="rb-press"
+              className="rb-press rb-pager__next"
               style={{
-                fontSize: "0.6875rem",
-                letterSpacing: "0.14em",
-                textTransform: "uppercase",
-                fontWeight: 600,
-                padding: "0.5rem 1.25rem",
+                ...monoLabel,
+                minHeight: "2.75rem",
+                padding: "0 1.25rem",
                 border: "1px solid",
                 borderColor: page === totalPages ? "var(--line)" : "var(--paper-faint)",
-                color: page === totalPages ? "var(--paper-faint)" : "var(--cream-dim)",
+                color: "var(--cream-dim)",
                 backgroundColor: "transparent",
                 cursor: page === totalPages ? "default" : "pointer",
               }}
             >
               Next →
             </button>
-          </div>
+          </nav>
         )}
       </div>
     </div>

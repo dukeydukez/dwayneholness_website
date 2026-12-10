@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
+import { monoLabel } from "@/lib/ui/monoLabel";
 
 export default function NewsletterSignup() {
   const [email, setEmail] = useState("");
@@ -65,16 +66,7 @@ export default function NewsletterSignup() {
         border: "1px solid var(--paper-faint)",
       }}
     >
-      <p
-        style={{
-          fontSize: "0.6875rem",
-          letterSpacing: "0.2em",
-          textTransform: "uppercase",
-          color: "var(--gold)",
-          fontWeight: 500,
-          marginBottom: "0.75rem",
-        }}
-      >
+      <p style={{ ...monoLabel, color: "var(--cream-dim)", marginBottom: "0.75rem" }}>
         Stay in the loop
       </p>
       <p
@@ -125,10 +117,7 @@ export default function NewsletterSignup() {
             padding: "0.75rem 2rem",
             backgroundColor: "var(--gold)",
             color: "var(--black)",
-            fontSize: "0.75rem",
-            letterSpacing: "0.1em",
-            textTransform: "uppercase",
-            fontWeight: 700,
+            ...monoLabel,
             border: "none",
             cursor: status === "loading" ? "wait" : "pointer",
             ...(status === "loading" ? { opacity: 0.7 } : {}),

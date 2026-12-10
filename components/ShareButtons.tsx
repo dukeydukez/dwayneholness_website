@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { monoLabel } from "@/lib/ui/monoLabel";
 
 interface ShareButtonsProps {
   title: string;
@@ -40,14 +41,12 @@ export default function ShareButtons({ title, slug }: ShareButtonsProps) {
     display: "inline-flex",
     alignItems: "center",
     gap: "0.5rem",
-    padding: "0.5rem 1rem",
+    padding: "0 1rem",
     backgroundColor: "var(--graphite)",
     border: "1px solid var(--paper-faint)",
-    color: "var(--gold)",
-    fontSize: "0.75rem",
-    fontWeight: 600 as const,
-    letterSpacing: "0.1em",
-    textTransform: "uppercase" as const,
+    ...monoLabel,
+    minHeight: "2.75rem",
+    color: "var(--cream)",
     cursor: "pointer",
   };
 
@@ -59,15 +58,7 @@ export default function ShareButtons({ title, slug }: ShareButtonsProps) {
         borderTop: "1px solid var(--line)",
       }}
     >
-      <p
-        style={{
-          fontSize: "0.6875rem",
-          letterSpacing: "0.2em",
-          textTransform: "uppercase",
-          color: "var(--paper-dim)",
-          marginBottom: "1rem",
-        }}
-      >
+      <p style={{ ...monoLabel, color: "var(--cream-dim)", marginBottom: "1rem" }}>
         Share this thought
       </p>
       <div style={{ display: "flex", gap: "0.625rem", flexWrap: "wrap" }}>

@@ -1,19 +1,26 @@
 "use client";
 import { okJson } from "@/lib/okJson";
 import { useState, useEffect, useRef, useCallback } from "react";
+import { monoLabel } from "@/lib/ui/monoLabel";
 
+/** Mono text counters in the homepage label voice; the tap floats a "+1". */
 const REACTIONS = [
-  { type: "heart", emoji: "♥", label: "Love" },
-  { type: "fire", emoji: "🔥", label: "Fire" },
-  { type: "lightbulb", emoji: "💡", label: "Insightful" },
-  { type: "accurate", emoji: "🎯", label: "Accurate" },
+  { type: "heart", label: "Love" },
+  { type: "fire", label: "Fire" },
+  { type: "lightbulb", label: "Insightful" },
+  { type: "accurate", label: "Accurate" },
 ] as const;
+
+const PLUS_ONE = "+1";
+
+const prefersReducedMotion = (): boolean =>
+  typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 interface Particle {
   id: number;
   x: number;
   y: number;
-  emoji: string;
+  text: string;
 }
 
 export default function ReactionBar({ slug }: { slug: string }) {
@@ -30,17 +37,18 @@ export default function ReactionBar({ slug }: { slug: string }) {
       .catch(() => setCounts({}));
   }, [slug]);
 
-  const spawnParticles = useCallback((emoji: string, btnEl: HTMLButtonElement) => {
+  const spawnParticles = useCallback((text: string, btnEl: HTMLButtonElement) => {
+    if (prefersReducedMotion()) return;
     const rect = btnEl.getBoundingClientRect();
     const barRect = barRef.current?.getBoundingClientRect();
     if (!barRect) return;
     const cx = rect.left - barRect.left + rect.width / 2;
     const cy = rect.top - barRect.top + rect.height / 2;
-    const newParticles: Particle[] = Array.from({ length: 5 }, () => ({
+    const newParticles: Particle[] = Array.from({ length: 1 }, () => ({
       id: nextId.current++,
       x: cx + (Math.random() - 0.5) * 20,
       y: cy,
-      emoji,
+      text,
     }));
     setParticles((p) => [...p, ...newParticles]);
     newParticles.forEach(({ id }) => {
@@ -48,12 +56,12 @@ export default function ReactionBar({ slug }: { slug: string }) {
     });
   }, []);
 
-  function handleReact(type: string, emoji: string, e: React.MouseEvent<HTMLButtonElement>) {
+  function handleReact(type: string, e: React.MouseEvent<HTMLButtonElement>) {
     setCounts((prev) => ({
       ...prev,
       [type]: ((prev ?? {})[type] ?? 0) + 1,
     }));
-    spawnParticles(emoji, e.currentTarget);
+    spawnParticles(PLUS_ONE, e.currentTarget);
     setBouncing(type);
     setTimeout(() => setBouncing(null), 300);
 
@@ -87,15 +95,7 @@ export default function ReactionBar({ slug }: { slug: string }) {
         borderTop: "1px solid var(--line)",
       }}
     >
-      <p
-        style={{
-          fontSize: "0.6875rem",
-          letterSpacing: "0.2em",
-          textTransform: "uppercase",
-          color: "var(--paper-dim)",
-          marginBottom: "1.25rem",
-        }}
-      >
+      <p style={{ ...monoLabel, color: "var(--cream-dim)", marginBottom: "1.25rem" }}>
         If this resonated
       </p>
       <div
@@ -107,38 +107,37 @@ export default function ReactionBar({ slug }: { slug: string }) {
           position: "relative",
         }}
       >
-        {REACTIONS.map(({ type, emoji, label }) => (
+        {REACTIONS.map(({ type, label }) => (
           <button className="rb-press"
             key={type}
-            onClick={(e) => handleReact(type, emoji, e)}
+            onClick={(e) => handleReact(type, e)}
             aria-label={label}
             title={label}
             style={{
+              ...monoLabel,
               display: "flex",
               alignItems: "center",
               gap: "0.625rem",
-              padding: "0.625rem 1.25rem",
+              minHeight: "2.75rem",
+              padding: "0 1rem",
               backgroundColor: "var(--graphite)",
               border: "1px solid var(--paper-faint)",
-              color: "var(--gold)",
-              fontSize: "0.9375rem",
-              fontWeight: 700,
-              letterSpacing: "0.04em",
+              color: "var(--cream-dim)",
               cursor: "pointer",
             }}
           >
+            <span>{label}</span>
             <span
               style={{
-                fontSize: "1.125rem",
-                lineHeight: 1,
+                color: "var(--cream)",
+                fontVariantNumeric: "tabular-nums",
                 display: "inline-block",
-                transform: bouncing === type ? "scale(1.4)" : "scale(1)",
+                transform: bouncing === type ? "scale(1.25)" : "scale(1)",
                 transition: "transform 0.3s cubic-bezier(0.34,1.56,0.64,1)",
               }}
             >
-              {emoji}
+              {counts[type] ?? 0}
             </span>
-            <span style={{ fontSize: "0.875rem" }}>{counts[type] ?? 0}</span>
           </button>
         ))}
 
@@ -150,14 +149,15 @@ export default function ReactionBar({ slug }: { slug: string }) {
               position: "absolute",
               left: p.x,
               top: p.y,
-              fontSize: "1rem",
+              ...monoLabel,
+              color: "var(--cream)",
               pointerEvents: "none",
               userSelect: "none",
               opacity: 0,
               animation: `reactionFloat_${p.id % 4} 0.9s ease-out forwards`,
             }}
           >
-            {p.emoji}
+            {p.text}
           </span>
         ))}
 

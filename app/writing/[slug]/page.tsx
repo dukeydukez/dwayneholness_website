@@ -11,6 +11,7 @@ import ReadingProgress from "@/components/ReadingProgress";
 import ShareButtons from "@/components/ShareButtons";
 import NewsletterSignup from "@/components/NewsletterSignup";
 import HighlightShare from "@/components/HighlightShare";
+import { monoLabel } from "@/lib/ui/monoLabel";
 
 /** Render inline markdown: [links](url) and **bold** within text. */
 function renderInlineText(text: string): React.ReactNode {
@@ -129,9 +130,7 @@ export default async function WritingPostPage({
         <Link className="rb-press"
           href="/writing"
           style={{
-            fontSize: "0.75rem",
-            letterSpacing: "0.15em",
-            textTransform: "uppercase",
+            ...monoLabel,
             color: "var(--cream-dim)",
             textDecoration: "none",
             display: "inline-flex",
@@ -162,9 +161,7 @@ export default async function WritingPostPage({
               <span
                 key={tag}
                 style={{
-                  fontSize: "0.6875rem",
-                  letterSpacing: "0.1em",
-                  textTransform: "uppercase",
+                  ...monoLabel,
                   color: "var(--cream-dim)",
                   padding: "0.25rem 0.625rem",
                   border: "1px solid var(--paper-faint)",
@@ -261,7 +258,7 @@ export default async function WritingPostPage({
                   />
                 )}
                 {block.text && (
-                  <p style={{ fontSize: "0.75rem", color: "var(--cream-dim)", marginTop: "0.75rem", opacity: 0.6, letterSpacing: "0.08em" }}>
+                  <p style={{ ...monoLabel, textTransform: "none", color: "var(--cream-dim)", marginTop: "0.75rem" }}>
                     {block.text}
                   </p>
                 )}
@@ -305,16 +302,7 @@ export default async function WritingPostPage({
                   border: "1px solid var(--line)",
                 }}
               >
-                <p
-                  style={{
-                    fontSize: "0.6875rem",
-                    letterSpacing: "0.22em",
-                    textTransform: "uppercase",
-                    color: "var(--gold)",
-                    fontWeight: 700,
-                    marginBottom: "0.625rem",
-                  }}
-                >
+                <p style={{ ...monoLabel, color: "var(--cream-dim)", marginBottom: "0.625rem" }}>
                   {cb.label}
                 </p>
                 <p
@@ -358,16 +346,7 @@ export default async function WritingPostPage({
           }}
         >
           <div>
-            <p
-              style={{
-                fontSize: "0.6875rem",
-                letterSpacing: "0.2em",
-                textTransform: "uppercase",
-                color: "var(--gold)",
-                fontWeight: 500,
-                marginBottom: "0.625rem",
-              }}
-            >
+            <p style={{ ...monoLabel, color: "var(--cream-dim)", marginBottom: "0.625rem" }}>
               Written by
             </p>
             <p
@@ -418,15 +397,7 @@ export default async function WritingPostPage({
         >
           {prevArticle && (
             <div>
-              <p
-                style={{
-                  fontSize: "0.6875rem",
-                  letterSpacing: "0.2em",
-                  textTransform: "uppercase",
-                  color: "var(--cream-dim)",
-                  marginBottom: "0.875rem",
-                }}
-              >
+              <p style={{ ...monoLabel, color: "var(--cream-dim)", marginBottom: "0.875rem" }}>
                 ← Previous Thought
               </p>
               <Link className="rb-press"
@@ -448,15 +419,7 @@ export default async function WritingPostPage({
           )}
           {nextArticle && (
             <div style={{ textAlign: prevArticle ? "right" : "left" }}>
-              <p
-                style={{
-                  fontSize: "0.6875rem",
-                  letterSpacing: "0.2em",
-                  textTransform: "uppercase",
-                  color: "var(--cream-dim)",
-                  marginBottom: "0.875rem",
-                }}
-              >
+              <p style={{ ...monoLabel, color: "var(--cream-dim)", marginBottom: "0.875rem" }}>
                 Next Thought →
               </p>
               <Link className="rb-press"

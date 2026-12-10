@@ -144,6 +144,26 @@
 .rb-press:disabled,
 .rb-press:disabled:hover { opacity: 0.4; }
 .rb-press:disabled:active { transform: none; }
+/* Writing list: post rows and pager, single column on narrow screens */
+.rb-post {
+  display: grid; grid-template-columns: 4rem 1fr auto; gap: 2rem; align-items: start;
+  padding: 3.5rem 0; border-bottom: 1px solid var(--line);
+}
+.rb-pager {
+  display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "prev nums next";
+  align-items: center; gap: 1rem; padding-top: 3rem; border-top: 1px solid var(--line);
+}
+.rb-pager__prev { grid-area: prev; }
+.rb-pager__next { grid-area: next; }
+.rb-pager__nums { grid-area: nums; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+@media (max-width: 640px) {
+  .rb-post { grid-template-columns: 1fr; gap: 0.75rem; padding: 2.5rem 0; }
+  .rb-post__arrow { display: none; }
+  .rb-pager { grid-template-columns: 1fr 1fr; grid-template-areas: "nums nums" "prev next"; }
+  .rb-pager__nums { justify-content: flex-start; }
+  .rb-pager__next { justify-self: end; }
+}
+
 :where(main) :where(a, button, input, textarea, select, [tabindex]):focus-visible {
   outline: 2px solid var(--red);
   outline-offset: 3px;

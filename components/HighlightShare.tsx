@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect, useCallback, useRef } from "react";
+import { monoLabel } from "@/lib/ui/monoLabel";
 
 export default function HighlightShare() {
   const [selection, setSelection] = useState<{
@@ -137,10 +138,7 @@ export default function HighlightShare() {
           backgroundColor: "transparent",
           border: "none",
           color: "var(--gold)",
-          fontSize: "0.6875rem",
-          fontWeight: 600,
-          letterSpacing: "0.08em",
-          textTransform: "uppercase",
+          ...monoLabel,
           cursor: "pointer",
         }}
       >
@@ -160,10 +158,7 @@ export default function HighlightShare() {
           backgroundColor: "transparent",
           border: "none",
           color: "var(--gold)",
-          fontSize: "0.6875rem",
-          fontWeight: 600,
-          letterSpacing: "0.08em",
-          textTransform: "uppercase",
+          ...monoLabel,
           cursor: "pointer",
         }}
       >
@@ -187,10 +182,7 @@ export default function HighlightShare() {
           backgroundColor: "transparent",
           border: "none",
           color: copied ? "var(--gold)" : "var(--cream-dim)",
-          fontSize: "0.6875rem",
-          fontWeight: 600,
-          letterSpacing: "0.08em",
-          textTransform: "uppercase",
+          ...monoLabel,
           cursor: "pointer",
         }}
       >
