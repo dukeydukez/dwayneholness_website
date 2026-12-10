@@ -51,7 +51,7 @@ export function Hero() {
         </div>
 
         <div className="lb lb--top hero__bar-top">
-          <span className="mono hero__slate">sc 01 · tk 07 · 2.39:1 · 23.976</span>
+          <span className="mono hero__slate">sc 01 · tk 07 · 2.39:1 · 24</span>
         </div>
 
         <div className="lb lb--bot hero__bar-bot">

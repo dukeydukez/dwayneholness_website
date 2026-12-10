@@ -68,6 +68,11 @@ describe('Hero', () => {
     expect(amb.getAttribute('loading')).toBe('lazy')
   })
 
+  it('slate reads the site frame rate, 24', () => {
+    const { container } = setup()
+    expect(container.querySelector('.hero__slate')?.textContent).toBe('sc 01 · tk 07 · 2.39:1 · 24')
+  })
+
   it('caption reads "a001 · GODfidence Conference 2026"', () => {
     setup()
     expect(screen.getByText('a001 · GODfidence Conference 2026')).toBeInTheDocument()
