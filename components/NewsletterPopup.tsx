@@ -106,6 +106,7 @@ export default function NewsletterPopup() {
 
       {/* Popup */}
       <div
+        data-testid="newsletter-popup"
         style={{
           position: "fixed",
           top: "50%",

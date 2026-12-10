@@ -206,6 +206,7 @@ export default function DiscoveryChat() {
             onClick={handleOpen}
             aria-label="Start free brand discovery session"
             className="discovery-trigger"
+            data-testid="discovery-chat"
             style={{
               position: "fixed",
               bottom: "var(--floating-offset, 2rem)",

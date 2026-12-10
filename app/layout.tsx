@@ -2,12 +2,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import { display, text, mono } from "./fonts";
 import "./globals.css";
-import Nav from "@/components/Nav";
-import Footer from "@/components/Footer";
-import ScrollToTop from "@/components/ScrollToTop";
-import NewsletterPopup from "@/components/NewsletterPopup";
-import DiscoveryChat from "@/components/DiscoveryChat";
-import ReadingProgressBar from "@/components/ReadingProgressBar";
+import { Shell } from "@/components/edit/Shell";
 import { PostHogProvider } from "./providers";
 
 const jsonLd = {
@@ -124,11 +119,6 @@ export default function RootLayout({
     <html lang="en" className={`${display.variable} ${text.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem("theme");if(t==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}})()`,
-          }}
-        />
-        <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
@@ -148,13 +138,7 @@ export default function RootLayout({
         }}
       >
         <PostHogProvider>
-          <ReadingProgressBar />
-          <Nav />
-          <main>{children}</main>
-          <Footer />
-          <ScrollToTop />
-          <NewsletterPopup />
-          <DiscoveryChat />
+          <Shell>{children}</Shell>
         </PostHogProvider>
       </body>
     </html>
