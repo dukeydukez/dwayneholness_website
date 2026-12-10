@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAllArticles, getArticleBySlug, parseMarkdownToBlocks } from "@/lib/articles";
 import type { ContentBlock } from "@/lib/articles";
+import { formatDisplayDate } from "@/lib/dates";
 import ReactionBar from "@/components/ReactionBar";
 import ViewCounter from "@/components/ViewCounter";
 import ReadingProgressBar from "@/components/ReadingProgressBar";
@@ -151,7 +152,7 @@ export default async function WritingPostPage({
             alignItems: "center",
           }}
         >
-          <span style={{ fontSize: "0.8125rem", color: "var(--cream-dim)" }}>{date}</span>
+          <span style={{ fontSize: "0.8125rem", color: "var(--cream-dim)" }}>{formatDisplayDate(date)}</span>
           <span style={{ color: "var(--paper-dim)", fontSize: "0.8125rem" }}>·</span>
           <ReadingProgress readTime={readTime} />
           <span style={{ color: "var(--paper-dim)", fontSize: "0.8125rem" }}>·</span>
@@ -272,7 +273,8 @@ export default async function WritingPostPage({
               <blockquote
                 key={i}
                 style={{
-                  borderLeft: "3px solid var(--gold)",
+                  borderTop: "1px solid var(--line)",
+                  paddingTop: "1.5rem",
                   paddingLeft: "2rem",
                   margin: "3rem 0",
                 }}
@@ -300,7 +302,7 @@ export default async function WritingPostPage({
                   margin: "2.5rem 0",
                   padding: "1.5rem 2rem",
                   backgroundColor: "var(--graphite)",
-                  borderLeft: "3px solid var(--gold)",
+                  border: "1px solid var(--line)",
                 }}
               >
                 <p

@@ -339,7 +339,7 @@ export default function WorkPage() {
               ← Prev
             </button>
 
-            <div style={{ display: "flex", gap: "0.5rem" }}>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
               {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
                 <button className="rb-press"
                   key={p}

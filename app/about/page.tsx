@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { formatDisplayDate } from "@/lib/dates";
 
 const SITE = "https://dwayneholness.com";
 const DESCRIPTION =
@@ -285,7 +286,7 @@ export default function AboutPage() {
                 {p.title}
               </a>
               <p style={{ color: "var(--cream-dim)", fontSize: "0.875rem", marginTop: "0.25rem" }}>
-                {p.outlet} · {p.date}
+                {p.outlet} · {formatDisplayDate(p.date)}
               </p>
             </li>
           ))}

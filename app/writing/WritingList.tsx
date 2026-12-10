@@ -5,6 +5,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import type { Article } from "@/lib/articles";
 import { INITIAL_LIKES } from "@/lib/likes";
+import { formatDisplayDate } from "@/lib/dates";
 
 /** Render a title string with \n line breaks. *Highlight* markers render as plain text (Route B: no accent words). */
 function renderInlineTitle(text: string): React.ReactNode {
@@ -279,7 +280,7 @@ export default function WritingList({ articles = [] }: { articles: Article[] }) 
                       alignItems: "center",
                     }}
                   >
-                    <span>{date} · {readTime}</span>
+                    <span>{formatDisplayDate(date)} · {readTime}</span>
                     {viewCounts[slug] > 0 && (
                       <span style={{ color: "var(--paper-dim)" }}>
                         · {viewCounts[slug].toLocaleString()} views
@@ -353,7 +354,7 @@ export default function WritingList({ articles = [] }: { articles: Article[] }) 
                 {/* Arrow */}
                 <Link
                   href={`/writing/${slug}`}
-                  aria-label={`Read ${title.replace(/[*\n]/g, " ")}`}
+                  aria-label={`Read ${title.replace(/\*/g, "").replace(/\s+/g, " ").trim()}`}
                   className="rb-press"
                   style={{
                     fontSize: "1.5rem",
@@ -402,7 +403,7 @@ export default function WritingList({ articles = [] }: { articles: Article[] }) 
               ← Prev
             </button>
 
-            <div style={{ display: "flex", gap: "0.5rem" }}>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
               {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
                 <button
                   key={p}
