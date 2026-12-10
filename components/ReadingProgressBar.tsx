@@ -30,9 +30,11 @@ export default function ReadingProgressBar() {
       <div
         style={{
           height: "100%",
-          width: `${progress}%`,
+          width: "100%",
+          transform: `scaleX(${progress / 100})`,
+          transformOrigin: "left",
           backgroundColor: "var(--gold)",
-          transition: "width 0.1s ease-out",
+          transition: "transform 0.1s ease-out",
         }}
       />
     </div>
