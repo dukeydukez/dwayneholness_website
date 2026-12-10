@@ -116,7 +116,7 @@ export default function PackagesPage() {
           maxWidth: "1200px",
           margin: "0 auto",
           padding: "5rem 2rem 4rem",
-          borderBottom: "1px solid rgba(200,194,180,0.1)",
+          borderBottom: "1px solid var(--line)",
         }}
       >
         <motion.p
@@ -149,8 +149,7 @@ export default function PackagesPage() {
             marginBottom: "2rem",
           }}
         >
-          Choose your{" "}
-          <em style={{ fontStyle: "italic", color: "var(--gold)" }}>path.</em>
+          Choose your path.
         </motion.h1>
         <motion.p
           initial={{ opacity: 0, y: 20 }}
@@ -179,8 +178,8 @@ export default function PackagesPage() {
               transition={{ duration: 0.7, delay: i * 0.1, ease }}
               style={{
                 padding: "3.5rem",
-                backgroundColor: highlight ? "rgba(201,168,76,0.04)" : "rgba(200,194,180,0.02)",
-                border: highlight ? "1px solid rgba(201,168,76,0.35)" : "1px solid rgba(200,194,180,0.1)",
+                backgroundColor: highlight ? "var(--graphite)" : "var(--graphite)",
+                border: highlight ? "1px solid var(--paper-faint)" : "1px solid var(--line)",
                 position: "relative",
               }}
             >
@@ -202,14 +201,14 @@ export default function PackagesPage() {
                     position: "absolute",
                     top: "1.5rem",
                     right: "2rem",
-                    fontSize: "0.625rem",
+                    fontSize: "0.6875rem",
                     letterSpacing: "0.2em",
                     textTransform: "uppercase",
                     color: "var(--gold)",
                     fontWeight: 600,
                     padding: "0.25rem 0.75rem",
-                    border: "1px solid rgba(201,168,76,0.4)",
-                    backgroundColor: "rgba(201,168,76,0.08)",
+                    border: "1px solid var(--paper-dim)",
+                    backgroundColor: "var(--graphite)",
                   }}
                 >
                   Most Popular
@@ -236,13 +235,12 @@ export default function PackagesPage() {
                       marginBottom: "0.75rem",
                     }}
                   >
-                    {id} — {label}
+                    {id} / {label}
                   </p>
                   <p
                     style={{
                       fontFamily: "var(--font-display), sans-serif",
                       fontSize: "1.125rem",
-                      fontStyle: "italic",
                       color: "var(--cream)",
                       lineHeight: 1.4,
                       marginBottom: "1.25rem",
@@ -267,8 +265,8 @@ export default function PackagesPage() {
                       color: "var(--cream-dim)",
                       lineHeight: 1.6,
                       padding: "1rem 1.25rem",
-                      borderLeft: "2px solid rgba(201,168,76,0.4)",
-                      backgroundColor: "rgba(201,168,76,0.03)",
+                      borderLeft: "2px solid var(--paper-dim)",
+                      backgroundColor: "var(--graphite)",
                     }}
                   >
                     <span style={{ color: "var(--gold)", fontWeight: 600, fontSize: "0.6875rem", letterSpacing: "0.1em", textTransform: "uppercase" }}>Who this is for: </span>
@@ -328,7 +326,7 @@ export default function PackagesPage() {
                       </li>
                     ))}
                   </ul>
-                  <a
+                  <a className="rb-press"
                     href={href}
                     target={href.startsWith("mailto") ? undefined : "_blank"}
                     rel="noopener noreferrer"
@@ -337,7 +335,7 @@ export default function PackagesPage() {
                       padding: "1rem 2rem",
                       backgroundColor: highlight ? "var(--gold)" : "transparent",
                       color: highlight ? "var(--black)" : "var(--cream-dim)",
-                      border: highlight ? "1px solid var(--gold)" : "1px solid rgba(200,194,180,0.25)",
+                      border: highlight ? "1px solid var(--gold)" : "1px solid var(--paper-faint)",
                       fontSize: "0.6875rem",
                       letterSpacing: "0.2em",
                       textTransform: "uppercase",
@@ -345,7 +343,6 @@ export default function PackagesPage() {
                       textDecoration: "none",
                       textAlign: "center",
                       cursor: "pointer",
-                      transition: "opacity 0.2s ease",
                     }}
                   >
                     {cta.toUpperCase()}
@@ -361,7 +358,7 @@ export default function PackagesPage() {
       <div
         style={{
           backgroundColor: "var(--charcoal)",
-          borderTop: "1px solid rgba(200,194,180,0.08)",
+          borderTop: "1px solid var(--line)",
           padding: "5rem 2rem",
         }}
       >
@@ -416,8 +413,8 @@ export default function PackagesPage() {
                 transition={{ duration: 0.65, delay: i * 0.08, ease }}
                 style={{
                   padding: "2.5rem",
-                  border: "1px solid rgba(200,194,180,0.08)",
-                  backgroundColor: "rgba(200,194,180,0.02)",
+                  border: "1px solid var(--line)",
+                  backgroundColor: "var(--graphite)",
                 }}
               >
                 <p
@@ -520,7 +517,7 @@ export default function PackagesPage() {
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.3, ease }}
         >
-          <a
+          <a className="rb-press"
             href="mailto:dwayne@corexcreative.com?subject=Project%20Inquiry"
             style={{
               display: "inline-block",
@@ -534,7 +531,6 @@ export default function PackagesPage() {
               fontWeight: 700,
               textDecoration: "none",
               cursor: "pointer",
-              transition: "opacity 0.2s ease",
             }}
           >
             REQUEST A QUOTE
