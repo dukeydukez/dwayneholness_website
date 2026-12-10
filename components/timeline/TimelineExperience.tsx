@@ -70,6 +70,8 @@ function Grain() {
       img.data[i + 3] = 255;
     }
     ctx.putImageData(img, 0, 0);
+    // Canvas only exists in the browser, so the tile is made after mount rather than during render.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setTile(cvs.toDataURL("image/png"));
   }, []);
   if (!tile) return null;
@@ -119,7 +121,7 @@ function Plate({ plate }: { plate: NonNullable<TimelineEvent["plate"]> }) {
 }
 
 export default function TimelineExperience() {
-  const years = useMemo(buildYears, []);
+  const years = useMemo(() => buildYears(), []);
   const reduced = useReducedMotion();
 
   const [activeYear, setActiveYear] = useState(years[0].year);
@@ -135,6 +137,8 @@ export default function TimelineExperience() {
   useEffect(() => {
     try {
       const v = localStorage.getItem("tl-view");
+      // localStorage is browser-only, so the saved view is restored after mount.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       if (v === "index") setView(v);
     } catch {}
   }, []);

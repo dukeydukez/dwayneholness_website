@@ -24,6 +24,8 @@ export default function ThemeToggle({ expanded = false }: ThemeToggleProps) {
     const stored = localStorage.getItem("theme") as Theme | null;
 
     if (isManual && stored) {
+      // localStorage is browser-only, so the stored theme is read after mount, not during render.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setTheme(stored);
       applyTheme(stored);
       return;

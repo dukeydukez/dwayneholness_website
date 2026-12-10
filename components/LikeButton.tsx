@@ -7,6 +7,8 @@ interface Particle {
   y: number;
   dx: number;
   dy: number;
+  /** Font size in rem, fixed at spawn so render stays pure. */
+  size: number;
 }
 
 export default function LikeButton({ slug }: { slug: string }) {
@@ -35,6 +37,7 @@ export default function LikeButton({ slug }: { slug: string }) {
       y: cy,
       dx: (Math.random() - 0.5) * 50,
       dy: -(30 + Math.random() * 40),
+      size: 0.8 + Math.random() * 0.5,
     }));
     setParticles((p) => [...p, ...newParticles]);
     newParticles.forEach(({ id }) => {
@@ -119,7 +122,7 @@ export default function LikeButton({ slug }: { slug: string }) {
               position: "absolute",
               left: p.x,
               top: p.y,
-              fontSize: `${0.8 + Math.random() * 0.5}rem`,
+              fontSize: `${p.size}rem`,
               color: "var(--gold)",
               pointerEvents: "none",
               userSelect: "none",

@@ -7,10 +7,6 @@ function eraFor(year: number) {
   return ERAS.find((e) => year >= e.from && year <= e.to) ?? ERAS[ERAS.length - 1];
 }
 
-function when(e: TimelineEvent) {
-  return e.date ? `${e.date} ${e.year}` : `${e.year}`;
-}
-
 /* ── Contact sheet ─────────────────────────────────────────────────────── */
 
 export function IndexView({ onJump }: { onJump: (year: number) => void }) {
