@@ -167,7 +167,7 @@ const h2 = {
 };
 
 const body = { fontSize: "1.0625rem", color: "var(--cream-dim)", lineHeight: 1.75, marginBottom: "1.25rem" };
-const section = { maxWidth: "1200px", margin: "0 auto", padding: "5rem 2rem", borderBottom: "1px solid rgba(200,194,180,0.1)" };
+const section = { maxWidth: "1200px", margin: "0 auto", padding: "5rem 2rem", borderBottom: "1px solid var(--line)" };
 const link = { color: "var(--gold)", textDecoration: "none" };
 
 export default function AboutPage() {
@@ -198,7 +198,7 @@ export default function AboutPage() {
             business at 20, graduated with honours from Humber College in 2010 and made his first hire in 2013.
           </p>
           <p style={body}>
-            <a href="https://corexcreative.com" style={link}>Corex Creative</a> has since served more than 150
+            <a className="rb-press" href="https://corexcreative.com" style={link}>Corex Creative</a> has since served more than 150
             clients, including CSA Group, Canadian Tire, the LCBO, TD Bank and Rogers. Clients stay: CSA Group for
             seven years, Canadian Tire for five. Corex has paid or employed more than 380 creatives, crew and young
             professionals, including 51 young Black professionals through a partnership with the LCBO and the CEE
@@ -217,7 +217,7 @@ export default function AboutPage() {
             width={1500}
             height={2250}
             priority
-            style={{ width: "100%", height: "auto", border: "1px solid rgba(201,168,76,0.15)" }}
+            style={{ width: "100%", height: "auto", border: "1px solid var(--paper-faint)" }}
           />
         </div>
       </div>
@@ -242,7 +242,7 @@ export default function AboutPage() {
           {honours.map((h) => (
             <li
               key={h.name}
-              style={{ display: "flex", gap: "2rem", padding: "1rem 0", borderTop: "1px solid rgba(200,194,180,0.1)" }}
+              style={{ display: "flex", gap: "2rem", padding: "1rem 0", borderTop: "1px solid var(--line)" }}
             >
               <span style={{ color: "var(--gold)", minWidth: "3rem", fontVariantNumeric: "tabular-nums" }}>{h.year}</span>
               <span style={{ color: "var(--cream)", lineHeight: 1.6 }}>
@@ -280,8 +280,8 @@ export default function AboutPage() {
         <h2 style={h2}>In the press</h2>
         <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
           {press.map((p) => (
-            <li key={p.url} style={{ padding: "1rem 0", borderTop: "1px solid rgba(200,194,180,0.1)" }}>
-              <a href={p.url} target="_blank" rel="noopener" style={{ ...link, fontSize: "1.0625rem" }}>
+            <li key={p.url} style={{ padding: "1rem 0", borderTop: "1px solid var(--line)" }}>
+              <a className="rb-press" href={p.url} target="_blank" rel="noopener" style={{ ...link, fontSize: "1.0625rem" }}>
                 {p.title}
               </a>
               <p style={{ color: "var(--cream-dim)", fontSize: "0.875rem", marginTop: "0.25rem" }}>
@@ -298,7 +298,7 @@ export default function AboutPage() {
         <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexWrap: "wrap", gap: "1.5rem" }}>
           {profiles.map((p) => (
             <li key={p.url}>
-              <a href={p.url} target="_blank" rel="me noopener" style={link}>
+              <a className="rb-press" href={p.url} target="_blank" rel="me noopener" style={link}>
                 {p.label}
               </a>
             </li>
