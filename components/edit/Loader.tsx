@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { FPS, HOUR, tc } from '@/lib/edit/timecode'
 import { lockScroll, scrollToY } from '@/lib/edit/useScroll'
 import { LOADER_FLAG } from '@/app/loader-gate'
+import './edit.css'
 import './loader.css'
 
 export const LEAD_MS = 1000

@@ -67,7 +67,7 @@ const jsonLd = {
     {
       "@type": "ProfessionalService",
       "@id": "https://dwayneholness.com/#service",
-      name: "Dwayne Holness — Brand Architecture & Strategy",
+      name: "Dwayne Holness · Brand Architecture & Strategy",
       url: "https://dwayneholness.com/packages",
       provider: { "@id": "https://dwayneholness.com/#person" },
       areaServed: { "@type": "Country", name: "Canada" },

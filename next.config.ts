@@ -35,6 +35,7 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  images: { qualities: [40, 50, 75] },
   // The Turnstile e2e server runs a second `next dev` beside the default one; a separate build dir avoids the dev lock.
   distDir: process.env.NEXT_DIST_DIR || ".next",
   async headers() {

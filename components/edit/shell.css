@@ -28,6 +28,8 @@
 .hud__nav a:not(.hud__cta):hover::after, .index__btn:hover::after,
 .hud__nav a:not(.hud__cta):focus-visible::after, .index__btn:focus-visible::after,
 .index__btn[aria-expanded='true']::after { transform: scaleX(1); }
+.hud__nav a:not(.hud__cta) { transition: opacity 0.15s var(--ease); }
+.hud__nav a:not(.hud__cta):active { opacity: 0.7; }
 .hud__cta {
   padding: 9px 14px; border: 1px solid var(--paper-faint);
   background: rgba(11, 11, 10, 0.5);

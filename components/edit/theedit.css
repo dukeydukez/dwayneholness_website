@@ -12,12 +12,10 @@
 .edit__lede { margin-top: 28px; max-width: 46ch; color: var(--paper-dim); }
 .edit__portrait { position: relative; height: min(54svh, 560px); margin: 0 0 -1px; }
 /* log plate stays desaturated; the rec plate wipes in colour. Base .grade__* rules live in scenes.css */
-.edit__portrait { outline-offset: 4px; }
-.edit__portrait:focus-visible { outline: 2px solid var(--paper); }
 .edit__portrait img { object-fit: contain; object-position: 50% 100%; }
 .edit__portrait .grade__log { filter: grayscale(1) contrast(0.8) brightness(0.92); }
-.grade--still:hover .grade__rec, .grade--still:focus-within .grade__rec { clip-path: inset(0 0 0 0); }
-.grade--still:hover .grade__line, .grade--still:focus-within .grade__line {
+.grade--still:hover .grade__rec { clip-path: inset(0 0 0 0); }
+.grade--still:hover .grade__line {
   transform: translateX(var(--gw, 1200px)); opacity: 1;
   transition: transform 0.9s var(--ease-cut), opacity 0.1s;
 }

@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useEffect, useRef } from 'react'
 import { useMeasure } from '@/lib/edit/useScroll'
 import { SCRUB_FRAMES, scrubFrameSrc, scrubIndex, scrubTc, type Scene } from '@/lib/edit/scenes'
+import './edit.css'
 
 const matches = (q: string): boolean =>
   typeof window.matchMedia === 'function' && window.matchMedia(q).matches

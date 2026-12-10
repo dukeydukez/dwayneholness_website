@@ -67,7 +67,7 @@ export function TheEdit() {
             You have traction and no media system. We find the story, cut what&apos;s noise, and leave you with positioning you can say out loud and a plan you can run.
           </p>
         </div>
-        <figure ref={portrait} className="edit__portrait grade grade--still" data-cursor="grade" tabIndex={0}>
+        <figure ref={portrait} className="edit__portrait grade grade--still" data-cursor="grade">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className="grade__log" src={PORTRAIT} alt="Dwayne Holness, hand on chin, thinking" width={1200} height={1500} loading="lazy" decoding="async" />
           {/* eslint-disable-next-line @next/next/no-img-element */}

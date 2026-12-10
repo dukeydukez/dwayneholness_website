@@ -68,4 +68,11 @@ describe('TheEdit', () => {
     expect(fig.querySelector('img.grade__rec')?.getAttribute('aria-hidden')).toBe('true')
     expect(fig.querySelector('i.grade__line')).not.toBeNull()
   })
+
+  it('portrait is decorative: not in the tab order, no focus-within reveal', () => {
+    const { container } = render(<TheEdit />)
+    expect(container.querySelector('figure.edit__portrait')!.hasAttribute('tabindex')).toBe(false)
+    const css = readFileSync(join(__dirname, 'theedit.css'), 'utf8')
+    expect(css).not.toMatch(/grade--still:focus-within/)
+  })
 })

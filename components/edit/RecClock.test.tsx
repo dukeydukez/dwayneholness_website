@@ -12,4 +12,16 @@ describe('RecClock', () => {
     act(() => { vi.advanceTimersByTime(2000) })
     expect(screen.getByText(/^01:00:0[12]:\d\d$/)).toBeInTheDocument()
   })
+
+  it('ticks without re-rendering React and stops on unmount', () => {
+    vi.useFakeTimers()
+    const clear = vi.spyOn(window, 'clearInterval')
+    const { container, unmount } = render(<RecClock />)
+    const code = container.querySelector('.hud__rec > span')!
+    act(() => { vi.advanceTimersByTime(1000) })
+    expect(code.textContent).toMatch(/^01:00:0[01]:\d\d$/)
+    expect(code.textContent).not.toBe('01:00:00:00')
+    unmount()
+    expect(clear).toHaveBeenCalled()
+  })
 })
