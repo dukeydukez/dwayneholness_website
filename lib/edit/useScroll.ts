@@ -21,6 +21,7 @@ interface Engine {
   rafId: number | null
   dirty: boolean
   locked: boolean
+  prevOverflow: string
   teardown: () => void
 }
 
@@ -41,16 +42,32 @@ function readState(e: Engine): ScrollState {
   return { y, vh, vw, max }
 }
 
+function reportSubscriberError(err: unknown): void {
+  if (typeof globalThis.reportError === 'function') globalThis.reportError(err)
+  else console.error(err)
+}
+
 function runMeasures(): void {
-  measureSubs.forEach((r) => r.current())
+  measureSubs.forEach((r) => {
+    try {
+      r.current()
+    } catch (err) {
+      reportSubscriberError(err)
+    }
+  })
 }
 
 function applyLock(e: Engine, locked: boolean): void {
-  if (e.lenis) {
-    if (locked) e.lenis.stop()
-    else e.lenis.start()
+  if (locked === e.locked) return
+  e.locked = locked
+  const root = document.documentElement
+  if (locked) {
+    e.prevOverflow = root.style.overflow
+    root.style.overflow = 'hidden'
+    e.lenis?.stop()
   } else {
-    document.documentElement.style.overflow = locked ? 'hidden' : ''
+    root.style.overflow = e.prevOverflow
+    e.lenis?.start()
   }
 }
 
@@ -60,7 +77,7 @@ export function startEngine(): void {
   const lenis = prefersReduced()
     ? null
     : new Lenis({ lerp: 0.09, smoothWheel: true, wheelMultiplier: 0.95, autoRaf: false })
-  const e: Engine = { lenis, rafId: null, dirty: false, locked: false, teardown: () => {} }
+  const e: Engine = { lenis, rafId: null, dirty: false, locked: false, prevOverflow: '', teardown: () => {} }
   engine = e
 
   const markDirty = () => {
@@ -77,13 +94,22 @@ export function startEngine(): void {
 
   const loop = (now: number) => {
     if (e.lenis) e.lenis.raf(now)
-    if (e.dirty) {
-      e.dirty = false
-      runMeasures()
+    try {
+      if (e.dirty) {
+        e.dirty = false
+        runMeasures()
+      }
+      const s = readState(e)
+      frameSubs.forEach((r) => {
+        try {
+          r.current(s)
+        } catch (err) {
+          reportSubscriberError(err)
+        }
+      })
+    } finally {
+      e.rafId = requestAnimationFrame(loop)
     }
-    const s = readState(e)
-    frameSubs.forEach((r) => r.current(s))
-    e.rafId = requestAnimationFrame(loop)
   }
 
   e.teardown = () => {
@@ -91,8 +117,11 @@ export function startEngine(): void {
     window.removeEventListener('resize', markDirty)
     window.removeEventListener('load', markDirty)
     if (e.rafId !== null) cancelAnimationFrame(e.rafId)
+    if (e.locked) {
+      document.documentElement.style.overflow = e.prevOverflow
+      e.locked = false
+    }
     e.lenis?.destroy()
-    if (!e.lenis) document.documentElement.style.overflow = ''
   }
 
   runMeasures()
@@ -105,6 +134,7 @@ export function stopEngine(): void {
   if (!engine) return
   engine.teardown()
   engine = null
+  lockedWanted = false
 }
 
 /** Per-frame callback with { y, vh, vw, max }. Latest callback is used without re-subscribing. */

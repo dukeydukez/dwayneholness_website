@@ -174,4 +174,50 @@ describe('ScrollEngine', () => {
     lockScroll(false)
     expect(l.start).toHaveBeenCalled()
   })
+
+  it('a throwing frame subscriber does not stop others or later ticks', () => {
+    const reportError = vi.fn()
+    vi.stubGlobal('reportError', reportError)
+    let thrown = false
+    const bad = vi.fn(() => {
+      if (!thrown) {
+        thrown = true
+        throw new Error('boom')
+      }
+    })
+    const good = vi.fn()
+    render(
+      <ScrollEngine>
+        <Probe onFrame={bad} onMeasure={() => {}} />
+        <Probe onFrame={good} onMeasure={() => {}} />
+      </ScrollEngine>,
+    )
+    flushFrame()
+    expect(good).toHaveBeenCalledTimes(1)
+    expect(reportError).toHaveBeenCalledTimes(1)
+    flushFrame()
+    expect(bad).toHaveBeenCalledTimes(2)
+    expect(good).toHaveBeenCalledTimes(2)
+  })
+
+  it('lockScroll hard-locks overflow, restores on unlock and on unmount', () => {
+    document.documentElement.style.overflow = 'auto'
+    const { unmount } = render(<ScrollEngine>{null}</ScrollEngine>)
+    lockScroll(true)
+    expect(document.documentElement.style.overflow).toBe('hidden')
+    lockScroll(false)
+    expect(document.documentElement.style.overflow).toBe('auto')
+    lockScroll(true)
+    unmount()
+    expect(document.documentElement.style.overflow).toBe('auto')
+    document.documentElement.style.overflow = ''
+  })
+
+  it('a remount does not start locked', () => {
+    const a = render(<ScrollEngine>{null}</ScrollEngine>)
+    lockScroll(true)
+    a.unmount()
+    render(<ScrollEngine>{null}</ScrollEngine>)
+    expect(document.documentElement.style.overflow).toBe('')
+  })
 })
