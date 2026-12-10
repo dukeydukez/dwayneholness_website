@@ -1,0 +1,64 @@
+.stage { --stage-pad: var(--pad, clamp(20px, 4vw, 64px)); padding: 10vh 0 16vh; background: var(--graphite); color: var(--paper); }
+.stage .mono { font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.01em; font-weight: 400; }
+.stage .sec-head {
+  display: flex; align-items: baseline; gap: 18px; padding: 16px var(--stage-pad) 0;
+  border-top: 1px solid var(--line); margin-bottom: 56px;
+}
+.stage .tc { color: var(--paper-dim); font-size: 13px; font-weight: 500; }
+.stage .sec-head__name { color: var(--paper-dim); }
+.stage__grid { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; padding: 0 var(--stage-pad); align-items: start; }
+.stage__title { font: 600 clamp(48px, 6.6vw, 116px)/0.9 var(--f-display); letter-spacing: -0.045em; }
+.stage__lede { margin-top: 28px; color: var(--paper-dim); max-width: 40ch; }
+.stage__quote { margin-top: 30px; font: 500 clamp(22px, 2vw, 30px)/1.25 var(--f-display); letter-spacing: -0.02em; }
+.stage__label { display: block; margin-bottom: 10px; color: var(--paper-dim); }
+.talks { margin-top: 36px; border-top: 1px solid var(--line); list-style: none; padding: 0; }
+.talks li {
+  display: flex; gap: 16px; align-items: baseline; padding: 13px 0; border-bottom: 1px solid var(--line);
+  font: 500 18px/1.3 var(--f-text);
+}
+.talks .mono { color: var(--paper-dim); }
+.stage__formats { margin-top: 18px; color: var(--paper-dim); }
+.stage .btn {
+  display: inline-flex; align-items: center; gap: 12px; margin-top: 34px;
+  padding: 16px 22px; background: var(--paper); color: var(--ink);
+  font: 500 16px/1 var(--f-text); text-decoration: none;
+  transition: transform 0.3s var(--ease), opacity 0.2s;
+}
+.stage .btn .rec-dot { background: var(--red-ink); }
+.stage .btn:hover { transform: translateY(-2px); opacity: 0.92; }
+.stage .btn:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
+.stage .btn:active { transform: translateY(0) scale(0.98); }
+
+.multicam { display: grid; grid-template-columns: 1fr 172px; gap: 14px; position: sticky; top: 90px; }
+.pgm { position: relative; margin: 0; aspect-ratio: 4 / 5; max-height: 74svh; overflow: hidden; background: #000; outline: 2px solid var(--red); outline-offset: -2px; }
+.pgm__img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.pgm__tag { position: absolute; left: 12px; top: 12px; display: inline-flex; gap: 8px; align-items: center; background: rgba(0, 0, 0, 0.6); padding: 4px 8px; color: #fff; font-size: 11px; }
+.pgm__cap { position: absolute; left: 12px; bottom: 12px; right: 12px; color: #fff; background: rgba(0, 0, 0, 0.55); padding: 5px 8px; width: max-content; max-width: calc(100% - 24px); }
+.angles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-content: start; list-style: none; margin: 0; padding: 0; }
+.angle {
+  position: relative; display: block; width: 100%; padding: 0; border: 0; background: #000; cursor: pointer;
+  aspect-ratio: 4 / 5; overflow: hidden; outline: 1px solid var(--line); outline-offset: -1px;
+  transition: transform 0.25s var(--ease);
+}
+.angle img {
+  display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%;
+  filter: grayscale(1) contrast(0.8) brightness(0.9);
+  transition: filter 0.4s var(--ease);
+}
+.angle span { position: absolute; left: 7px; top: 6px; color: #fff; font-size: 11px; text-transform: uppercase; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8); }
+.angle:hover img, .angle:focus-visible img { filter: none; }
+.angle:focus-visible { outline: 2px solid var(--paper); outline-offset: -2px; }
+.angle:active { transform: scale(0.97); }
+.angle.is-live { outline: 2px solid var(--red); outline-offset: -2px; }
+.angle.is-live img { filter: none; }
+.multicam__hint { grid-column: 1 / -1; color: var(--paper-dim); }
+
+@media (max-width: 900px) {
+  .stage .sec-head { margin-bottom: 36px; flex-wrap: wrap; gap: 8px 14px; }
+  .stage__grid { grid-template-columns: 1fr; gap: 48px; }
+  .multicam { position: relative; top: 0; grid-template-columns: 1fr; }
+  .angles { grid-template-columns: repeat(6, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage .btn, .angle, .angle img { transition: none; }
+}
