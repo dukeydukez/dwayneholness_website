@@ -4,6 +4,7 @@ import { display, text, mono } from "./fonts";
 import "./globals.css";
 import { Shell } from "@/components/edit/Shell";
 import { PostHogProvider } from "./providers";
+import { LoaderGate } from "./loader-gate";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -118,6 +119,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${display.variable} ${text.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
+        <LoaderGate />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

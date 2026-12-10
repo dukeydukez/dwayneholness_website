@@ -1,0 +1,78 @@
+/* Route B loader: film leader into dailies. Animates opacity/transform only. */
+.loader { display: none; }
+.is-loading .loader {
+  display: block; position: fixed; inset: 0; z-index: 100; background: var(--bar);
+}
+.is-loading body { overflow: hidden; }
+
+.loader__bar {
+  position: absolute; left: 0; right: 0; height: var(--lbar, 12vh); z-index: 5;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 var(--pad, clamp(20px, 4vw, 64px)); color: var(--paper-dim);
+  background: var(--bar);
+}
+.loader__bar--top { top: 0; align-items: flex-end; padding-bottom: 14px; }
+.loader__bar--bot { bottom: var(--tl-h, 64px); align-items: flex-start; padding-top: 14px; }
+.loader .mono { font: 400 12px/1 var(--f-mono); letter-spacing: 0.01em; }
+
+.loader__frame {
+  position: absolute; left: 0; right: 0;
+  top: var(--lbar, 12vh); bottom: calc(var(--lbar, 12vh) + var(--tl-h, 64px));
+  overflow: hidden; background: #171614;
+}
+.loader__skip {
+  background: none; border: 1px solid var(--paper-faint); padding: 8px 12px;
+  color: var(--paper-dim); font: 400 12px/1 var(--f-mono); cursor: pointer;
+  transition: opacity 0.2s, transform 0.2s var(--ease);
+}
+.loader__skip:hover { color: var(--paper); border-color: var(--paper-dim); }
+.loader__skip:focus-visible { color: var(--paper); outline: 2px solid var(--red); outline-offset: 3px; }
+.loader__skip:active { transform: scale(0.96); }
+.loader__skip kbd { font: inherit; opacity: 0.6; margin-left: 6px; }
+.loader__count { color: var(--paper); font-size: 13px; }
+
+.leader {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  background: radial-gradient(60% 80% at 50% 50%, #2a2724 0%, #151412 70%);
+}
+.leader__dial { position: relative; height: 86%; aspect-ratio: 1; display: grid; place-items: center; }
+.leader__sweep {
+  position: absolute; inset: 3%; border-radius: 50%;
+  background: conic-gradient(rgba(236, 229, 214, 0.2) var(--sweep, 0deg), transparent 0);
+}
+.leader__rings { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: rgba(236, 229, 214, 0.42); stroke-width: 1.2; }
+.leader__num {
+  position: relative; font: 600 clamp(90px, 30vh, 340px)/1 var(--f-display);
+  color: var(--paper); letter-spacing: -0.04em;
+}
+
+.dailies { position: absolute; inset: 0; opacity: 0; }
+.is-dailies .dailies { opacity: 1; }
+.is-dailies .leader { opacity: 0; }
+.dailies__plate {
+  position: absolute; inset: 0; background: #cfd0d2;
+  filter: contrast(0.78) saturate(0.5) brightness(1.06) sepia(0.06);
+}
+.dailies__img {
+  position: absolute; left: 50%; top: -6%; height: 146%; width: auto;
+  transform: translateX(-50%);
+}
+.burn {
+  position: absolute; z-index: 2; color: #fff;
+  text-shadow: 0 0 2px rgba(0, 0, 0, 0.8);
+  background: rgba(0, 0, 0, 0.55); padding: 3px 7px;
+}
+.burn--tl { left: 14px; top: 12px; }
+.burn--tr { right: 14px; top: 12px; }
+.burn--bc { left: 50%; bottom: 14px; transform: translateX(-50%); font-size: 15px; padding: 4px 10px; }
+
+.weave { animation: loader-weave 0.42s steps(1) infinite; }
+@keyframes loader-weave {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(0.4px, -0.5px); }
+  50% { transform: translate(-0.3px, 0.4px); }
+  75% { transform: translate(0.2px, 0.6px) rotate(0.01deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .weave { animation: none; }
+}
