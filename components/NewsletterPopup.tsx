@@ -253,7 +253,7 @@ export default function NewsletterPopup() {
             </form>
 
             {status === "error" && (
-              <p style={{ fontSize: "0.75rem", color: "#ff8a7d", marginTop: "0.75rem" }}>
+              <p style={{ fontSize: "0.75rem", color: "var(--err)", marginTop: "0.75rem" }}>
                 Something went wrong. Please try again.
               </p>
             )}

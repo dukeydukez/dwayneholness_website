@@ -178,7 +178,7 @@ export default function PackagesPage() {
               transition={{ duration: 0.7, delay: i * 0.1, ease }}
               style={{
                 padding: "3.5rem",
-                backgroundColor: highlight ? "var(--graphite)" : "var(--graphite)",
+                backgroundColor: "var(--graphite)",
                 border: highlight ? "1px solid var(--paper-faint)" : "1px solid var(--line)",
                 position: "relative",
               }}
@@ -265,7 +265,7 @@ export default function PackagesPage() {
                       color: "var(--cream-dim)",
                       lineHeight: 1.6,
                       padding: "1rem 1.25rem",
-                      borderLeft: "2px solid var(--paper-dim)",
+                      border: "1px solid var(--line)",
                       backgroundColor: "var(--graphite)",
                     }}
                   >

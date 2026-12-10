@@ -12,6 +12,8 @@
   --line: rgba(236, 229, 214, 0.1);
   --red: #e03a2b;
   --red-ink: #b3261a;
+  /* AA-safe error tint for small text on graphite (--red is 4.26:1 there) */
+  --err: #ff8a7d;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-cut: cubic-bezier(0.7, 0, 0.2, 1);
 
@@ -124,7 +126,8 @@
 }
 .rb-press:hover { opacity: 0.72; }
 .rb-press:active { transform: scale(0.97); }
-.rb-press:disabled { opacity: 0.4; }
+.rb-press:disabled,
+.rb-press:disabled:hover { opacity: 0.4; }
 .rb-press:disabled:active { transform: none; }
 :where(main) :where(a, button, input, textarea, select, [tabindex]):focus-visible {
   outline: 2px solid var(--red);

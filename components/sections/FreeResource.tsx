@@ -300,7 +300,7 @@ export default function FreeResource() {
                   <p
                     style={{
                       fontSize: "0.75rem",
-                      color: "#ff8a7d",
+                      color: "var(--err)",
                       marginBottom: "0.75rem",
                     }}
                   >

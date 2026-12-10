@@ -35,7 +35,7 @@ export default function NewsletterSignup() {
           marginTop: "3rem",
           padding: "2.5rem",
           backgroundColor: "var(--graphite)",
-          borderLeft: "3px solid var(--gold)",
+          border: "1px solid var(--line)",
         }}
       >
         <p
@@ -144,7 +144,7 @@ export default function NewsletterSignup() {
         </Link>
       </p>
       {status === "error" && (
-        <p style={{ fontSize: "0.8125rem", color: "#ff8a7d", marginTop: "0.75rem" }}>
+        <p style={{ fontSize: "0.8125rem", color: "var(--err)", marginTop: "0.75rem" }}>
           Something went wrong. Please try again.
         </p>
       )}

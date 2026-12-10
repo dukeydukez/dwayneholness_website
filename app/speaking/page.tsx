@@ -325,7 +325,7 @@ export default function SpeakingPage() {
                 style={{
                   padding: "1.75rem",
                   backgroundColor: "var(--charcoal-light)",
-                  borderLeft: "3px solid var(--paper-dim)",
+                  border: "1px solid var(--line)",
                 }}
               >
                 <p

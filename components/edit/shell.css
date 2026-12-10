@@ -31,7 +31,7 @@
 .hud__cta {
   padding: 9px 14px; border: 1px solid var(--paper-faint);
   background: rgba(11, 11, 10, 0.5);
-  transition: transform 0.25s var(--ease), border-color 0.2s;
+  transition: transform 0.25s var(--ease);
 }
 .hud__cta:hover { border-color: var(--red); }
 .hud__cta:active { transform: scale(0.97); }
