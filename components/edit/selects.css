@@ -31,7 +31,8 @@
   position: absolute; left: 0; right: 0; top: -26px; display: flex; justify-content: space-between;
   color: var(--paper-dim); font-size: 11px;
 }
-.frame__cap { display: flex; gap: 10px; color: var(--paper-dim); position: absolute; left: 10px; bottom: 10px; max-width: calc(100% - 20px); margin: 0; background: rgba(0, 0, 0, 0.62); padding: 7px 10px; z-index: 2; }
+/* worst case over a white pixel: note 4.72:1, title higher (evidence-pack.md contrast table) */
+.frame__cap { display: flex; gap: 10px; color: rgba(236, 229, 214, 0.72); position: absolute; left: 10px; bottom: 10px; max-width: calc(100% - 20px); margin: 0; background: rgba(0, 0, 0, 0.72); padding: 7px 10px; z-index: 2; }
 .frame__cap b { color: var(--paper); font-weight: 500; }
 
 @media (max-width: 760px) {
