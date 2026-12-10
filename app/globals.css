@@ -1,35 +1,33 @@
-@import "tailwindcss";
-
 :root {
-  --black: #0a0a0a;
-  --charcoal: #111111;
-  --charcoal-light: #1a1a1a;
-  --cream: #f0ebe0;
-  --cream-dim: #c8c2b4;
-  --gold: #c9a84c;
-  --gold-light: #e0bf72;
-  --nav-bg-scrolled: rgba(10, 10, 10, 0.92);
-  /* Inter is used for all type — --font-display kept as alias for backwards compat */
-  --font-display: var(--font-body);
+  --graphite: #131312;
+  --graphite-2: #1b1a18;
+  --graphite-3: #252421;
+  --bar: #050505;
+  --ink: #0b0b0a;
+  --paper: #ece5d6;
+  --paper-dim: rgba(236, 229, 214, 0.56);
+  --paper-faint: rgba(236, 229, 214, 0.16);
+  --line: rgba(236, 229, 214, 0.1);
+  --red: #e03a2b;
+  --red-ink: #b3261a;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-cut: cubic-bezier(0.7, 0, 0.2, 1);
+
+  /* Legacy aliases so inner pages re-skin without edits */
+  --black: var(--bar);
+  --charcoal: var(--graphite);
+  --charcoal-light: var(--graphite-2);
+  --cream: var(--paper);
+  --cream-dim: rgba(236, 229, 214, 0.72);
+  --gold: var(--paper);
+  --gold-light: var(--paper);
+  --nav-bg-scrolled: rgba(5, 5, 5, 0.92);
+  --font-display: var(--f-display);
+  --font-body: var(--f-text);
 }
 
-/* Light mode overrides */
-[data-theme="light"] {
-  --black: #f5f2ed;
-  --charcoal: #eae5dd;
-  --charcoal-light: #e0dbd3;
-  --cream: #1a1612;
-  --nav-bg-scrolled: rgba(245, 242, 237, 0.95);
-  --cream-dim: #5a5347;
-  --gold: #a07d2e;
-  --gold-light: #c49a30;
-}
-
-/* Themed article images — swap dark/light based on data-theme */
+/* Themed article images: dark only */
 .themed-img-dark { display: block !important; }
-.themed-img-light { display: none !important; }
-[data-theme="light"] .themed-img-dark { display: none !important; }
-[data-theme="light"] .themed-img-light { display: block !important; }
 
 /* Responsive visibility helpers */
 .desktop-only {
