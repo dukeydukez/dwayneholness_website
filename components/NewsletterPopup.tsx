@@ -118,7 +118,7 @@ export default function NewsletterPopup() {
           width: "90%",
           maxWidth: "480px",
           backgroundColor: "var(--charcoal)",
-          border: "1px solid rgba(201,168,76,0.2)",
+          border: "1px solid var(--paper-faint)",
           padding: "3rem 2.5rem",
           opacity: closing ? 0 : 1,
           transition: "opacity 0.3s ease, transform 0.3s ease",
@@ -165,10 +165,10 @@ export default function NewsletterPopup() {
                 color: "var(--gold)",
               }}
             >
-              You're in.
+              You&apos;re in.
             </p>
             <p style={{ fontSize: "0.875rem", color: "var(--cream-dim)", marginTop: "0.75rem" }}>
-              You'll hear from me when there's something worth reading.
+              You&apos;ll hear from me when there&apos;s something worth reading.
             </p>
           </div>
         ) : (
@@ -224,8 +224,8 @@ export default function NewsletterPopup() {
                 style={{
                   flex: "1 1 200px",
                   padding: "0.8rem 1.25rem",
-                  backgroundColor: "rgba(200,194,180,0.06)",
-                  border: "1px solid rgba(201,168,76,0.25)",
+                  backgroundColor: "var(--graphite)",
+                  border: "1px solid var(--paper-faint)",
                   color: "var(--cream)",
                   fontSize: "0.9375rem",
                   outline: "none",
@@ -253,7 +253,7 @@ export default function NewsletterPopup() {
             </form>
 
             {status === "error" && (
-              <p style={{ fontSize: "0.75rem", color: "#e55", marginTop: "0.75rem" }}>
+              <p style={{ fontSize: "0.75rem", color: "#ff8a7d", marginTop: "0.75rem" }}>
                 Something went wrong. Please try again.
               </p>
             )}

@@ -97,14 +97,14 @@ export default function WhoIWorkWith() {
               style={{
                 padding: "2.5rem 2rem",
                 backgroundColor: "var(--charcoal)",
-                border: "1px solid rgba(200,194,180,0.08)",
+                border: "1px solid var(--line)",
                 display: "flex",
                 flexDirection: "column",
                 gap: "1.25rem",
                 transition: "border-color 0.3s ease",
               }}
               whileHover={{
-                borderColor: "rgba(201,168,76,0.25)",
+                borderColor: "var(--paper-faint)",
               }}
             >
               <span
@@ -144,7 +144,7 @@ export default function WhoIWorkWith() {
                   color: "var(--cream)",
                   lineHeight: 1.6,
                   paddingLeft: "1rem",
-                  borderLeft: "1px solid rgba(201,168,76,0.3)",
+                  borderLeft: "1px solid var(--paper-faint)",
                   fontWeight: 500,
                 }}
               >

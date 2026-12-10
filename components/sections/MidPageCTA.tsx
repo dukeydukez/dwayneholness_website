@@ -20,7 +20,7 @@ export default function MidPageCTA() {
           position: "absolute",
           inset: 0,
           backgroundImage:
-            "radial-gradient(ellipse 60% 100% at 50% 50%, rgba(201,168,76,0.04) 0%, transparent 70%)",
+            "radial-gradient(ellipse 60% 100% at 50% 50%, var(--line) 0%, transparent 70%)",
           pointerEvents: "none",
         }}
       />
@@ -98,7 +98,7 @@ export default function MidPageCTA() {
           }}
           onMouseEnter={(e) =>
             ((e.currentTarget as HTMLElement).style.boxShadow =
-              "0 0 28px rgba(201,168,76,0.5)")
+              "0 0 28px var(--paper-dim)")
           }
           onMouseLeave={(e) =>
             ((e.currentTarget as HTMLElement).style.boxShadow = "none")

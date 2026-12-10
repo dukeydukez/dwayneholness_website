@@ -23,7 +23,7 @@ export default function ReadingProgressBar() {
         right: 0,
         height: "3px",
         zIndex: 100,
-        backgroundColor: "rgba(201,168,76,0.1)",
+        backgroundColor: "var(--line)",
         pointerEvents: "none",
       }}
     >

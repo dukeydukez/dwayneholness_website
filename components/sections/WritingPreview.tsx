@@ -113,7 +113,7 @@ export default function WritingPreview({ posts = [] }: { posts: Pick<Article, "s
                   height: "100%",
                   padding: "2rem",
                   backgroundColor: "var(--charcoal)",
-                  borderTop: "2px solid rgba(201,168,76,0.3)",
+                  borderTop: "2px solid var(--paper-faint)",
                   textDecoration: "none",
                   transition: "border-color 0.2s ease",
                 }}
@@ -123,7 +123,7 @@ export default function WritingPreview({ posts = [] }: { posts: Pick<Article, "s
                 }
                 onMouseLeave={(e) =>
                   ((e.currentTarget as HTMLElement).style.borderTopColor =
-                    "rgba(201,168,76,0.3)")
+                    "var(--paper-faint)")
                 }
               >
                 <p

@@ -217,12 +217,12 @@ export default function DiscoveryChat() {
               gap: "0.625rem",
               padding: "0.75rem 1.25rem",
               backgroundColor: "var(--charcoal)",
-              border: "1px solid rgba(201,168,76,0.4)",
+              border: "1px solid var(--paper-dim)",
               color: "var(--cream)",
               cursor: "pointer",
               backdropFilter: "blur(12px)",
               boxShadow:
-                "0 8px 32px rgba(0,0,0,0.4), 0 0 0 1px rgba(201,168,76,0.08)",
+                "0 8px 32px rgba(0,0,0,0.4), 0 0 0 1px var(--line)",
               transition: "box-shadow 0.3s ease",
             }}
           >
@@ -281,11 +281,11 @@ export default function DiscoveryChat() {
               width: "min(400px, calc(100vw - 4rem))",
               height: "min(560px, calc(100vh - 6rem))",
               backgroundColor: "var(--charcoal)",
-              border: "1px solid rgba(201,168,76,0.2)",
+              border: "1px solid var(--paper-faint)",
               display: "flex",
               flexDirection: "column",
               boxShadow:
-                "0 24px 64px rgba(0,0,0,0.6), 0 0 0 1px rgba(201,168,76,0.06)",
+                "0 24px 64px rgba(0,0,0,0.6), 0 0 0 1px var(--line)",
               overflow: "hidden",
             }}
           >
@@ -293,7 +293,7 @@ export default function DiscoveryChat() {
             <div
               style={{
                 padding: "1rem 1.25rem",
-                borderBottom: "1px solid rgba(200,194,180,0.08)",
+                borderBottom: "1px solid var(--line)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "space-between",
@@ -350,7 +350,7 @@ export default function DiscoveryChat() {
               <div
                 style={{
                   height: "2px",
-                  backgroundColor: "rgba(200,194,180,0.08)",
+                  backgroundColor: "var(--graphite)",
                   flexShrink: 0,
                 }}
               >
@@ -400,12 +400,12 @@ export default function DiscoveryChat() {
                           padding: "0.75rem 1rem",
                           backgroundColor:
                             msg.role === "user"
-                              ? "rgba(201,168,76,0.12)"
-                              : "rgba(200,194,180,0.06)",
+                              ? "var(--line)"
+                              : "var(--line)",
                           border:
                             msg.role === "user"
-                              ? "1px solid rgba(201,168,76,0.25)"
-                              : "1px solid rgba(200,194,180,0.1)",
+                              ? "1px solid var(--paper-faint)"
+                              : "1px solid var(--line)",
                           fontSize: "0.875rem",
                           lineHeight: 1.6,
                           color:
@@ -430,8 +430,8 @@ export default function DiscoveryChat() {
                       <div
                         style={{
                           padding: "0.75rem 1rem",
-                          backgroundColor: "rgba(200,194,180,0.06)",
-                          border: "1px solid rgba(200,194,180,0.1)",
+                          backgroundColor: "var(--graphite)",
+                          border: "1px solid var(--line)",
                           display: "flex",
                           gap: "0.3rem",
                           alignItems: "center",
@@ -463,8 +463,8 @@ export default function DiscoveryChat() {
                       style={{
                         marginTop: "0.5rem",
                         padding: "1.25rem",
-                        backgroundColor: "rgba(201,168,76,0.05)",
-                        border: "1px solid rgba(201,168,76,0.2)",
+                        backgroundColor: "var(--graphite)",
+                        border: "1px solid var(--paper-faint)",
                       }}
                     >
                       <p
@@ -489,10 +489,10 @@ export default function DiscoveryChat() {
                           style={{
                             width: "100%",
                             padding: "0.625rem 0.875rem",
-                            backgroundColor: "rgba(200,194,180,0.06)",
+                            backgroundColor: "var(--graphite)",
                             border: emailError
-                              ? "1px solid rgba(220,80,80,0.5)"
-                              : "1px solid rgba(200,194,180,0.2)",
+                              ? "1px solid var(--red)"
+                              : "1px solid var(--paper-faint)",
                             color: "var(--cream)",
                             fontSize: "0.875rem",
                             outline: "none",
@@ -504,7 +504,7 @@ export default function DiscoveryChat() {
                           <p
                             style={{
                               fontSize: "0.75rem",
-                              color: "rgba(220,80,80,0.9)",
+                              color: "#ff8a7d",
                               marginBottom: "0.625rem",
                             }}
                           >
@@ -593,7 +593,7 @@ export default function DiscoveryChat() {
                   <div
                     style={{
                       height: "1px",
-                      backgroundColor: "rgba(201,168,76,0.15)",
+                      backgroundColor: "var(--paper-faint)",
                       margin: "0.5rem 0",
                     }}
                   />
@@ -627,7 +627,7 @@ export default function DiscoveryChat() {
               <div
                 style={{
                   padding: "0.875rem 1.25rem",
-                  borderTop: "1px solid rgba(200,194,180,0.08)",
+                  borderTop: "1px solid var(--line)",
                   display: "flex",
                   gap: "0.625rem",
                   flexShrink: 0,
@@ -644,8 +644,8 @@ export default function DiscoveryChat() {
                   style={{
                     flex: 1,
                     padding: "0.625rem 0.875rem",
-                    backgroundColor: "rgba(200,194,180,0.06)",
-                    border: "1px solid rgba(200,194,180,0.15)",
+                    backgroundColor: "var(--graphite)",
+                    border: "1px solid var(--paper-faint)",
                     color: "var(--cream)",
                     fontSize: "0.875rem",
                     outline: "none",
@@ -663,7 +663,7 @@ export default function DiscoveryChat() {
                     justifyContent: "center",
                     backgroundColor:
                       loading || !input.trim()
-                        ? "rgba(201,168,76,0.15)"
+                        ? "var(--paper-faint)"
                         : "var(--gold)",
                     border: "none",
                     color:
@@ -695,7 +695,7 @@ export default function DiscoveryChat() {
             <div
               style={{
                 padding: "0.5rem 1.25rem",
-                borderTop: "1px solid rgba(200,194,180,0.05)",
+                borderTop: "1px solid var(--line)",
                 flexShrink: 0,
               }}
             >
@@ -704,7 +704,7 @@ export default function DiscoveryChat() {
                   fontSize: "0.625rem",
                   letterSpacing: "0.12em",
                   textTransform: "uppercase",
-                  color: "rgba(200,194,180,0.25)",
+                  color: "var(--paper-faint)",
                   textAlign: "center",
                 }}
               >
@@ -727,8 +727,8 @@ export default function DiscoveryChat() {
           30% { transform: translateY(-4px); opacity: 1; }
         }
         .discovery-trigger:hover {
-          box-shadow: 0 8px 32px rgba(0,0,0,0.4), 0 0 20px rgba(201,168,76,0.35), 0 0 40px rgba(201,168,76,0.15) !important;
-          border-color: rgba(201,168,76,0.7) !important;
+          box-shadow: 0 8px 32px rgba(0,0,0,0.4), 0 0 20px var(--paper-faint), 0 0 40px var(--paper-faint) !important;
+          border-color: var(--paper-dim) !important;
         }
       `}</style>
     </>

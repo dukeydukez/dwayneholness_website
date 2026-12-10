@@ -53,7 +53,7 @@ export default function FreeResource() {
           position: "absolute",
           inset: 0,
           backgroundImage:
-            "radial-gradient(ellipse 80% 60% at 30% 50%, rgba(201,168,76,0.04) 0%, transparent 70%)",
+            "radial-gradient(ellipse 80% 60% at 30% 50%, var(--line) 0%, transparent 70%)",
           pointerEvents: "none",
         }}
       />
@@ -172,7 +172,7 @@ export default function FreeResource() {
           style={{
             padding: "3rem 2.5rem",
             backgroundColor: "var(--black)",
-            border: "1px solid rgba(200,194,180,0.1)",
+            border: "1px solid var(--line)",
           }}
         >
           {submitted ? (
@@ -219,7 +219,7 @@ export default function FreeResource() {
                 }}
                 onMouseEnter={(e) =>
                   ((e.currentTarget as HTMLElement).style.boxShadow =
-                    "0 0 28px rgba(201,168,76,0.5)")
+                    "0 0 28px var(--paper-dim)")
                 }
                 onMouseLeave={(e) =>
                   ((e.currentTarget as HTMLElement).style.boxShadow = "none")
@@ -274,10 +274,10 @@ export default function FreeResource() {
                   style={{
                     width: "100%",
                     padding: "0.875rem 1rem",
-                    backgroundColor: "rgba(200,194,180,0.06)",
+                    backgroundColor: "var(--graphite)",
                     border: error
-                      ? "1px solid rgba(220,80,80,0.5)"
-                      : "1px solid rgba(200,194,180,0.15)",
+                      ? "1px solid var(--red)"
+                      : "1px solid var(--paper-faint)",
                     color: "var(--cream)",
                     fontSize: "0.9375rem",
                     outline: "none",
@@ -288,19 +288,19 @@ export default function FreeResource() {
                   onFocus={(e) => {
                     if (!error)
                       (e.currentTarget as HTMLElement).style.borderColor =
-                        "rgba(201,168,76,0.4)";
+                        "var(--paper-dim)";
                   }}
                   onBlur={(e) => {
                     if (!error)
                       (e.currentTarget as HTMLElement).style.borderColor =
-                        "rgba(200,194,180,0.15)";
+                        "var(--paper-faint)";
                   }}
                 />
                 {error && (
                   <p
                     style={{
                       fontSize: "0.75rem",
-                      color: "rgba(220,80,80,0.9)",
+                      color: "#ff8a7d",
                       marginBottom: "0.75rem",
                     }}
                   >
@@ -327,7 +327,7 @@ export default function FreeResource() {
                   onMouseEnter={(e) => {
                     if (!loading)
                       (e.currentTarget as HTMLElement).style.boxShadow =
-                        "0 0 28px rgba(201,168,76,0.5)";
+                        "0 0 28px var(--paper-dim)";
                   }}
                   onMouseLeave={(e) =>
                     ((e.currentTarget as HTMLElement).style.boxShadow = "none")

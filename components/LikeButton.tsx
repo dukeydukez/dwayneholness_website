@@ -73,7 +73,7 @@ export default function LikeButton({ slug }: { slug: string }) {
         gap: "1.25rem",
         marginTop: "3rem",
         paddingTop: "2.5rem",
-        borderTop: "1px solid rgba(200,194,180,0.1)",
+        borderTop: "1px solid var(--line)",
       }}
     >
       <div style={{ position: "relative", display: "inline-block" }}>
@@ -86,8 +86,8 @@ export default function LikeButton({ slug }: { slug: string }) {
             alignItems: "center",
             gap: "0.75rem",
             padding: "0.75rem 1.5rem",
-            backgroundColor: "rgba(201,168,76,0.08)",
-            border: "1px solid rgba(201,168,76,0.4)",
+            backgroundColor: "var(--graphite)",
+            border: "1px solid var(--paper-dim)",
             color: "var(--gold)",
             fontSize: "1rem",
             fontWeight: 700,

@@ -91,16 +91,16 @@ export default function ThemeToggle({ expanded = false }: ThemeToggleProps) {
           alignItems: "center",
           justifyContent: "space-between",
           background: "none",
-          border: "1px solid rgba(200,194,180,0.12)",
+          border: "1px solid var(--line)",
           cursor: "pointer",
           padding: "1rem 1.25rem",
           transition: "border-color 0.2s ease",
         }}
         onMouseEnter={(e) => {
-          (e.currentTarget as HTMLElement).style.borderColor = "rgba(201,168,76,0.4)";
+          (e.currentTarget as HTMLElement).style.borderColor = "var(--paper-dim)";
         }}
         onMouseLeave={(e) => {
-          (e.currentTarget as HTMLElement).style.borderColor = "rgba(200,194,180,0.12)";
+          (e.currentTarget as HTMLElement).style.borderColor = "var(--line)";
         }}
       >
         <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "0.2rem" }}>

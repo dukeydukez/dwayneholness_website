@@ -96,7 +96,7 @@ export default function Nav() {
             ? "var(--nav-bg-scrolled)"
             : "transparent",
           backdropFilter: scrolled && !menuOpen ? "blur(12px)" : "none",
-          borderBottom: scrolled && !menuOpen ? "1px solid rgba(201,168,76,0.15)" : "1px solid transparent",
+          borderBottom: scrolled && !menuOpen ? "1px solid var(--paper-faint)" : "1px solid transparent",
           transition: "background-color 0.3s ease, border-color 0.3s ease",
         }}
       >
@@ -345,7 +345,7 @@ export default function Nav() {
                 display: "flex",
                 flexDirection: "column",
                 gap: "1rem",
-                borderTop: "1px solid rgba(200,194,180,0.12)",
+                borderTop: "1px solid var(--line)",
                 paddingTop: "1.5rem",
               }}
             >

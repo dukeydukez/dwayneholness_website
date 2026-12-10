@@ -115,7 +115,7 @@ export default function WorkPreview() {
                 style={{ textDecoration: "none", display: "block" }}
               >
                 <motion.div
-                  whileHover={{ x: 8, backgroundColor: "rgba(201,168,76,0.03)" }}
+                  whileHover={{ x: 8, backgroundColor: "var(--graphite)" }}
                   transition={{ duration: 0.2, ease: "easeOut" }}
                   style={{
                     display: "grid",
@@ -124,11 +124,11 @@ export default function WorkPreview() {
                     padding: "2.5rem 1rem 2.5rem 0",
                     borderTop:
                       i === 0
-                        ? "1px solid rgba(200,194,180,0.15)"
-                        : "1px solid rgba(200,194,180,0.08)",
+                        ? "1px solid var(--paper-faint)"
+                        : "1px solid var(--line)",
                     borderBottom:
                       i === projects.length - 1
-                        ? "1px solid rgba(200,194,180,0.15)"
+                        ? "1px solid var(--paper-faint)"
                         : "none",
                     cursor: "pointer",
                     alignItems: "center",

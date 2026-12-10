@@ -19,7 +19,7 @@ export default function BookCTA() {
           position: "absolute",
           inset: 0,
           backgroundImage:
-            "radial-gradient(ellipse 70% 80% at 50% 50%, rgba(201,168,76,0.06) 0%, transparent 70%)",
+            "radial-gradient(ellipse 70% 80% at 50% 50%, var(--line) 0%, transparent 70%)",
           pointerEvents: "none",
         }}
       />

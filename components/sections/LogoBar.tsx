@@ -19,10 +19,10 @@ export default function LogoBar() {
   return (
     <section
       style={{
-        backgroundColor: "#0a0a0a",
+        backgroundColor: "var(--ink)",
         padding: "2rem 2rem",
-        borderTop: "1px solid rgba(200,194,180,0.06)",
-        borderBottom: "1px solid rgba(200,194,180,0.06)",
+        borderTop: "1px solid var(--line)",
+        borderBottom: "1px solid var(--line)",
       }}
     >
       <div style={{ maxWidth: "1200px", margin: "0 auto" }}>

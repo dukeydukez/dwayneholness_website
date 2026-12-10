@@ -50,7 +50,7 @@ export default function SpeakingPreview() {
           bottom: 0,
           width: "40%",
           backgroundImage:
-            "radial-gradient(ellipse 80% 80% at 80% 50%, rgba(201,168,76,0.05) 0%, transparent 70%)",
+            "radial-gradient(ellipse 80% 80% at 80% 50%, var(--line) 0%, transparent 70%)",
           pointerEvents: "none",
         }}
       />
@@ -163,11 +163,11 @@ export default function SpeakingPreview() {
                 style={{
                   borderTop:
                     i === 0
-                      ? "1px solid rgba(200,194,180,0.2)"
-                      : "1px solid rgba(200,194,180,0.08)",
+                      ? "1px solid var(--paper-faint)"
+                      : "1px solid var(--line)",
                   borderBottom:
                     i === topics.length - 1
-                      ? "1px solid rgba(200,194,180,0.2)"
+                      ? "1px solid var(--paper-faint)"
                       : "none",
                 }}
               >

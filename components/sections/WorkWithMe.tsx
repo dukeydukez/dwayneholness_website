@@ -99,7 +99,7 @@ export default function WorkWithMe() {
           position: "absolute",
           inset: 0,
           backgroundImage:
-            "radial-gradient(ellipse 70% 50% at 50% 0%, rgba(201,168,76,0.05) 0%, transparent 70%)",
+            "radial-gradient(ellipse 70% 50% at 50% 0%, var(--line) 0%, transparent 70%)",
           pointerEvents: "none",
         }}
       />
@@ -127,7 +127,7 @@ export default function WorkWithMe() {
             style={{
               width: "1px",
               height: "3rem",
-              backgroundColor: "rgba(201,168,76,0.3)",
+              backgroundColor: "var(--paper-faint)",
               margin: "0 auto 3rem",
             }}
           />
@@ -196,7 +196,7 @@ export default function WorkWithMe() {
                   height: "0.5rem",
                   borderRadius: "999px",
                   backgroundColor:
-                    i === active ? "var(--gold)" : "rgba(201,168,76,0.25)",
+                    i === active ? "var(--gold)" : "var(--paper-faint)",
                   border: "none",
                   cursor: "pointer",
                   padding: 0,
@@ -265,10 +265,10 @@ export default function WorkWithMe() {
                 gap: "2.5rem",
                 padding: "2rem 0",
                 borderTop: i === 0
-                  ? "1px solid rgba(200,194,180,0.15)"
-                  : "1px solid rgba(200,194,180,0.08)",
+                  ? "1px solid var(--paper-faint)"
+                  : "1px solid var(--line)",
                 borderBottom: i === tiers.length - 1
-                  ? "1px solid rgba(200,194,180,0.15)"
+                  ? "1px solid var(--paper-faint)"
                   : "none",
               }}
               className="work-with-me-row"
@@ -323,7 +323,7 @@ export default function WorkWithMe() {
                   padding: "0.75rem 1.75rem",
                   backgroundColor: tier.highlight ? "var(--gold)" : "transparent",
                   color: tier.highlight ? "var(--black)" : "var(--cream-dim)",
-                  border: tier.highlight ? "1px solid var(--gold)" : "1px solid rgba(200,194,180,0.25)",
+                  border: tier.highlight ? "1px solid var(--gold)" : "1px solid var(--paper-faint)",
                   fontSize: "0.625rem",
                   letterSpacing: "0.18em",
                   textTransform: "uppercase",

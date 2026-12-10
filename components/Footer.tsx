@@ -91,10 +91,10 @@ function FooterNewsletter() {
             color: "var(--gold)",
           }}
         >
-          You're in.
+          You&apos;re in.
         </p>
         <p style={{ fontSize: "0.875rem", color: "var(--cream-dim)", marginTop: "0.5rem" }}>
-          You'll hear from me when there's something worth reading.
+          You&apos;ll hear from me when there&apos;s something worth reading.
         </p>
       </div>
     );
@@ -142,8 +142,8 @@ function FooterNewsletter() {
             flex: "1 1 240px",
             maxWidth: "320px",
             padding: "0.75rem 1.25rem",
-            backgroundColor: "rgba(200,194,180,0.06)",
-            border: "1px solid rgba(201,168,76,0.25)",
+            backgroundColor: "var(--graphite)",
+            border: "1px solid var(--paper-faint)",
             color: "var(--cream)",
             fontSize: "0.875rem",
             outline: "none",
@@ -175,7 +175,7 @@ function FooterNewsletter() {
         </Link>
       </p>
       {status === "error" && (
-        <p style={{ fontSize: "0.75rem", color: "#e55", marginTop: "0.75rem" }}>
+        <p style={{ fontSize: "0.75rem", color: "#ff8a7d", marginTop: "0.75rem" }}>
           Something went wrong. Please try again.
         </p>
       )}
@@ -191,7 +191,7 @@ export default function Footer() {
     <footer
       style={{
         backgroundColor: "var(--charcoal)",
-        borderTop: "1px solid rgba(201,168,76,0.12)",
+        borderTop: "1px solid var(--line)",
       }}
     >
       {/* Newsletter bar — hidden on article pages */}
@@ -199,7 +199,7 @@ export default function Footer() {
         <div
           style={{
             padding: "4rem 2rem",
-            borderBottom: "1px solid rgba(200,194,180,0.08)",
+            borderBottom: "1px solid var(--line)",
           }}
         >
           <FooterNewsletter />
@@ -376,7 +376,7 @@ export default function Footer() {
           maxWidth: "1200px",
           margin: "0 auto",
           padding: "2rem",
-          borderTop: "1px solid rgba(200,194,180,0.08)",
+          borderTop: "1px solid var(--line)",
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",

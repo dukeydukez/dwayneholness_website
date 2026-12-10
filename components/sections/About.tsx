@@ -118,7 +118,7 @@ export default function About() {
                 transition={{ duration: 0.6, delay: i * 0.1, ease }}
                 style={{
                   paddingLeft: "1.5rem",
-                  borderLeft: "1px solid rgba(201,168,76,0.3)",
+                  borderLeft: "1px solid var(--paper-faint)",
                 }}
               >
                 <p
@@ -163,7 +163,7 @@ export default function About() {
               left: "-1.25rem",
               right: "1.25rem",
               bottom: "-1.25rem",
-              border: "1px solid rgba(201,168,76,0.18)",
+              border: "1px solid var(--paper-faint)",
               pointerEvents: "none",
             }}
           />
@@ -192,7 +192,7 @@ export default function About() {
                 right: 0,
                 height: "30%",
                 background:
-                  "linear-gradient(to top, rgba(201,168,76,0.08) 0%, transparent 100%)",
+                  "linear-gradient(to top, var(--line) 0%, transparent 100%)",
                 pointerEvents: "none",
               }}
             />

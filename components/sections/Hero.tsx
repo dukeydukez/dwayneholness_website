@@ -56,7 +56,7 @@ export default function Hero() {
           position: "absolute",
           inset: 0,
           backgroundImage:
-            "radial-gradient(ellipse 80% 60% at 60% 40%, rgba(201,168,76,0.07) 0%, transparent 70%)",
+            "radial-gradient(ellipse 80% 60% at 60% 40%, var(--line) 0%, transparent 70%)",
           pointerEvents: "none",
           y: gradientY,
         }}
@@ -72,7 +72,7 @@ export default function Hero() {
           transform: "translateY(-50%)",
           width: "1px",
           height: "40vh",
-          backgroundColor: "rgba(201,168,76,0.3)",
+          backgroundColor: "var(--paper-faint)",
         }}
       />
 
@@ -170,7 +170,7 @@ export default function Hero() {
             }}
             onMouseEnter={(e) =>
               ((e.currentTarget as HTMLElement).style.boxShadow =
-                "0 0 28px rgba(201,168,76,0.5)")
+                "0 0 28px var(--paper-dim)")
             }
             onMouseLeave={(e) =>
               ((e.currentTarget as HTMLElement).style.boxShadow = "none")
@@ -189,7 +189,7 @@ export default function Hero() {
               alignItems: "center",
               gap: "0.5rem",
               padding: "0.9375rem 2.25rem",
-              border: "1px solid rgba(200,194,180,0.4)",
+              border: "1px solid var(--paper-dim)",
               color: "var(--cream)",
               fontSize: "0.8125rem",
               letterSpacing: "0.1em",
@@ -201,14 +201,14 @@ export default function Hero() {
             }}
             onMouseEnter={(e) => {
               (e.currentTarget as HTMLElement).style.boxShadow =
-                "0 0 20px rgba(200,194,180,0.2)";
+                "0 0 20px var(--paper-faint)";
               (e.currentTarget as HTMLElement).style.borderColor =
-                "rgba(200,194,180,0.75)";
+                "var(--paper-dim)";
             }}
             onMouseLeave={(e) => {
               (e.currentTarget as HTMLElement).style.boxShadow = "none";
               (e.currentTarget as HTMLElement).style.borderColor =
-                "rgba(200,194,180,0.4)";
+                "var(--paper-dim)";
             }}
           >
             View Work
@@ -232,7 +232,7 @@ export default function Hero() {
             style={{
               width: "1px",
               height: "3rem",
-              backgroundColor: "rgba(201,168,76,0.4)",
+              backgroundColor: "var(--paper-dim)",
               transformOrigin: "top",
             }}
           />
