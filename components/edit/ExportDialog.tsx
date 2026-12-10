@@ -295,7 +295,7 @@ export function ExportDialog() {
         <div className="export__row export__row--top">
           <label className="export__label mono" htmlFor="export-notes">notes</label>
           <div className="export__cell">
-            <textarea id="export-notes" name="notes" rows={3} placeholder="What are you building? For events, add the date and the room size." {...fieldProps('notes')} />
+            <textarea id="export-notes" name="notes" rows={3} data-lenis-prevent placeholder="What are you building? For events, add the date and the room size." {...fieldProps('notes')} />
             {err('notes')}
           </div>
         </div>

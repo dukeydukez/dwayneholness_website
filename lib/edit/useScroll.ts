@@ -177,7 +177,8 @@ export function scrollToY(y: number, opts?: { immediate?: boolean }): void {
   }
   if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
     try {
-      window.scrollTo(0, y)
+      // 'instant' overrides html { scroll-behavior: smooth } so native jumps never animate.
+      window.scrollTo({ top: y, behavior: 'instant' })
     } catch {
       /* environments without scroll support */
     }
@@ -192,7 +193,7 @@ export function scrollToEl(el: Element): void {
     })
     return
   }
-  if (typeof el.scrollIntoView === 'function') el.scrollIntoView({ behavior: 'auto' })
+  if (typeof el.scrollIntoView === 'function') el.scrollIntoView({ behavior: 'instant' })
 }
 
 export function lockScroll(locked: boolean): void {

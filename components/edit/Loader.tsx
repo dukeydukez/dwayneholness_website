@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { FPS, HOUR, tc } from '@/lib/edit/timecode'
-import { lockScroll } from '@/lib/edit/useScroll'
+import { lockScroll, scrollToY } from '@/lib/edit/useScroll'
 import { LOADER_FLAG } from '@/app/loader-gate'
 import './loader.css'
 
@@ -104,7 +104,7 @@ export function Loader({ onDone }: Props) {
         /* storage blocked: loader may replay next visit, never break the page */
       }
       lockScroll(false)
-      if (!window.location.hash) window.scrollTo(0, 0)
+      if (!window.location.hash) scrollToY(0, { immediate: true })
       setActive(false)
       onDoneRef.current()
     }

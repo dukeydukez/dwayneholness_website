@@ -166,7 +166,7 @@ describe('ScrollEngine', () => {
     flushFrame()
     expect(onFrame).toHaveBeenCalledTimes(1)
     scrollToEl(el)
-    expect(scrollIntoView).toHaveBeenCalledWith({ behavior: 'auto' })
+    expect(scrollIntoView).toHaveBeenCalledWith({ behavior: 'instant' })
   })
 
   it('routes helpers through Lenis and is safe before mount', () => {
@@ -180,7 +180,7 @@ describe('ScrollEngine', () => {
       lockScroll(true)
       lockScroll(false)
     }).not.toThrow()
-    expect(winScroll).toHaveBeenCalledWith(0, 10)
+    expect(winScroll).toHaveBeenCalledWith({ top: 10, behavior: 'instant' })
     render(<ScrollEngine>{null}</ScrollEngine>)
     const l = lenisInstances[0]
     scrollToY(300, { immediate: true })

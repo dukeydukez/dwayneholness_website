@@ -2,11 +2,14 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { render, screen, act, fireEvent } from '@testing-library/react'
 
 const lockScroll = vi.fn()
-vi.mock('@/lib/edit/useScroll', () => ({ lockScroll: (v: boolean) => lockScroll(v) }))
+const scrollToY = vi.fn()
+vi.mock('@/lib/edit/useScroll', () => ({
+  lockScroll: (v: boolean) => lockScroll(v),
+  scrollToY: (y: number, o?: { immediate?: boolean }) => scrollToY(y, o),
+}))
 
 import { Loader } from './Loader'
 
-const scrollTo = vi.fn()
 
 function setReducedMotion(reduce: boolean) {
   window.matchMedia = vi.fn().mockImplementation((q: string) => ({
@@ -29,8 +32,7 @@ beforeEach(() => {
   window.history.replaceState({}, '', '/')
   document.documentElement.className = ''
   document.documentElement.classList.add('is-loading')
-  window.scrollTo = scrollTo as unknown as typeof window.scrollTo
-  scrollTo.mockClear()
+  scrollToY.mockClear()
   lockScroll.mockClear()
   setReducedMotion(false)
 })
@@ -71,7 +73,7 @@ describe('Loader', () => {
     expect(document.querySelector('.loader')).toBeNull()
     expect(lockScroll).toHaveBeenNthCalledWith(1, true)
     expect(lockScroll).toHaveBeenLastCalledWith(false)
-    expect(scrollTo).toHaveBeenCalledWith(0, 0)
+    expect(scrollToY).toHaveBeenCalledWith(0, { immediate: true })
   })
 
   it('skips on click, on any key, and on the Skip button', () => {
@@ -122,7 +124,7 @@ describe('Loader', () => {
     render(<Loader onDone={() => {}} />)
     expect(document.querySelector('.loader')).toBeNull()
     advance(3000)
-    expect(scrollTo).not.toHaveBeenCalled()
+    expect(scrollToY).not.toHaveBeenCalled()
     expect(lockScroll).not.toHaveBeenCalled()
     expect(window.location.hash).toBe('#sc-stage')
   })
@@ -133,7 +135,7 @@ describe('Loader', () => {
     render(<Loader onDone={onDone} />)
     advance(2400)
     expect(onDone).toHaveBeenCalledTimes(1)
-    expect(scrollTo).not.toHaveBeenCalled()
+    expect(scrollToY).not.toHaveBeenCalled()
   })
 
   it('runs again on a repeat visit when ?loader=1 is present', () => {
