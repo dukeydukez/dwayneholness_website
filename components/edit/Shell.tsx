@@ -1,6 +1,4 @@
 import type { ReactNode } from 'react'
-import ReadingProgressBar from '@/components/ReadingProgressBar'
-import ScrollToTop from '@/components/ScrollToTop'
 import { RouteHud } from './RouteHud'
 import { Credits } from './Credits'
 
@@ -8,11 +6,9 @@ import { Credits } from './Credits'
 export function Shell({ children }: { children: ReactNode }) {
   return (
     <>
-      <ReadingProgressBar />
       <RouteHud />
       <main>{children}</main>
       <Credits />
-      <ScrollToTop />
     </>
   )
 }

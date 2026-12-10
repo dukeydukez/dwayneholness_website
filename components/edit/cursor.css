@@ -2,8 +2,6 @@
 
 /* Fixed timeline sits over the page end: reserve its height (preview pads body, credits are last). */
 body:has(.timeline) { padding-bottom: var(--tl-h, 64px); }
-/* The timeline is the nav here (HUD mark = top); the legacy floating top button would sit under it. */
-body:has(.timeline) button[aria-label='Scroll to top'] { display: none !important; } /* beats its inline style */
 
 /* ---------- grain ---------- */
 .grain {
