@@ -96,7 +96,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "https://dwayneholness.com/images/og-image.png",
+        url: "https://dwayneholness.com/images/og-route-b.jpg",
         width: 1200,
         height: 630,
         alt: "Dwayne Holness | Award-Winning Entrepreneur · Founder · Speaker",
@@ -107,7 +107,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Dwayne Holness | Award-Winning Entrepreneur · Founder · Speaker",
     description: "Award-winning entrepreneur Dwayne Holness, founder of Corex Creative and 2026 CIBC Entrepreneurship Award recipient, helps founders and enterprise brands build media systems that compound authority.",
-    images: ["https://dwayneholness.com/images/og-image.png"],
+    images: ["https://dwayneholness.com/images/og-route-b.jpg"],
   },
 };
 
