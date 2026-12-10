@@ -543,8 +543,8 @@ html:has(.tl) { --floating-offset: calc(78px + 1.25rem); }
   line-height: 1.55;
   color: var(--txt-dim);
   max-width: 52ch;
-  padding-left: 0.9rem;
-  border-left: 1px solid var(--era);
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--hair);
 }
 
 /* ── Credits index ────────────────────────────────────────────────────── */
