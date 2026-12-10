@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { formatDisplayDate } from "@/lib/dates";
+import { monoLabel } from "@/lib/ui/monoLabel";
 
 const SITE = "https://dwayneholness.com";
 const DESCRIPTION =
@@ -27,7 +28,7 @@ const facts = [
 ];
 
 const honours = [
-  { year: "2026", name: "2026 Jamaican Diaspora Impact Award", issuer: "Consulate General of Jamaica, Toronto" },
+  { year: "2026", name: "Jamaican Diaspora Impact Award", issuer: "Consulate General of Jamaica, Toronto" },
   { year: "2026", name: "CIBC Entrepreneurship Award", issuer: "BlackNorth Initiative" },
   { year: "2016", name: "Distinguished Men of Honour", issuer: "Black Business and Professional Association" },
   { year: "2014", name: "Youth Arts Pitch Contest, runner-up", issuer: "ArtReach Toronto" },
@@ -149,14 +150,7 @@ const jsonLd = {
   ],
 };
 
-const eyebrow = {
-  fontSize: "0.6875rem",
-  letterSpacing: "0.22em",
-  textTransform: "uppercase" as const,
-  color: "var(--gold)",
-  fontWeight: 500,
-  marginBottom: "1.5rem",
-};
+const eyebrow = { ...monoLabel, color: "var(--cream-dim)", marginBottom: "1.5rem" };
 
 const h2 = {
   fontFamily: "var(--font-display), sans-serif",
@@ -245,7 +239,7 @@ export default function AboutPage() {
               key={h.name}
               style={{ display: "flex", gap: "2rem", padding: "1rem 0", borderTop: "1px solid var(--line)" }}
             >
-              <span style={{ color: "var(--gold)", minWidth: "3rem", fontVariantNumeric: "tabular-nums" }}>{h.year}</span>
+              <span style={{ ...monoLabel, color: "var(--cream-dim)", minWidth: "3rem", flex: "none", paddingTop: "0.2rem", fontVariantNumeric: "tabular-nums" }}>{h.year}</span>
               <span style={{ color: "var(--cream)", lineHeight: 1.6 }}>
                 {h.name}
                 <span style={{ color: "var(--cream-dim)" }}>, {h.issuer}</span>

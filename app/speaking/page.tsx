@@ -1,5 +1,6 @@
 "use client";
 import { motion } from "framer-motion";
+import { formatDisplayDate } from "@/lib/dates";
 
 const latestEvent = {
   title: "Media: The Infrastructure of Influence",
@@ -239,7 +240,7 @@ export default function SpeakingPage() {
               lineHeight: 1.6,
             }}
           >
-            {latestEvent.show} · {latestEvent.platform} · {latestEvent.date}
+            {latestEvent.show} · {latestEvent.platform} · {formatDisplayDate(latestEvent.date)}
           </motion.p>
 
           {/* Video Embed */}
