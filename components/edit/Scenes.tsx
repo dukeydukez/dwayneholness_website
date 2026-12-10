@@ -14,7 +14,7 @@ export function Scenes() {
       <h2 className="scenes__title">
         Four scenes.
         <br />
-        <span className="dim">Years of trust behind each one.</span>
+        <span className="dim">CSA Group, 7 years. Canadian Tire, 5.</span>
       </h2>
       {SCENES.map((s) => (
         <article className={`scene scene--${s.layout}${s.layout === 'last' ? ' scene--left' : ''}`} key={s.key}>

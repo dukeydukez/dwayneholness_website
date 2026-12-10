@@ -15,7 +15,7 @@ export function Stage() {
       <div className="stage__grid">
         <div className="stage__copy">
           <h2 className="stage__title">
-            Put him
+            Put me
             <br />
             in the room.
           </h2>

@@ -29,7 +29,7 @@ export default function ReadingProgress({ readTime }: { readTime: string }) {
         color: "var(--gold)",
       }}
     >
-      {currentMin} of {totalMin} min read
+      {currentMin === 0 ? `${totalMin} min read` : `${currentMin} of ${totalMin} min read`}
     </span>
   );
 }

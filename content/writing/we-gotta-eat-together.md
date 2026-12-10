@@ -4,7 +4,7 @@ date: "6 November 2026, 9:00 AM"
 readTime: "4 min read"
 category: "Entrepreneurship"
 tags: ["Entrepreneurship", "Community", "Founder-Led Content"]
-excerpt: "This week I counted everyone Corex has paid since 2013. More than 380 creatives, more than $1M into creative work, and a number that almost stopped in year three."
+excerpt: "This week I counted everyone Corex has paid since 2013. More than 380 creatives, and a number that almost stopped in year three."
 nextSlug: ""
 nextTitle: ""
 ---
