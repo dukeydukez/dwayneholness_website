@@ -24,7 +24,7 @@
 
 .tclip {
   position: absolute; top: 0; bottom: 0; padding: 0 8px; border: 0; margin: 0;
-  display: flex; align-items: center; overflow: hidden; white-space: nowrap;
+  display: flex; align-items: center; white-space: nowrap;
   background: #23221f; color: var(--paper-dim); cursor: pointer;
   font: 500 11px/1 var(--f-mono); text-align: left;
   border-left: 1px solid #0a0a09; border-right: 1px solid #0a0a09;
@@ -32,6 +32,8 @@
 .tclip::before {
   content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: #4a463f;
 }
+.tclip__label { display: block; min-width: 0; overflow: hidden; text-overflow: clip; }
+.tclip__num { display: none; }
 .tclip:hover { background: #34322d; color: var(--paper); }
 .tclip:focus-visible { background: #34322d; color: var(--paper); outline: 2px solid var(--paper); outline-offset: -2px; }
 .tclip:active { background: #3e3b35; }
@@ -61,6 +63,11 @@
 
 @media (pointer: coarse) {
   .timeline__keys { display: none; }
+  /* 44 px touch target: the hit area runs the full bar height and at least 44 px wide, centred on the clip */
+  .tclip::after {
+    content: ''; position: absolute; top: -20px; bottom: -9px;
+    left: min(0px, calc(50% - 22px)); right: min(0px, calc(50% - 22px));
+  }
 }
 
 @media (max-width: 760px) {
@@ -68,8 +75,10 @@
   .timeline__tc { padding-left: 12px; }
   .timeline__tc span { font-size: 12px; }
   .timeline__meta { display: none; }
-  .tclip { font-size: 0; padding: 0; }
-  .tclip.is-active { font-size: 11px; padding: 0 6px; }
+  /* narrow: clip numbers only, never a truncated label */
+  .tclip { padding: 0; justify-content: center; }
+  .tclip__label { display: none; }
+  .tclip__num { display: block; }
 }
 
 @media (prefers-reduced-motion: reduce) {

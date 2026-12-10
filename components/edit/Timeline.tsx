@@ -264,7 +264,8 @@ export function Timeline() {
               style={{ left: `${c.left}%`, width: `${c.width}%` }}
               onClick={() => onClipClick(i)}
             >
-              {c.label}
+              <span className="tclip__label">{c.label}</span>
+              <span className="tclip__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
             </button>
           ))}
         </div>

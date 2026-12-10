@@ -99,7 +99,7 @@ describe('Timeline', () => {
   it('builds one clip per section, sized by section offset / max', () => {
     setup()
     const clips = screen.getAllByRole('button')
-    expect(clips.map((c) => c.textContent)).toEqual(['Title', 'V.O.', 'Roll'])
+    expect(clips.map((c) => c.querySelector('.tclip__label')?.textContent)).toEqual(['Title', 'V.O.', 'Roll'])
     expect(screen.getByRole('button', { name: 'Go to V.O.' })).toBeInTheDocument()
     expect(clips[0].style.left).toBe('0%')
     expect(clips[0].style.width).toBe('25%')
@@ -107,6 +107,14 @@ describe('Timeline', () => {
     expect(clips[1].style.width).toBe('50%')
     expect(clips[2].style.left).toBe('75%')
     expect(clips[2].style.width).toBe('25%')
+  })
+
+  it('each clip carries a two-digit number for narrow screens, hidden from assistive tech', () => {
+    setup()
+    const clips = screen.getAllByRole('button')
+    const nums = clips.map((c) => c.querySelector('.tclip__num'))
+    expect(nums.map((n) => n?.textContent)).toEqual(['01', '02', '03'])
+    nums.forEach((n) => expect(n).toHaveAttribute('aria-hidden', 'true'))
   })
 
   it('fills data-tc-of labels with each section start timecode', () => {

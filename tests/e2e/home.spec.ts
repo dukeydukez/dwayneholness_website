@@ -284,3 +284,37 @@ test("mobile: no horizontal overflow, name does not overlap the face box", async
   expect(m.scrollW).toBeLessThanOrEqual(m.vw)
   expect(m.nameBottom).toBeGreaterThan(m.vh * 0.55)
 })
+
+test("mobile: timeline clips and bin rows have 44 px touch targets; clips show numbers", async ({ page }) => {
+  test.skip(!isMobileProject(), "touch target check")
+  await skipLoader(page)
+  await page.goto("/")
+  await ready(page)
+  const m = await page.evaluate(() => {
+    const bar = document.querySelector<HTMLElement>(".timeline")!.getBoundingClientRect()
+    const clips = Array.from(document.querySelectorAll<HTMLElement>(".timeline .tclip"))
+    // probe the bar's top and bottom edges above and below each clip's centre
+    const hits = clips.map((c) => {
+      const r = c.getBoundingClientRect()
+      const x = r.left + r.width / 2
+      const top = document.elementFromPoint(x, bar.top + 3)?.closest(".tclip") === c
+      const bottom = document.elementFromPoint(x, bar.bottom - 3)?.closest(".tclip") === c
+      return top && bottom
+    })
+    const hitH = bar.bottom - 3 - (bar.top + 3)
+    const nums = clips.map((c) => {
+      const n = c.querySelector<HTMLElement>(".tclip__num")!
+      const l = c.querySelector<HTMLElement>(".tclip__label")!
+      return { num: getComputedStyle(n).display !== "none" ? n.textContent : null, label: getComputedStyle(l).display }
+    })
+    const rows = Array.from(document.querySelectorAll<HTMLElement>("#sc-hero .clip")).map((c) => c.getBoundingClientRect().height)
+    return { hits, hitH, nums, rows }
+  })
+  expect(m.hits.every(Boolean)).toBe(true)
+  expect(m.hitH).toBeGreaterThanOrEqual(44)
+  m.nums.forEach((n, i) => {
+    expect(n.num).toBe(String(i + 1).padStart(2, "0"))
+    expect(n.label).toBe("none")
+  })
+  m.rows.forEach((h) => expect(h).toBeGreaterThanOrEqual(44))
+})

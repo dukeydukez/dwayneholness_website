@@ -137,7 +137,7 @@
   .hero__bar-top { display: none; }
   .hero__bar-bot { padding: 8px var(--pad); align-items: stretch; }
   .bin { flex-direction: column; gap: 6px; }
-  .clip { padding: 4px 10px 4px 4px; grid-template-columns: 40px 1fr; border-top-width: 1px; }
+  .clip { min-height: 44px; padding: 4px 10px 4px 4px; grid-template-columns: 40px 1fr; border-top-width: 1px; }
   .clip__meta { display: none; }
   .clip__thumb { width: 40px; }
   .clip__name { font-size: 14px; }
