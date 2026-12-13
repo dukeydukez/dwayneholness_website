@@ -33,7 +33,7 @@ const honours = [
   { year: "2014", name: "Youth Arts Pitch Contest, runner-up", issuer: "ArtReach Toronto" },
   { year: "2012", name: "Youth Arts Award", issuer: "ArtReach Toronto" },
   { year: "2012", name: "Certificate of Appreciation", issuer: "Hon. Judy Sgro, M.P." },
-  { year: "2011", name: "Identify 'N' Impact Award", issuer: "City of Toronto" },
+  { year: "2011", name: "Building Community through the Arts Award, Identify 'N' Impact Awards", issuer: "City of Toronto" },
 ];
 
 const press = [

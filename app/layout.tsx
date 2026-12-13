@@ -29,7 +29,7 @@ const jsonLd = {
         "2026 Jamaican Diaspora Impact Award, Consulate General of Jamaica, Toronto",
         "Distinguished Men of Honour, Black Business and Professional Association (2016)",
         "Youth Arts Award, ArtReach Toronto (2012)",
-        "Identify 'N' Impact Award, City of Toronto (2011)",
+        "Building Community through the Arts Award, Identify 'N' Impact Awards, City of Toronto (2011)",
       ],
       alumniOf: {
         "@type": "CollegeOrUniversity",

@@ -186,7 +186,7 @@ export const EVENTS: TimelineEvent[] = [  { year: 1988, date: "1 January", lane:
     voice: { text: "I honestly don't know who I would be today if I hadn't entered that media room, and met him.", who: "Idil Mohamed", role: "met him there at eleven", when: "2018" }
   },
   { year: 2011, lane: "stage", title: "Identify \u2019N\u2019 Impact Award", tag: "City of Toronto",
-    body: "A City of Toronto award, and the first time the work got recognized by the city he grew up in rather than by the scene he built. He brought his mother and his brother.",
+    body: "The Building Community through the Arts Award, from the City of Toronto, and the first time the work got recognized by the city he grew up in rather than by the scene he built. He brought his mother and his brother.",
     plate: { src: "/images/early/ini-award-2011.jpg", w: 960, h: 640, alt: "Dwayne with his brother Jordan Robinson and his mother Yvonne Robinson at the Identify N Impact awards.", caption: "Identify \u2019N\u2019 Impact Awards, 2011. Left to right: Jordan Robinson, Yvonne Robinson, and Dwayne." } },
   { year: 2011, date: "7 January", lane: "build", title: "Star Struck, all black edition", tag: "His own birthday",
     body: "Pacha Lounge, six days after turning twenty-three. Fourth edition, fourth venue, ten months after the first. Loft to Chic to Empire to Pacha, one identity the whole way, which is the same muscle the agency runs on now." },
@@ -881,7 +881,7 @@ export const HONOURS: Honour[] = [
   { year: "2014", title: "Youth Arts Pitch Contest, second place", issuer: "ArtReach Toronto", note: "$2,500 at Scarborough Civic Centre. The first time he pitched Corex in public.", kind: "Prize" },
   { year: "2012", title: "Youth Arts Award", issuer: "ArtReach Toronto", note: "For creating arts opportunities for youth and promoting equity and social justice.", kind: "Award" },
   { year: "2012", title: "Certificate of Appreciation", issuer: "Hon. Judy Sgro, M.P.", note: "For a meaningful contribution to the people and communities of York West.", kind: "Certificate" },
-  { year: "2011", title: "Identify 'N' Impact Award", issuer: "City of Toronto", note: "Building community through the arts.", kind: "Award" },
+  { year: "2011", title: "Building Community through the Arts Award", issuer: "City of Toronto", note: "Identify 'N' Impact Awards, presented December 1, 2011.", kind: "Award" },
   { year: "2010", title: "YMCA Community Award", issuer: "YMCA", note: "At 22, for putting young people to work through HighClass.", kind: "Award" },
   { year: "2010", title: "Graduated with honours, top student", issuer: "Humber College", note: "Multimedia Design and Production Technician.", kind: "Academic" },
 ];
