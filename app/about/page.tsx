@@ -37,7 +37,7 @@ const honours = [
 
 const grants = [
   { year: "2026", name: "Twinkle Twinkle Little Bright, co-directed with Doyinsola Ajayi", issuer: "Toronto Arts Council, Black Arts Creation and Development", amount: "$8,000" },
-  { year: "2026", name: "Newcomer and Refugee Artist Mentorship, as mentor to Doyinsola Ajayi on If Not You", issuer: "Toronto Arts Council", amount: "$15,000" },
+  { year: "2026", name: "Newcomer and Refugee Artist Mentorship, as mentor to Doyinsola Ajayi on If Not You", issuer: "Toronto Arts Council", amount: "$7,500" },
   { year: "2026", name: "Jamaica Strong: Rising After The Storm", issuer: "Toronto Arts Council, Black Arts Projects", amount: "$7,000" },
 ];
 

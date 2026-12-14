@@ -877,7 +877,7 @@ export const HONOURS: Honour[] = [
   { year: "2026", title: "Jamaican Diaspora Impact Award", issuer: "Consulate-General of Jamaica in Toronto", note: "Nominated, then chosen by an independent panel. Presented 23 October to a sold-out room, with his mother in it.", kind: "Award" },
   { year: "2026", title: "Certificate of Congratulations", issuer: "Andrea Hazell, MPP, Legislative Assembly of Ontario", note: "Marking the Jamaican Diaspora Impact Award.", kind: "Certificate" },
   { year: "2026", title: "Certificate of Appreciation", issuer: "KCLC Ministries", note: "A surprise on Pastor Appreciation Day, 25 October, for leading the media team.", kind: "Certificate" },
-  { year: "2026", title: "Newcomer and Refugee Artist Mentorship", issuer: "Toronto Arts Council", note: "Juried. $15,000, as mentor to filmmaker Doyinsola Ajayi on her short If Not You.", kind: "Grant" },
+  { year: "2026", title: "Newcomer and Refugee Artist Mentorship", issuer: "Toronto Arts Council", note: "Juried. $7,500, as mentor to filmmaker Doyinsola Ajayi on her short If Not You.", kind: "Grant" },
   { year: "2026", title: "Twinkle Twinkle Little Bright", issuer: "Toronto Arts Council", note: "Black Arts Creation and Development, $8,000, co-directing with Doyinsola Ajayi.", kind: "Grant" },
   { year: "2025", title: "Community Hero Award", issuer: "Reverence", note: "Presented at the 2025 Reverence awards.", kind: "Award" },
   { year: "2016", title: "Distinguished Men of Honour", issuer: "Black Business and Professional Association", note: "One of fifteen named at the 2016 BBPA Exchange on 4 April. He was 28.", kind: "Award" },
