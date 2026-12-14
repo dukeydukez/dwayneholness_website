@@ -28,12 +28,17 @@ const facts = [
 const honours = [
   { year: "2026", name: "2026 Jamaican Diaspora Impact Award", issuer: "Consulate General of Jamaica, Toronto" },
   { year: "2026", name: "CIBC Entrepreneurship Award", issuer: "BlackNorth Initiative" },
-  { year: "2026", name: "Newcomer and Refugee Artist Mentorship grant (mentor)", issuer: "Toronto Arts Council" },
   { year: "2016", name: "Distinguished Men of Honour", issuer: "Black Business and Professional Association" },
   { year: "2014", name: "Youth Arts Pitch Contest, runner-up", issuer: "ArtReach Toronto" },
   { year: "2012", name: "Youth Arts Award", issuer: "ArtReach Toronto" },
   { year: "2012", name: "Certificate of Appreciation", issuer: "Hon. Judy Sgro, M.P." },
   { year: "2011", name: "Building Community through the Arts Award, Identify 'N' Impact Awards", issuer: "City of Toronto" },
+];
+
+const grants = [
+  { year: "2026", name: "Twinkle Twinkle Little Bright, co-directed with Doyinsola Ajayi", issuer: "Toronto Arts Council, Black Arts Creation and Development", amount: "$8,000" },
+  { year: "2026", name: "Newcomer and Refugee Artist Mentorship, as mentor to Doyinsola Ajayi on If Not You", issuer: "Toronto Arts Council", amount: "$15,000" },
+  { year: "2026", name: "Jamaica Strong: Rising After The Storm", issuer: "Toronto Arts Council, Black Arts Projects", amount: "$7,000" },
 ];
 
 const press = [
@@ -242,6 +247,27 @@ export default function AboutPage() {
               <span style={{ color: "var(--cream)", lineHeight: 1.6 }}>
                 {h.name}
                 <span style={{ color: "var(--cream-dim)" }}>, {h.issuer}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {/* Grants */}
+      <div style={section}>
+        <h2 style={h2}>Grants</h2>
+        <p style={body}>Funding he has won, and funding he has helped other filmmakers win.</p>
+        <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
+          {grants.map((h) => (
+            <li
+              key={h.name}
+              style={{ display: "flex", gap: "2rem", padding: "1rem 0", borderTop: "1px solid rgba(200,194,180,0.1)" }}
+            >
+              <span style={{ color: "var(--gold)", minWidth: "3rem", fontVariantNumeric: "tabular-nums" }}>{h.year}</span>
+              <span style={{ color: "var(--cream)", lineHeight: 1.6 }}>
+                {h.name}
+                <span style={{ color: "var(--cream-dim)" }}>, {h.issuer}</span>
+                <span style={{ color: "var(--gold)", whiteSpace: "nowrap" }}>{"\u00A0·\u00A0"}{h.amount}</span>
               </span>
             </li>
           ))}
