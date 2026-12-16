@@ -28,14 +28,13 @@ Gate 1 note: no `SECURITY-PLAN.md` was written before Route B was built. This si
 4. VoiceOver pass: on the homepage, press Cmd+F5, Tab through the enquiry form, and submit it empty. Each field should say what it asks for, and the error should be read out.
 5. Add a yearly reminder to clear Gmail enquiries older than 24 months.
 6. After deploy: run `launch-check.sh` with the live URL to check the headers, then send one real enquiry and confirm it arrives untagged.
-7. Turn on double opt-in in Beehiiv (Settings, Subscribe forms) and remove the 2 bot sign-ups found on December 16.
 
 ## Threat map (in place of Gate 1)
 
 | Way in | Risk | Control |
 |---|---|---|
 | Enquiry form `POST /api/enquiry` | M | Zod validation with enums and length caps; control and direction characters blocked; 16 KB byte cap; JSON only; Turnstile (action and hostname checked in production); 5 per 10 min per IP in Upstash, falling back to a per-server limit on outage, plus a middleware backstop; refuses (503) in production if spam keys are missing; every field HTML-escaped in the email; `from` and `to` set only by the server; masked email in logs |
-| Newsletter `POST /api/newsletter` | L | Validation; unticked consent box; 5 per 10 min with a per-server fallback; Beehiiv-failure backup kept in Redis for 30 days, then dropped |
+| Newsletter `POST /api/newsletter` | L | Validation; unticked consent box; double opt-in at Beehiiv (on since December 16, 2026); 5 per 10 min with a per-server fallback; Beehiiv-failure backup kept in Redis for 30 days, then dropped |
 | Reactions and views `/api/reactions/[slug]`, `/api/views/[slug]` | L | Rate limited; counts only, no personal data |
 | Third-party scripts | L | CSP limits script, frame and connect sources to the site plus Cloudflare, Plausible, PostHog and Google Calendar |
 
@@ -107,7 +106,7 @@ Not covered by automation: a VoiceOver pass by a person (step 4) and 200% deskto
 
 - The website stores no enquiry. The form emails it to Dwayne through Resend, so it lives in Gmail, which the privacy page names as the email host.
 - Upstash keeps only spam counters, which expire within 10 minutes, and the 30-day newsletter backup.
-- Laws: PIPEDA (personal information from Canadians); CASL (newsletter consent through an unticked box; Beehiiv double opt-in was off when last checked, turning it on is step 7). Quebec Law 25: Quebec visitors may enquire, and the privacy page covers access and deletion requests.
+- Laws: PIPEDA (personal information from Canadians); CASL (newsletter consent through an unticked box plus Beehiiv double opt-in, turned on December 16, 2026, when the 2 bot sign-ups were also removed). Quebec Law 25: Quebec visitors may enquire, and the privacy page covers access and deletion requests.
 
 ## Held back from this launch (and why)
 
