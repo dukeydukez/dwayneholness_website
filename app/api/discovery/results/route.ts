@@ -10,7 +10,12 @@ const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
 
 const BEEHIIV_API_KEY = process.env.BEEHIIV_API_KEY;
 const BEEHIIV_PUBLICATION_ID = process.env.BEEHIIV_PUBLICATION_ID;
-const ResultsSchema = z.object({ email: EmailSchema, messages: ChatMessagesSchema.default([]) });
+/** newsletter is the visitor's explicit opt-in (CASL): absent or false means no newsletter. */
+const ResultsSchema = z.object({
+  email: EmailSchema,
+  messages: ChatMessagesSchema.default([]),
+  newsletter: z.boolean().default(false),
+});
 type MessageParam = z.infer<typeof ChatMessagesSchema>[number];
 
 /** One report per session; 3 per IP per 10 minutes. */
@@ -86,7 +91,7 @@ export async function POST(req: NextRequest) {
   if (!parsed.success) {
     return NextResponse.json({ error: "Invalid email address" }, { status: 400 });
   }
-  const { email, messages } = parsed.data;
+  const { email, messages, newsletter } = parsed.data;
 
   let insights: string;
   try {
@@ -96,13 +101,14 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Failed to generate insights" }, { status: 500 });
   }
 
-  // Store lead + sync to Beehiiv in parallel (non-blocking for response)
+  // Store the lead with its consent choice; add to the newsletter only if they opted in.
+  // Non-blocking for the response.
   Promise.all([
     redis.sadd(
       "discovery:leads",
-      JSON.stringify({ email, timestamp: Date.now() })
+      JSON.stringify({ email, newsletter, timestamp: Date.now() })
     ),
-    syncToBeehiiv(email),
+    newsletter ? syncToBeehiiv(email) : Promise.resolve(),
   ]).catch((err) =>
     log.error("discovery: lead storage failed", { name: err instanceof Error ? err.name : "unknown", visitor: maskEmail(email) })
   );

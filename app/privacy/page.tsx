@@ -102,8 +102,8 @@ export default function PrivacyPage() {
           <p style={{ marginBottom: "1.25rem" }}>
             <strong>When you use the discovery chat</strong>, your answers are sent to Anthropic, whose Claude model
             writes the replies and your insights report. I don&apos;t save the conversation on this site. If you enter
-            your email to get the report, I keep that email with the date you sent it, and I add it to the newsletter
-            on Beehiiv.
+            your email to get the report, I keep that email with the date you sent it and whether you asked for the
+            newsletter. I only add you to the newsletter on Beehiiv if you tick the box to ask for it.
           </p>
           <p style={{ marginBottom: "1.25rem" }}>
             <strong>When you send a form, view an article or react to one</strong>, the site briefly uses your IP
@@ -131,7 +131,8 @@ export default function PrivacyPage() {
 
         <Section title="Why I collect it">
           <p style={{ marginBottom: "1.25rem" }}>
-            I use your email to send the newsletter, and the discovery chat to send your insights report. I use
+            I use your email to send the newsletter if you asked for it. If you gave it in the discovery chat, I may
+            also use it to follow up about your report. I use
             analytics to see what&apos;s worth writing more of. I don&apos;t sell or rent your information.
           </p>
         </Section>

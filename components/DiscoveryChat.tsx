@@ -38,6 +38,7 @@ export default function DiscoveryChat() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
   const [email, setEmail] = useState("");
+  const [newsletter, setNewsletter] = useState(false); // newsletter opt-in, unticked by default (CASL)
   const [loading, setLoading] = useState(false);
   const [insights, setInsights] = useState("");
   const [emailError, setEmailError] = useState("");
@@ -172,7 +173,7 @@ export default function DiscoveryChat() {
       const res = await fetch("/api/discovery/results", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: trimmed, messages }),
+        body: JSON.stringify({ email: trimmed, messages, newsletter }),
       });
       const data = await okJson<{ message?: string; insights?: string }>(res);
       if (data.insights) {
@@ -509,6 +510,32 @@ export default function DiscoveryChat() {
                             {emailError}
                           </p>
                         )}
+                        <label
+                          style={{
+                            display: "flex",
+                            alignItems: "flex-start",
+                            gap: "0.5rem",
+                            fontSize: "0.75rem",
+                            lineHeight: 1.5,
+                            color: "rgba(200,194,180,0.75)",
+                            marginBottom: "0.75rem",
+                            cursor: "pointer",
+                          }}
+                        >
+                          <input
+                            type="checkbox"
+                            checked={newsletter}
+                            onChange={(e) => setNewsletter(e.target.checked)}
+                            disabled={loading}
+                            style={{ marginTop: "0.2rem", accentColor: "var(--gold)", flexShrink: 0 }}
+                          />
+                          <span>
+                            Also send me Dwayne&apos;s newsletter. Unsubscribe any time.{" "}
+                            <a href="/privacy" style={{ color: "var(--gold)", textDecoration: "underline" }}>
+                              Privacy
+                            </a>
+                          </span>
+                        </label>
                         <button
                           type="submit"
                           disabled={loading}

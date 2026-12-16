@@ -1,10 +1,14 @@
 import { beforeEach, describe, expect, it, vi } from "vitest"
 
-const { allow, create, redis } = vi.hoisted(() => ({
+const { allow, create, redis } = vi.hoisted(() => {
+  process.env.BEEHIIV_API_KEY = "test-key"
+  process.env.BEEHIIV_PUBLICATION_ID = "pub_test"
+  return {
   allow: vi.fn(),
   create: vi.fn(),
   redis: { get: vi.fn(), set: vi.fn(), incr: vi.fn(), exists: vi.fn(), sadd: vi.fn() },
-}))
+  }
+})
 vi.mock("@/lib/api/rateLimit", () => ({ createLimiter: () => ({ allow }) }))
 vi.mock("@/lib/redis", () => ({
   redis,
@@ -94,6 +98,52 @@ describe("POST /api/discovery/results", () => {
     const res = await results.POST(json("/api/discovery/results", { email: "a@example.com", messages: [] }))
     expect(res.status).toBe(500)
     expect(JSON.stringify(await res.json())).not.toContain("secret upstream detail")
+  })
+
+  describe("newsletter opt-in", () => {
+    const fetchMock = vi.fn()
+    const flush = () => new Promise((r) => setTimeout(r, 0))
+    const beehiivCalls = () => fetchMock.mock.calls.filter(([url]) => String(url).includes("beehiiv"))
+    beforeEach(() => {
+      fetchMock.mockReset().mockResolvedValue(new Response("{}", { status: 201 }))
+      vi.stubGlobal("fetch", fetchMock)
+      create.mockResolvedValue({ content: [{ type: "text", text: "Your insights" }] })
+    })
+
+    it("does not add the visitor to the newsletter unless they ticked the box", async () => {
+      for (const body of [
+        { email: "a@example.com", messages: [] },
+        { email: "a@example.com", messages: [], newsletter: false },
+      ]) {
+        const res = await results.POST(json("/api/discovery/results", body))
+        expect(res.status).toBe(200)
+      }
+      await flush()
+      expect(beehiivCalls()).toHaveLength(0)
+    })
+
+    it("adds the visitor to the newsletter when they ticked the box", async () => {
+      const res = await results.POST(
+        json("/api/discovery/results", { email: "a@example.com", messages: [], newsletter: true }),
+      )
+      expect(res.status).toBe(200)
+      await flush()
+      expect(beehiivCalls()).toHaveLength(1)
+    })
+
+    it("records the consent choice with the lead", async () => {
+      await results.POST(json("/api/discovery/results", { email: "a@example.com", messages: [], newsletter: true }))
+      await flush()
+      const stored = JSON.parse(String(redis.sadd.mock.calls[0][1]))
+      expect(stored).toMatchObject({ email: "a@example.com", newsletter: true })
+    })
+
+    it("rejects a non-boolean newsletter value", async () => {
+      const res = await results.POST(
+        json("/api/discovery/results", { email: "a@example.com", messages: [], newsletter: "yes" }),
+      )
+      expect(res.status).toBe(400)
+    })
   })
 })
 

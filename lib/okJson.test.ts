@@ -41,3 +41,12 @@ describe("PostHog privacy in the discovery chat", () => {
     expect(code.match(/className="ph-no-capture"/g)?.length ?? 0).toBeGreaterThanOrEqual(2)
   })
 })
+
+describe("discovery chat newsletter opt-in", () => {
+  it("has an unticked opt-in checkbox and sends the choice to the server", () => {
+    const code = src("components/DiscoveryChat.tsx")
+    expect(code).toMatch(/useState\(false\)[^\n]*\/\/ newsletter opt-in/)
+    expect(code).toContain('type="checkbox"')
+    expect(code).toMatch(/JSON\.stringify\(\{ email: trimmed, messages, newsletter/)
+  })
+})
