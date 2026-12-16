@@ -14,7 +14,7 @@ Gate 1 note: no `SECURITY-PLAN.md` was written before Route B was built. This si
 - [x] Admin and export URLs: **not applicable.** The site has no admin, dashboard or export pages. Its only routes are 4 public API routes, each rate limited.
 - [x] Junk input handled; duplicates don't reveal existing accounts
 - [x] Each role tested: **not applicable.** There is no login and there are no roles.
-- [ ] Retention: enquiries are kept 24 months after last contact. **Open:** the deletion runs by hand once a year in Gmail and isn't scheduled yet.
+- [x] Retention: enquiries are kept 24 months after last contact. The deletion runs by hand once a year in Gmail: a yearly all-day calendar event, "Delete website enquiries older than 24 months", starts December 31, 2027, with a reminder a week before and the Gmail search in its notes. Upstash spam counters expire on their own within 10 minutes.
 - [ ] Keyboard and screen-reader pass (WCAG 2.2 AA). Keyboard and automated checks: done. **Open:** a short VoiceOver pass by Dwayne. Formula escaping for exports: not applicable, nothing is exported.
 - [ ] Privacy page live; privacy contact named. The page is written and approved, the contact is dwayne@corexcreative.com, and the effective date is set to the launch day, December 31, 2026. **Open:** the page goes live with Route B.
 - [x] Pen test: **not needed.** The site holds no data on minors, finances, health or pastoral notes, and has no admin roles or payments.
@@ -22,12 +22,11 @@ Gate 1 note: no `SECURITY-PLAN.md` was written before Route B was built. This si
 
 ## Before go-live (must be done, in order)
 
-1. Set these in Vercel, **Production**, marked Sensitive: `TURNSTILE_SECRET_KEY`, `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`, `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`. Also `NEXT_PUBLIC_TURNSTILE_SITE_KEY` (public by design). Without the first three, the form refuses every enquiry. That's deliberate: it won't run without its spam guards.
+1. Set these in Vercel, **Production**, marked Sensitive: `TURNSTILE_SECRET_KEY`, `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`, `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`. Also `NEXT_PUBLIC_TURNSTILE_SITE_KEY` (public by design). Without the first three, the form refuses every enquiry. That's deliberate: it won't run without its spam guards. `UPSTASH_*` are already set. `CONTACT_TO_EMAIL` is dwayne@corexcreative.com. `CONTACT_FROM_EMAIL` uses the Corex domain already verified in Resend (decided December 16), e.g. website@corexcreative.com; it must be on the same domain as the Corex site's from address. Set the same values for Preview so the December 29 preview test works.
 2. In Cloudflare Turnstile, allow only `dwayneholness.com` and `www.dwayneholness.com`.
 3. Launch is December 31, 2026; the privacy page already says so. If the date moves, change it to match.
 4. VoiceOver pass: on the homepage, press Cmd+F5, Tab through the enquiry form, and submit it empty. Each field should say what it asks for, and the error should be read out.
-5. Add a yearly reminder to clear Gmail enquiries older than 24 months.
-6. After deploy: run `launch-check.sh` with the live URL to check the headers, then send one real enquiry and confirm it arrives untagged.
+5. After deploy: run `launch-check.sh` with the live URL to check the headers, then send one real enquiry and confirm it arrives untagged.
 
 ## Threat map (in place of Gate 1)
 
