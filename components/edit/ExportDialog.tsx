@@ -261,21 +261,21 @@ export function ExportDialog() {
           )}
         </fieldset>
         <div className="export__row">
-          <label className="export__label mono" htmlFor={EXPORT_NAME_ID}>file name</label>
+          <label className="export__label mono" htmlFor={EXPORT_NAME_ID}>file name <span className="sr-only">(your name)</span></label>
           <div className="export__cell">
             <input id={EXPORT_NAME_ID} name="name" autoComplete="name" placeholder="Your name" required {...fieldProps('name')} />
             {err('name')}
           </div>
         </div>
         <div className="export__row">
-          <label className="export__label mono" htmlFor="export-org">source</label>
+          <label className="export__label mono" htmlFor="export-org">source <span className="sr-only">(company or organization)</span></label>
           <div className="export__cell">
             <input id="export-org" name="org" autoComplete="organization" placeholder="Company, family or event" {...fieldProps('org')} />
             {err('org')}
           </div>
         </div>
         <div className="export__row">
-          <label className="export__label mono" htmlFor="export-email">destination</label>
+          <label className="export__label mono" htmlFor="export-email">destination <span className="sr-only">(your email)</span></label>
           <div className="export__cell">
             <input id="export-email" type="email" name="email" autoComplete="email" placeholder="you@company.com" required {...fieldProps('email')} />
             {err('email')}

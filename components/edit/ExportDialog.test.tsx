@@ -30,8 +30,8 @@ const okResponse = () => new Response(JSON.stringify({ ok: true }), { status: 20
 const FALLBACK = 'Something went wrong sending that. Please email dwayne@corexcreative.com.'
 
 async function fillValid(user: ReturnType<typeof userEvent.setup>) {
-  await user.type(screen.getByLabelText('file name'), 'Ada Lovelace')
-  await user.type(screen.getByLabelText('destination'), 'ada@example.com')
+  await user.type(screen.getByLabelText(/^file name/), 'Ada Lovelace')
+  await user.type(screen.getByLabelText(/^destination/), 'ada@example.com')
 }
 
 let fetchMock: ReturnType<typeof vi.fn>
@@ -57,9 +57,10 @@ describe('ExportDialog', () => {
   it('labels: format, file name, source, destination, timeline, notes', () => {
     render(<RollCamera />)
     expect(screen.getByRole('group', { name: 'format' })).toBeInTheDocument()
-    expect(screen.getByLabelText('file name')).toBeInTheDocument()
-    expect(screen.getByLabelText('source')).toBeInTheDocument()
-    expect(screen.getByLabelText('destination')).toBeInTheDocument()
+    // Film-style labels stay on screen; screen readers also hear what each field asks for.
+    expect(screen.getByRole('textbox', { name: 'file name (your name)' })).toBeRequired()
+    expect(screen.getByRole('textbox', { name: 'source (company or organization)' })).toBeInTheDocument()
+    expect(screen.getByRole('textbox', { name: 'destination (your email)' })).toBeRequired()
     expect(screen.getByRole('group', { name: 'timeline' })).toBeInTheDocument()
     expect(screen.getByLabelText('notes')).toBeInTheDocument()
     expect(screen.getByText("Set the format, hit export. I'll take it from there.")).toBeInTheDocument()
@@ -71,20 +72,20 @@ describe('ExportDialog', () => {
     render(<RollCamera />)
     await user.click(screen.getByRole('button', { name: 'Export' }))
     expect(screen.getByRole('status')).toHaveTextContent('export failed · check file name and destination')
-    expect(screen.getByLabelText('file name')).toHaveFocus()
-    expect(screen.getByLabelText('file name')).toHaveAttribute('aria-invalid', 'true')
-    expect(screen.getByLabelText('file name')).toHaveAccessibleDescription('Tell me your name.')
+    expect(screen.getByLabelText(/^file name/)).toHaveFocus()
+    expect(screen.getByLabelText(/^file name/)).toHaveAttribute('aria-invalid', 'true')
+    expect(screen.getByLabelText(/^file name/)).toHaveAccessibleDescription('Tell me your name.')
     expect(fetchMock).not.toHaveBeenCalled()
   })
 
   it('focuses destination when only the email is bad', async () => {
     const user = userEvent.setup()
     render(<RollCamera />)
-    await user.type(screen.getByLabelText('file name'), 'Ada')
-    await user.type(screen.getByLabelText('destination'), 'nope')
+    await user.type(screen.getByLabelText(/^file name/), 'Ada')
+    await user.type(screen.getByLabelText(/^destination/), 'nope')
     await user.click(screen.getByRole('button', { name: 'Export' }))
     expect(screen.getByRole('status')).toHaveTextContent('export failed · check destination')
-    expect(screen.getByLabelText('destination')).toHaveFocus()
+    expect(screen.getByLabelText(/^destination/)).toHaveFocus()
   })
 
   it('valid submit posts the payload and shows "exported · on its way to Dwayne"', async () => {
@@ -92,7 +93,7 @@ describe('ExportDialog', () => {
     const user = userEvent.setup()
     render(<RollCamera />)
     await fillValid(user)
-    await user.type(screen.getByLabelText('source'), 'Acme')
+    await user.type(screen.getByLabelText(/^source/), 'Acme')
     await user.type(screen.getByLabelText('notes'), 'A film')
     await user.click(screen.getByLabelText('Keynote or panel'))
     await user.click(screen.getByLabelText('Next six months'))
@@ -127,8 +128,8 @@ describe('ExportDialog', () => {
     vi.useFakeTimers()
     fetchMock.mockResolvedValue(okResponse())
     render(<RollCamera />)
-    fireEvent.change(screen.getByLabelText('file name'), { target: { value: 'Ada' } })
-    fireEvent.change(screen.getByLabelText('destination'), { target: { value: 'ada@example.com' } })
+    fireEvent.change(screen.getByLabelText(/^file name/), { target: { value: 'Ada' } })
+    fireEvent.change(screen.getByLabelText(/^destination/), { target: { value: 'ada@example.com' } })
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Export' })) })
     await act(async () => { await vi.advanceTimersByTimeAsync(1100) })
     expect(screen.getByRole('status')).not.toHaveTextContent('exported')
@@ -209,8 +210,8 @@ describe('ExportDialog', () => {
     let resolve!: (r: Response) => void
     fetchMock.mockReturnValue(new Promise<Response>((r) => { resolve = r }))
     render(<RollCamera />)
-    fireEvent.change(screen.getByLabelText('file name'), { target: { value: 'Ada' } })
-    fireEvent.change(screen.getByLabelText('destination'), { target: { value: 'ada@example.com' } })
+    fireEvent.change(screen.getByLabelText(/^file name/), { target: { value: 'Ada' } })
+    fireEvent.change(screen.getByLabelText(/^destination/), { target: { value: 'ada@example.com' } })
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: /Export/ })) })
     await act(async () => { await vi.advanceTimersByTimeAsync(3000) })
     expect(screen.getByRole('status')).toHaveTextContent('encoding · 90%')
@@ -224,8 +225,8 @@ describe('ExportDialog', () => {
     fetchMock.mockReturnValue(new Promise<Response>(() => {}))
     const cancel = vi.spyOn(window, 'cancelAnimationFrame')
     const { unmount } = render(<RollCamera />)
-    fireEvent.change(screen.getByLabelText('file name'), { target: { value: 'Ada' } })
-    fireEvent.change(screen.getByLabelText('destination'), { target: { value: 'ada@example.com' } })
+    fireEvent.change(screen.getByLabelText(/^file name/), { target: { value: 'Ada' } })
+    fireEvent.change(screen.getByLabelText(/^destination/), { target: { value: 'ada@example.com' } })
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: /Export/ })) })
     unmount()
     expect(cancel).toHaveBeenCalled()
@@ -238,7 +239,7 @@ describe('ExportDialog', () => {
     await fillValid(user)
     await user.click(screen.getByRole('button', { name: 'Export' }))
     await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('export failed · check destination'))
-    expect(screen.getByLabelText('destination')).toHaveAttribute('aria-invalid', 'true')
+    expect(screen.getByLabelText(/^destination/)).toHaveAttribute('aria-invalid', 'true')
   })
 
   it("openExport('strategy','brand-growth-session') preselects Strategy & brand and shows a removable offer chip", async () => {
@@ -248,7 +249,7 @@ describe('ExportDialog', () => {
     expect(screen.getByLabelText('Strategy & brand')).toBeChecked()
     expect(screen.getByText('Strategic Brand & Growth Session')).toBeInTheDocument()
     expect(scrollToEl).toHaveBeenCalledWith(document.getElementById('sc-roll'))
-    expect(screen.getByLabelText('file name')).toHaveFocus()
+    expect(screen.getByLabelText(/^file name/)).toHaveFocus()
     await user.click(screen.getByRole('button', { name: 'Remove Strategic Brand & Growth Session' }))
     expect(screen.queryByText('Strategic Brand & Growth Session')).not.toBeInTheDocument()
   })
