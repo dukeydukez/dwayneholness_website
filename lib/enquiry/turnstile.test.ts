@@ -10,6 +10,7 @@ beforeEach(() => {
 })
 afterEach(() => {
   delete process.env.TURNSTILE_SECRET_KEY
+  vi.unstubAllEnvs()
   vi.unstubAllGlobals()
   vi.restoreAllMocks()
 })
@@ -50,5 +51,24 @@ describe("verifyTurnstile", () => {
   it("treats a bad secret as unavailable so real requests still arrive", async () => {
     vi.stubGlobal("fetch", reply({ success: false, "error-codes": ["invalid-input-secret"] }))
     expect(await verifyTurnstile("tok", "x", "booking")).toBe("unavailable")
+  })
+  describe("in production", () => {
+    beforeEach(() => vi.stubEnv("VERCEL_ENV", "production"))
+    it("passes a token for this form on this site", async () => {
+      vi.stubGlobal("fetch", reply({ success: true, action: "booking", hostname: "dwayneholness.com" }))
+      expect(await verifyTurnstile("tok", "x", "booking")).toBe("pass")
+      vi.stubGlobal("fetch", reply({ success: true, action: "booking", hostname: "www.dwayneholness.com" }))
+      expect(await verifyTurnstile("tok", "x", "booking")).toBe("pass")
+    })
+    it("fails a token that reports no action", async () => {
+      vi.stubGlobal("fetch", reply({ success: true, hostname: "dwayneholness.com" }))
+      expect(await verifyTurnstile("tok", "x", "booking")).toBe("fail")
+    })
+    it("fails a token solved on another site", async () => {
+      vi.stubGlobal("fetch", reply({ success: true, action: "booking", hostname: "evil.example" }))
+      expect(await verifyTurnstile("tok", "x", "booking")).toBe("fail")
+      vi.stubGlobal("fetch", reply({ success: true, action: "booking" }))
+      expect(await verifyTurnstile("tok", "x", "booking")).toBe("fail")
+    })
   })
 })

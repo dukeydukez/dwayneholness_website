@@ -15,7 +15,21 @@ const TIMEOUT_MS = 5000
  */
 export type TurnstileResult = "pass" | "fail" | "unavailable" | "skipped"
 
-type Siteverify = { success: boolean; action?: string; "error-codes"?: string[] }
+type Siteverify = { success: boolean; action?: string; hostname?: string; "error-codes"?: string[] }
+
+/** Hostnames a production token may be solved on. */
+const PRODUCTION_HOSTS: ReadonlySet<string> = new Set(["dwayneholness.com", "www.dwayneholness.com"])
+
+/**
+ * Production requires the form's action and this site's hostname. Elsewhere Cloudflare's test
+ * keys report neither, so the action is only checked when one comes back.
+ */
+function tokenMatches(data: Siteverify, expectedAction: string): boolean {
+  if (process.env.VERCEL_ENV === "production") {
+    return data.action === expectedAction && PRODUCTION_HOSTS.has(data.hostname ?? "")
+  }
+  return !data.action || data.action === expectedAction
+}
 
 export async function verifyTurnstile(token: unknown, ip: string, expectedAction: string): Promise<TurnstileResult> {
   const secret = process.env.TURNSTILE_SECRET_KEY
@@ -40,9 +54,8 @@ export async function verifyTurnstile(token: unknown, ip: string, expectedAction
       log.error("turnstile: secret rejected", { codes })
       return "unavailable"
     }
-    // Cloudflare's test keys report no action, so only enforce it when one comes back.
-    if (data.success && (!data.action || data.action === expectedAction)) return "pass"
-    log.info("turnstile: rejected", { codes, action: data.action })
+    if (data.success && tokenMatches(data, expectedAction)) return "pass"
+    log.info("turnstile: rejected", { codes, action: data.action, hostname: data.hostname })
     return "fail"
   } catch (err) {
     log.error("turnstile: siteverify unreachable", { name: err instanceof Error ? err.name : "unknown" })

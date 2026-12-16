@@ -24,7 +24,11 @@ export const OFFER_LABEL: Record<Offer, string> = {
 
 export const MIN_FILL_MS = 3000
 
-const NO_CONTROL = /^[^\u0000-\u001f\u007f]*$/
+// Control characters, plus the direction overrides and isolates that can make text display
+// backwards (a subject line reading "moc.evil" as "live.com"). Joiners stay: names and emoji use them.
+const NO_CONTROL = /^[^\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]*$/
+// Notes keep line breaks and tabs; every other control or direction character is dropped.
+const NOTES_STRIP = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g
 const NO_CONTROL_MSG = "Remove line breaks and special characters."
 const stripControl = (v: string): string => v.replace(/[\u0000-\u001f\u007f]/g, " ").trim()
 
@@ -35,7 +39,11 @@ export const EnquirySchema = z.object({
   email: z.string().trim().email("Enter a valid email address.").max(200, "Keep this under 200 characters."),
   org: z.string().trim().max(160, "Keep this under 160 characters.").regex(NO_CONTROL, NO_CONTROL_MSG).optional(),
   when: z.enum(WHEN_OPTIONS, { message: "Pick the timing that fits." }),
-  notes: z.string().trim().max(4000, "Keep this under 4000 characters.").optional(),
+  notes: z
+    .string()
+    .transform((v) => v.replace(NOTES_STRIP, "").trim())
+    .pipe(z.string().max(4000, "Keep this under 4000 characters."))
+    .optional(),
   turnstileToken: z.string().max(2048).optional(),
   startedAt: z.number(),
 })

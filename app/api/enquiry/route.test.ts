@@ -154,6 +154,27 @@ describe("POST /api/enquiry", () => {
     expect((await POST(req(valid(), "198.51.100.9"))).status).toBe(200)
   })
 
+  it("503 in production when a guard key is missing, without sending", async () => {
+    vi.stubEnv("VERCEL_ENV", "production")
+    vi.stubEnv("UPSTASH_REDIS_REST_URL", "https://example.upstash.io")
+    vi.stubEnv("UPSTASH_REDIS_REST_TOKEN", "tok")
+    const res = await POST(req(valid()))
+    expect(res.status).toBe(503)
+    expect(await res.json()).toEqual({ ok: false, error: FRIENDLY })
+    expect(send).not.toHaveBeenCalled()
+    expect(JSON.stringify(vi.mocked(log.error).mock.calls)).toContain("TURNSTILE_SECRET_KEY")
+  })
+
+  it("413 when a body under the character cap is over the byte cap", async () => {
+    const notes = "\u{1F600}".repeat(4200)
+    const body = JSON.stringify({ ...valid(), notes })
+    expect(body.length).toBeLessThan(16_384)
+    const res = await POST(
+      new Request("http://localhost/api/enquiry", { method: "POST", headers: { "content-type": "application/json" }, body }),
+    )
+    expect(res.status).toBe(413)
+  })
+
   it("500 with friendly copy when Resend throws, without leaking input", async () => {
     send.mockRejectedValue(new Error("boom"))
     const res = await POST(req(valid()))

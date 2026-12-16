@@ -2,7 +2,7 @@ import { Resend } from "resend"
 import { z } from "zod"
 import { enquiryHtml, enquiryText } from "@/lib/enquiry/email"
 import { log } from "@/lib/enquiry/log"
-import { allowEnquiry, clientIp } from "@/lib/enquiry/rateLimit"
+import { allowEnquiry, clientIp, enquiryGuardsMissing } from "@/lib/enquiry/rateLimit"
 import { EnquirySchema, MIN_FILL_MS, enquirySubject, fieldErrors } from "@/lib/enquiry/schema"
 import { SPAM_PREFIX, spamSignals } from "@/lib/enquiry/spamSignals"
 import { verifyTurnstile } from "@/lib/enquiry/turnstile"
@@ -35,7 +35,14 @@ const maskEmail = (email: string): string => `***@${email.split("@")[1] ?? ""}`
 const ok = () => Response.json({ ok: true })
 const fail = (status: number, error = FRIENDLY_ERROR) => Response.json({ ok: false, error }, { status })
 
+const byteLength = (text: string): number => new TextEncoder().encode(text).byteLength
+
 export async function POST(request: Request): Promise<Response> {
+  const missing = enquiryGuardsMissing()
+  if (missing.length > 0) {
+    log.error("enquiry: spam guards not configured, refusing enquiries", { missing })
+    return fail(503)
+  }
   if (!(await allowEnquiry(request))) return fail(429)
   if (!(request.headers.get("content-type") ?? "").startsWith("application/json")) {
     return fail(415, "Unsupported content type.")
@@ -45,7 +52,7 @@ export async function POST(request: Request): Promise<Response> {
   let raw: unknown
   try {
     const text = await request.text()
-    if (text.length > MAX_BODY) return fail(413, "That request is too large.")
+    if (byteLength(text) > MAX_BODY) return fail(413, "That request is too large.")
     raw = JSON.parse(text)
   } catch {
     return fail(400, "That request could not be read.")

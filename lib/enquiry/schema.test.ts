@@ -71,3 +71,19 @@ describe("fieldErrors", () => {
     expect(e.email).toBeTruthy()
   })
 })
+
+describe("invisible direction characters", () => {
+  it("rejects right-to-left overrides and isolates in the name and organization", () => {
+    for (const ch of ["\u202E", "\u202A", "\u2066", "\u2069"]) {
+      expect(EnquirySchema.safeParse({ ...valid, name: `Ada${ch}moc.evil` }).success).toBe(false)
+      expect(EnquirySchema.safeParse({ ...valid, org: `Org${ch}` }).success).toBe(false)
+    }
+  })
+  it("keeps joiners that real names and emoji use", () => {
+    expect(EnquirySchema.safeParse({ ...valid, name: "\u0645\u06CC\u200C\u062E\u0648\u0627\u0647\u0645" }).success).toBe(true)
+  })
+  it("strips control and direction characters from notes but keeps line breaks and emoji", () => {
+    const r = EnquirySchema.parse({ ...valid, notes: "line one\nline\u0000 two\u202Eevil \u{1F468}\u200D\u{1F469}" })
+    expect(r.notes).toBe("line one\nline twoevil \u{1F468}\u200D\u{1F469}")
+  })
+})
