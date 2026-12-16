@@ -1,9 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
+import { createLimiter } from "@/lib/api/rateLimit";
+import { SlugSchema, readJson } from "@/lib/api/schemas";
+import { z } from "zod";
 import { redis, reactionKey, likesKey, REACTION_TYPES } from "@/lib/redis";
 import type { ReactionType } from "@/lib/redis";
 import { INITIAL_LIKES } from "@/lib/likes";
 
-const SAFE_SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+/** POST increments: 30 per IP per 10 minutes. */
+const limiter = createLimiter({ prefix: "dwayne:reactions", requests: 30, windowSeconds: 600 });
+const ReactionBodySchema = z.object({ type: z.enum(REACTION_TYPES) });
+const tooMany = () =>
+  NextResponse.json({ error: "Too many requests. Please try again later." }, { status: 429 });
 
 /** GET /api/reactions/[slug] — return all reaction counts */
 export async function GET(
@@ -11,7 +18,7 @@ export async function GET(
   { params }: { params: Promise<{ slug: string }> }
 ) {
   const { slug } = await params;
-  if (!SAFE_SLUG_RE.test(slug)) {
+  if (!SlugSchema.safeParse(slug).success) {
     return NextResponse.json({ error: "Invalid slug" }, { status: 400 });
   }
 
@@ -55,25 +62,22 @@ export async function POST(
   req: NextRequest,
   { params }: { params: Promise<{ slug: string }> }
 ) {
+  if (!(await limiter.allow(req))) return tooMany();
   const { slug } = await params;
-  if (!SAFE_SLUG_RE.test(slug)) {
+  if (!SlugSchema.safeParse(slug).success) {
     return NextResponse.json({ error: "Invalid slug" }, { status: 400 });
   }
 
-  let body: { type?: string };
-  try {
-    body = await req.json();
-  } catch {
-    return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
-  }
-
-  const type = body.type as ReactionType;
-  if (!REACTION_TYPES.includes(type)) {
+  const read = await readJson(req, 1_024);
+  if (!read.ok) return read.response;
+  const parsed = ReactionBodySchema.safeParse(read.body);
+  if (!parsed.success) {
     return NextResponse.json(
       { error: `Invalid reaction type. Must be one of: ${REACTION_TYPES.join(", ")}` },
       { status: 400 }
     );
   }
+  const { type } = parsed.data;
 
   // Migrate legacy likes on first heart reaction if needed
   const key = reactionKey(slug, type);

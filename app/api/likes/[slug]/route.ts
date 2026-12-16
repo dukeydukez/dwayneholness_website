@@ -1,8 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
+import { createLimiter } from "@/lib/api/rateLimit";
+import { SlugSchema } from "@/lib/api/schemas";
 import { redis, likesKey } from "@/lib/redis";
 import { INITIAL_LIKES } from "@/lib/likes";
 
-const SAFE_SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+/** POST increments: 30 per IP per 10 minutes. */
+const limiter = createLimiter({ prefix: "dwayne:likes", requests: 30, windowSeconds: 600 });
+const tooMany = () =>
+  NextResponse.json({ error: "Too many requests. Please try again later." }, { status: 429 });
 
 /** GET /api/likes/[slug] — return current like count */
 export async function GET(
@@ -11,7 +16,7 @@ export async function GET(
 ) {
   const { slug } = await params;
 
-  if (!SAFE_SLUG_RE.test(slug)) {
+  if (!SlugSchema.safeParse(slug).success) {
     return NextResponse.json({ error: "Invalid slug" }, { status: 400 });
   }
 
@@ -29,12 +34,13 @@ export async function GET(
 
 /** POST /api/likes/[slug] — increment like count by 1, return new count */
 export async function POST(
-  _req: NextRequest,
+  req: NextRequest,
   { params }: { params: Promise<{ slug: string }> }
 ) {
+  if (!(await limiter.allow(req))) return tooMany();
   const { slug } = await params;
 
-  if (!SAFE_SLUG_RE.test(slug)) {
+  if (!SlugSchema.safeParse(slug).success) {
     return NextResponse.json({ error: "Invalid slug" }, { status: 400 });
   }
 

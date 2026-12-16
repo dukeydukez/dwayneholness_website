@@ -1,17 +1,20 @@
 import { NextRequest, NextResponse } from "next/server";
 import Anthropic from "@anthropic-ai/sdk";
+import { z } from "zod";
+import { createLimiter } from "@/lib/api/rateLimit";
+import { ChatMessagesSchema, EmailSchema, readJson } from "@/lib/api/schemas";
+import { log, maskEmail } from "@/lib/log";
 import { redis } from "@/lib/redis";
 
 const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
 
 const BEEHIIV_API_KEY = process.env.BEEHIIV_API_KEY;
 const BEEHIIV_PUBLICATION_ID = process.env.BEEHIIV_PUBLICATION_ID;
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const ResultsSchema = z.object({ email: EmailSchema, messages: ChatMessagesSchema.default([]) });
+type MessageParam = z.infer<typeof ChatMessagesSchema>[number];
 
-type MessageParam = {
-  role: "user" | "assistant";
-  content: string;
-};
+/** One report per session; 3 per IP per 10 minutes. */
+const limiter = createLimiter({ prefix: "dwayne:discovery-results", requests: 3, windowSeconds: 600 });
 
 async function generateInsights(messages: MessageParam[]): Promise<string> {
   const response = await client.messages.create({
@@ -68,29 +71,30 @@ async function syncToBeehiiv(email: string): Promise<void> {
   );
 
   if (!res.ok) {
-    console.error("Beehiiv sync failed:", res.status);
+    log.error("discovery: beehiiv sync failed", { status: res.status, visitor: maskEmail(email) });
   }
 }
 
 export async function POST(req: NextRequest) {
-  let body: { email?: string; messages?: MessageParam[] };
+  if (!(await limiter.allow(req))) {
+    return NextResponse.json({ error: "Too many requests. Please try again later." }, { status: 429 });
+  }
+  const read = await readJson(req, 32_768);
+  if (!read.ok) return read.response;
+
+  const parsed = ResultsSchema.safeParse(read.body);
+  if (!parsed.success) {
+    return NextResponse.json({ error: "Invalid email address" }, { status: 400 });
+  }
+  const { email, messages } = parsed.data;
+
+  let insights: string;
   try {
-    body = await req.json();
-  } catch {
-    return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
+    insights = await generateInsights(messages);
+  } catch (err) {
+    log.error("discovery results: claude call failed", { name: err instanceof Error ? err.name : "unknown" });
+    return NextResponse.json({ error: "Failed to generate insights" }, { status: 500 });
   }
-
-  const email = body.email?.trim().toLowerCase();
-  const messages = body.messages ?? [];
-
-  if (!email || !EMAIL_RE.test(email)) {
-    return NextResponse.json(
-      { error: "Invalid email address" },
-      { status: 400 }
-    );
-  }
-
-  const insights = await generateInsights(messages);
 
   // Store lead + sync to Beehiiv in parallel (non-blocking for response)
   Promise.all([
@@ -99,7 +103,9 @@ export async function POST(req: NextRequest) {
       JSON.stringify({ email, timestamp: Date.now() })
     ),
     syncToBeehiiv(email),
-  ]).catch((err) => console.error("Lead storage error:", err));
+  ]).catch((err) =>
+    log.error("discovery: lead storage failed", { name: err instanceof Error ? err.name : "unknown", visitor: maskEmail(email) })
+  );
 
   return NextResponse.json({ success: true, insights });
 }

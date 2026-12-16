@@ -1,5 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import Anthropic from "@anthropic-ai/sdk";
+import { z } from "zod";
+import { createLimiter } from "@/lib/api/rateLimit";
+import { ChatMessagesSchema, readJson } from "@/lib/api/schemas";
+import { log } from "@/lib/log";
 
 const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
 
@@ -26,26 +30,21 @@ Important rules:
 - Be genuinely curious, not performative
 - When starting the session (no prior messages), skip any introduction and jump straight into asking Q1`;
 
-type MessageParam = {
-  role: "user" | "assistant";
-  content: string;
-};
+const ChatSchema = z.object({ messages: ChatMessagesSchema.default([]) });
+
+/** A full session is about 6 calls; 20 per IP per 10 minutes leaves room for a restart. */
+const limiter = createLimiter({ prefix: "dwayne:discovery-chat", requests: 20, windowSeconds: 600 });
 
 export async function POST(req: NextRequest) {
-  let body: { messages?: MessageParam[] };
-  try {
-    body = await req.json();
-  } catch {
-    return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
+  if (!(await limiter.allow(req))) {
+    return NextResponse.json({ error: "Too many requests. Please try again later." }, { status: 429 });
   }
+  const read = await readJson(req, 32_768);
+  if (!read.ok) return read.response;
 
-  const { messages = [] } = body;
-
-  if (!Array.isArray(messages)) {
-    return NextResponse.json(
-      { error: "messages must be an array" },
-      { status: 400 }
-    );
+  const parsed = ChatSchema.safeParse(read.body);
+  if (!parsed.success) {
+    return NextResponse.json({ error: "Invalid conversation." }, { status: 400 });
   }
 
   try {
@@ -53,7 +52,7 @@ export async function POST(req: NextRequest) {
       model: "claude-haiku-4-5-20251001",
       max_tokens: 400,
       system: SYSTEM_PROMPT,
-      messages,
+      messages: parsed.data.messages,
     });
 
     const text =
@@ -61,11 +60,7 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({ message: text });
   } catch (error: unknown) {
-    const errMsg = error instanceof Error ? error.message : String(error);
-    console.error("Claude API error:", errMsg);
-    return NextResponse.json(
-      { error: "Failed to generate response", detail: errMsg },
-      { status: 500 }
-    );
+    log.error("discovery chat: claude call failed", { name: error instanceof Error ? error.name : "unknown" });
+    return NextResponse.json({ error: "Failed to generate response" }, { status: 500 });
   }
 }
