@@ -26,6 +26,7 @@ import * as results from "@/app/api/discovery/results/route"
 import * as views from "@/app/api/views/[slug]/route"
 import * as reactions from "@/app/api/reactions/[slug]/route"
 import * as likes from "@/app/api/likes/[slug]/route"
+import { LEAD_TTL_SECONDS, leadKey } from "@/lib/discoveryLeads"
 
 const json = (url: string, body: unknown) =>
   new NextRequest(`http://localhost${url}`, {
@@ -134,8 +135,19 @@ describe("POST /api/discovery/results", () => {
     it("records the consent choice with the lead", async () => {
       await results.POST(json("/api/discovery/results", { email: "a@example.com", messages: [], newsletter: true }))
       await flush()
-      const stored = JSON.parse(String(redis.sadd.mock.calls[0][1]))
+      const stored = JSON.parse(String(redis.set.mock.calls[0][1]))
       expect(stored).toMatchObject({ email: "a@example.com", newsletter: true })
+    })
+
+    it("keeps each lead under its own hashed key that expires after 24 months", async () => {
+      await results.POST(json("/api/discovery/results", { email: "a@example.com", messages: [] }))
+      await flush()
+      expect(redis.sadd).not.toHaveBeenCalled()
+      const [key, , opts] = redis.set.mock.calls[0]
+      expect(key).toBe(leadKey("a@example.com"))
+      expect(key).not.toContain("a@example.com")
+      expect(opts).toEqual({ ex: LEAD_TTL_SECONDS })
+      expect(LEAD_TTL_SECONDS).toBe(730 * 24 * 60 * 60)
     })
 
     it("rejects a non-boolean newsletter value", async () => {

@@ -171,8 +171,8 @@ export default function PrivacyPage() {
         <Section title="How long I keep it">
           <p style={{ marginBottom: "1.25rem" }}>
             You stay on the newsletter until you unsubscribe, using the link at the bottom of any issue. The Beehiiv
-            backup copy expires after 30 days. Spam counters expire within about half an hour. Discovery chat emails stay until
-            you ask me to delete them.
+            backup copy expires after 30 days. Spam counters expire within about half an hour. Discovery chat emails are deleted
+            automatically 24 months after you last used the chat, or sooner if you ask me.
           </p>
         </Section>
 

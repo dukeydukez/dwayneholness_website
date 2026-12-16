@@ -4,6 +4,7 @@ import { z } from "zod";
 import { createLimiter } from "@/lib/api/rateLimit";
 import { ChatMessagesSchema, EmailSchema, readJson } from "@/lib/api/schemas";
 import { log, maskEmail } from "@/lib/log";
+import { LEAD_TTL_SECONDS, leadKey } from "@/lib/discoveryLeads";
 import { redis } from "@/lib/redis";
 
 const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
@@ -101,13 +102,12 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Failed to generate insights" }, { status: 500 });
   }
 
-  // Store the lead with its consent choice; add to the newsletter only if they opted in.
+  // Store the lead with its consent choice (expires 24 months after the latest report); add to the newsletter only if they opted in.
   // Non-blocking for the response.
   Promise.all([
-    redis.sadd(
-      "discovery:leads",
-      JSON.stringify({ email, newsletter, timestamp: Date.now() })
-    ),
+    redis.set(leadKey(email), JSON.stringify({ email, newsletter, timestamp: Date.now() }), {
+      ex: LEAD_TTL_SECONDS,
+    }),
     newsletter ? syncToBeehiiv(email) : Promise.resolve(),
   ]).catch((err) =>
     log.error("discovery: lead storage failed", { name: err instanceof Error ? err.name : "unknown", visitor: maskEmail(email) })
