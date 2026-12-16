@@ -169,6 +169,11 @@ function FooterNewsletter() {
           {status === "loading" ? "Joining..." : "Subscribe"}
         </button>
       </form>
+      <p style={{ fontSize: "0.75rem", color: "var(--cream-dim)", marginTop: "0.75rem" }}>
+        <Link href="/privacy" style={{ color: "var(--cream-dim)", textDecoration: "underline", textUnderlineOffset: "3px" }}>
+          Privacy
+        </Link>
+      </p>
       {status === "error" && (
         <p style={{ fontSize: "0.75rem", color: "#e55", marginTop: "0.75rem" }}>
           Something went wrong. Please try again.
@@ -382,6 +387,9 @@ export default function Footer() {
         <p style={{ fontSize: "0.75rem", color: "var(--cream-dim)", opacity: 0.5 }}>
           © {new Date().getFullYear()} Dwayne Holness. All rights reserved.
         </p>
+        <Link href="/privacy" style={{ fontSize: "0.75rem", color: "var(--cream-dim)", opacity: 0.5 }}>
+          Privacy
+        </Link>
         <p style={{ fontSize: "0.75rem", color: "var(--cream-dim)", opacity: 0.35 }}>
           Toronto, Canada
         </p>

@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useState, type FormEvent } from "react";
 
 export default function NewsletterSignup() {
@@ -138,6 +139,12 @@ export default function NewsletterSignup() {
           {status === "loading" ? "Joining..." : "Join"}
         </button>
       </form>
+      <p style={{ fontSize: "0.75rem", color: "var(--cream-dim)", marginTop: "0.75rem" }}>
+        Unsubscribe any time.{" "}
+        <Link href="/privacy" style={{ color: "var(--cream-dim)", textDecoration: "underline", textUnderlineOffset: "3px" }}>
+          Privacy
+        </Link>
+      </p>
       {status === "error" && (
         <p style={{ fontSize: "0.8125rem", color: "#e55", marginTop: "0.75rem" }}>
           Something went wrong. Please try again.
