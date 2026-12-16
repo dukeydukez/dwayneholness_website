@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { CSSProperties, ReactNode } from "react";
 
 const EMAIL = "dwayne@corexcreative.com";
-const DESCRIPTION = "What happens to your information when you visit dwayneholness.com, join the newsletter or use the discovery chat.";
+const DESCRIPTION = "What happens to your information when you visit dwayneholness.com, send an enquiry or join the newsletter.";
 
 export const metadata: Metadata = {
   title: "Privacy | Dwayne Holness",
@@ -92,17 +92,19 @@ export default function PrivacyPage() {
 
         <Section title="What I collect">
           <p style={{ marginBottom: "1.25rem" }}>
-            <strong>When you join the newsletter</strong>, I collect your email address. It goes to Beehiiv, the service
-            that sends the newsletter. If Beehiiv can&apos;t be reached at that moment, the site keeps a backup copy of
-            your address for up to 30 days so I can add you later. After 30 days that copy deletes itself. Sign-ups from
-            before December 16, 2026 were also kept in a backup list. I&apos;m checking that every one of them is in
-            Beehiiv, and then I&apos;ll delete that list.
+            <strong>When you send an enquiry</strong> through the Book a call form, I collect your name, your email
+            address, what you&apos;re enquiring about and your timing. If you add them, I also collect your
+            organization and your notes. The form emails all of this to my inbox through Resend. The site itself
+            doesn&apos;t keep a copy. Sending an enquiry doesn&apos;t add you to the newsletter.
           </p>
           <p style={{ marginBottom: "1.25rem" }}>
-            <strong>When you use the discovery chat</strong>, your answers are sent to Anthropic, whose Claude model
-            writes the replies and your insights report. I don&apos;t save the conversation on this site. If you enter
-            your email to get the report, I keep that email with the date you sent it and whether you asked for the
-            newsletter. I only add you to the newsletter on Beehiiv if you tick the box to ask for it.
+            Before the form sends, Cloudflare Turnstile runs a quick check that you&apos;re a person and not a bot. To
+            do that, Cloudflare sees your IP address and some details about your browser.
+          </p>
+          <p style={{ marginBottom: "1.25rem" }}>
+            <strong>When you join the newsletter</strong>, I collect your email address. It goes to Beehiiv, the service
+            that sends the newsletter. If Beehiiv can&apos;t be reached at that moment, the site keeps a backup copy of
+            your address for up to 30 days so I can add you later. After 30 days that copy deletes itself.
           </p>
           <p style={{ marginBottom: "1.25rem" }}>
             <strong>When you send a form, view an article or react to one</strong>, the site briefly uses your IP
@@ -123,16 +125,17 @@ export default function PrivacyPage() {
             </li>
           </ul>
           <p style={{ marginBottom: "1.25rem" }}>
-            Your browser also remembers a few settings on your own device, like whether you closed the newsletter
-            pop-up. That never leaves your device.
+            Your browser also remembers two small things on your own device: that you&apos;ve already seen the
+            opening sequence during this visit, and which view you picked on the timeline. That never leaves your
+            device.
           </p>
         </Section>
 
         <Section title="Why I collect it">
           <p style={{ marginBottom: "1.25rem" }}>
-            I use your email to send the newsletter if you asked for it. If you gave it in the discovery chat, I may
-            also use it to follow up about your report. I use
-            analytics to see what&apos;s worth writing more of. I don&apos;t sell or rent your information.
+            I use your enquiry details to reply to you and to follow up about the work you asked about. I use your
+            email to send the newsletter if you asked for it. I use analytics to see what&apos;s worth writing more
+            of. I don&apos;t sell or rent your information.
           </p>
         </Section>
 
@@ -143,21 +146,28 @@ export default function PrivacyPage() {
               addresses, for a limited time.
             </li>
             <li>
+              <strong>Resend</strong> delivers enquiries from the form to my inbox. Like any email service, it keeps a
+              record of what it delivered for a limited time.
+            </li>
+            <li>
+              <strong>Google</strong> hosts my email, so enquiries are stored there once they arrive.
+            </li>
+            <li>
+              <strong>Cloudflare</strong> runs the Turnstile security check on the enquiry form.
+            </li>
+            <li>
               <strong>Beehiiv</strong> holds the newsletter list and sends the emails.
             </li>
             <li>
-              <strong>Upstash</strong> holds the spam counters, the 30-day newsletter backup, the discovery chat emails
-              and the article view and reaction totals.
-            </li>
-            <li>
-              <strong>Anthropic</strong> processes discovery chat answers to write the replies.
+              <strong>Upstash</strong> holds the spam counters, the 30-day newsletter backup and the article view
+              and reaction totals.
             </li>
             <li>
               <strong>Plausible</strong> and <strong>PostHog</strong> provide the analytics described above.
             </li>
             <li>
-              <strong>YouTube</strong>, <strong>Vimeo</strong> and <strong>Google Calendar</strong> power the embedded
-              videos and the booking link. They may set their own cookies and see your IP address when they load.
+              <strong>YouTube</strong> and <strong>Vimeo</strong> power the embedded videos. They may set their own
+              cookies and see your IP address when they load.
             </li>
           </ul>
           <p style={{ marginBottom: "1.25rem" }}>
@@ -169,9 +179,10 @@ export default function PrivacyPage() {
 
         <Section title="How long I keep it">
           <p style={{ marginBottom: "1.25rem" }}>
-            You stay on the newsletter until you unsubscribe, using the link at the bottom of any issue. The Beehiiv
-            backup copy expires after 30 days. Spam counters expire within about half an hour. Discovery chat emails are deleted
-            automatically 24 months after you last used the chat, or sooner if you ask me.
+            I keep enquiries for 24 months after we last spoke, then delete them. If we end up working together, your
+            enquiry becomes part of that project&apos;s records, which I keep as long as the law requires. You stay on
+            the newsletter until you unsubscribe, using the link at the bottom of any issue. The Beehiiv backup copy
+            expires after 30 days. Spam counters expire within about half an hour.
           </p>
         </Section>
 
