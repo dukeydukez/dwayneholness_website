@@ -9,7 +9,9 @@
     "start": "next start",
     "lint": "eslint",
     "article": "node scripts/generate-article.mjs",
-    "watch": "node scripts/watch-drafts.mjs"
+    "watch": "node scripts/watch-drafts.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@types/suncalc": "^1.9.2",
