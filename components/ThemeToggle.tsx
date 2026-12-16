@@ -1,8 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
-import SunCalc from "suncalc";
-
-type Theme = "dark" | "light";
+import { themeFromSun, type Theme } from "@/lib/sunTheme";
 
 function applyTheme(theme: Theme) {
   const root = document.documentElement;
@@ -11,12 +9,6 @@ function applyTheme(theme: Theme) {
   } else {
     root.removeAttribute("data-theme");
   }
-}
-
-function themeFromSun(lat: number, lng: number): Theme {
-  const now = new Date();
-  const { sunrise, sunset } = SunCalc.getTimes(now, lat, lng);
-  return now >= sunrise && now <= sunset ? "light" : "dark";
 }
 
 interface ThemeToggleProps {
@@ -46,7 +38,7 @@ export default function ThemeToggle({ expanded = false }: ThemeToggleProps) {
 
     navigator.geolocation.getCurrentPosition(
       (pos) => {
-        const auto = themeFromSun(pos.coords.latitude, pos.coords.longitude);
+        const auto = themeFromSun(new Date(), pos.coords.latitude, pos.coords.longitude, -new Date().getTimezoneOffset());
         setTheme(auto);
         applyTheme(auto);
       },
