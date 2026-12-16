@@ -33,7 +33,7 @@ export async function readJson(
   if (Number(request.headers.get("content-length") ?? 0) > maxBytes) return fail(413, "That request is too large.")
   try {
     const text = await request.text()
-    if (text.length > maxBytes) return fail(413, "That request is too large.")
+    if (new TextEncoder().encode(text).byteLength > maxBytes) return fail(413, "That request is too large.")
     return { ok: true, body: JSON.parse(text) }
   } catch {
     return fail(400, "That request could not be read.")
