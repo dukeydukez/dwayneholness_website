@@ -1,4 +1,5 @@
 "use client";
+import { okJson } from "@/lib/okJson";
 
 import {
   useState,
@@ -79,7 +80,7 @@ export default function DiscoveryChat() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ messages: [] }),
       });
-      const data = await res.json();
+      const data = await okJson<{ message?: string; insights?: string }>(res);
       if (data.message) {
         setMessages([INTRO_MESSAGE, { role: "assistant", content: data.message }]);
       }
@@ -126,7 +127,7 @@ export default function DiscoveryChat() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ messages: apiMessages }),
       });
-      const data = await res.json();
+      const data = await okJson<{ message?: string; insights?: string }>(res);
       if (data.message) {
         const updated = [
           ...newMessages,
@@ -173,7 +174,7 @@ export default function DiscoveryChat() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email: trimmed, messages }),
       });
-      const data = await res.json();
+      const data = await okJson<{ message?: string; insights?: string }>(res);
       if (data.insights) {
         setInsights(data.insights);
         setPhase("results");
@@ -363,8 +364,10 @@ export default function DiscoveryChat() {
               </div>
             ) : null}
 
-            {/* Messages area */}
+            {/* Messages area: masked so PostHog replays and autocapture never see answers */}
             <div
+              data-mask
+              className="ph-no-capture"
               style={{
                 flex: 1,
                 overflowY: "auto",
@@ -548,6 +551,8 @@ export default function DiscoveryChat() {
                     Your Brand Story Insights
                   </p>
                   <div
+                    data-mask
+                    className="ph-no-capture"
                     style={{
                       fontSize: "0.875rem",
                       lineHeight: 1.75,
