@@ -53,6 +53,21 @@ describe("POST /api/discovery/chat", () => {
     expect(await res.json()).toEqual({ message: "Q1?" })
   })
 
+  it("never returns an em dash, even when Claude writes one", async () => {
+    create.mockResolvedValue({ content: [{ type: "text", text: "Why you started — and what changed?" }] })
+    const res = await chat.POST(json("/api/discovery/chat", { messages: [] }))
+    const { message } = await res.json()
+    expect(message).not.toContain("\u2014")
+    expect(message).toBe("Why you started, and what changed?")
+  })
+
+  it("tells Claude not to use em dashes and has none in its own instructions", async () => {
+    await chat.POST(json("/api/discovery/chat", { messages: [] }))
+    const { system } = create.mock.calls[0][0]
+    expect(system).not.toContain("\u2014")
+    expect(system).toMatch(/em dash/i)
+  })
+
   it("rejects histories that are too long, oversized or malformed before calling Claude", async () => {
     const many = Array.from({ length: 15 }, () => ({ role: "user", content: "hi" }))
     const huge = [{ role: "user", content: "x".repeat(4001) }]
@@ -109,6 +124,16 @@ describe("POST /api/discovery/results", () => {
       fetchMock.mockReset().mockResolvedValue(new Response("{}", { status: 201 }))
       vi.stubGlobal("fetch", fetchMock)
       create.mockResolvedValue({ content: [{ type: "text", text: "Your insights" }] })
+    })
+
+    it("never returns an em dash in the report, and its instructions have none", async () => {
+      create.mockResolvedValue({ content: [{ type: "text", text: "1. Hidden Proof — You never shared it." }] })
+      const res = await results.POST(json("/api/discovery/results", { email: "a@example.com", messages: [] }))
+      const { insights } = await res.json()
+      expect(insights).toBe("1. Hidden Proof: You never shared it.")
+      const { system } = create.mock.calls[0][0]
+      expect(system).not.toContain("\u2014")
+      expect(system).toMatch(/em dash/i)
     })
 
     it("does not add the visitor to the newsletter unless they ticked the box", async () => {
