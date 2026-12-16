@@ -46,11 +46,46 @@ beforeEach(() => {
   redis.get.mockResolvedValue(0)
 })
 
+const FIRST_ANSWER = [{ role: "user", content: "I started it for my community." }]
+
 describe("POST /api/discovery/chat", () => {
+  it("starts a session from an empty or missing history by asking Claude for Q1", async () => {
+    for (const body of [{ messages: [] }, {}]) {
+      create.mockClear()
+      const res = await chat.POST(json("/api/discovery/chat", body))
+      expect(res.status).toBe(200)
+      const { messages } = create.mock.calls[0][0]
+      expect(messages).toHaveLength(1)
+      expect(messages[0].role).toBe("user")
+    }
+  })
+
+  it("passes on a history that starts with Claude's Q1, as the page sends it", async () => {
+    const history = [{ role: "assistant", content: "Q1?" }, { role: "user", content: "Hi" }]
+    const res = await chat.POST(json("/api/discovery/chat", { messages: history }))
+    expect(res.status).toBe(200)
+    expect(create.mock.calls[0][0].messages).toEqual(history)
+  })
+
   it("answers a valid history", async () => {
-    const res = await chat.POST(json("/api/discovery/chat", { messages: [] }))
+    const res = await chat.POST(json("/api/discovery/chat", { messages: FIRST_ANSWER }))
     expect(res.status).toBe(200)
     expect(await res.json()).toEqual({ message: "Q1?" })
+  })
+
+  it("never returns an em dash, even when Claude writes one", async () => {
+    create.mockResolvedValue({ content: [{ type: "text", text: "Why you started — and what changed?" }] })
+    const res = await chat.POST(json("/api/discovery/chat", { messages: FIRST_ANSWER }))
+    const { message } = await res.json()
+    expect(message).not.toContain("\u2014")
+    expect(message).toBe("Why you started, and what changed?")
+  })
+
+  it("tells Claude not to use em dashes and has none in its own instructions", async () => {
+    await chat.POST(json("/api/discovery/chat", { messages: FIRST_ANSWER }))
+    const { system } = create.mock.calls[0][0]
+    expect(system).not.toContain("\u2014")
+    expect(system).toMatch(/em dash/i)
   })
 
   it("rejects histories that are too long, oversized or malformed before calling Claude", async () => {
@@ -66,14 +101,14 @@ describe("POST /api/discovery/chat", () => {
 
   it("returns 429 when rate limited", async () => {
     allow.mockResolvedValue(false)
-    const res = await chat.POST(json("/api/discovery/chat", { messages: [] }))
+    const res = await chat.POST(json("/api/discovery/chat", { messages: FIRST_ANSWER }))
     expect(res.status).toBe(429)
     expect(create).not.toHaveBeenCalled()
   })
 
   it("does not leak the upstream error message", async () => {
     create.mockRejectedValue(new Error("secret upstream detail"))
-    const res = await chat.POST(json("/api/discovery/chat", { messages: [] }))
+    const res = await chat.POST(json("/api/discovery/chat", { messages: FIRST_ANSWER }))
     expect(res.status).toBe(500)
     expect(JSON.stringify(await res.json())).not.toContain("secret upstream detail")
   })
@@ -109,6 +144,16 @@ describe("POST /api/discovery/results", () => {
       fetchMock.mockReset().mockResolvedValue(new Response("{}", { status: 201 }))
       vi.stubGlobal("fetch", fetchMock)
       create.mockResolvedValue({ content: [{ type: "text", text: "Your insights" }] })
+    })
+
+    it("never returns an em dash in the report, and its instructions have none", async () => {
+      create.mockResolvedValue({ content: [{ type: "text", text: "1. Hidden Proof — You never shared it." }] })
+      const res = await results.POST(json("/api/discovery/results", { email: "a@example.com", messages: [] }))
+      const { insights } = await res.json()
+      expect(insights).toBe("1. Hidden Proof: You never shared it.")
+      const { system } = create.mock.calls[0][0]
+      expect(system).not.toContain("\u2014")
+      expect(system).toMatch(/em dash/i)
     })
 
     it("does not add the visitor to the newsletter unless they ticked the box", async () => {

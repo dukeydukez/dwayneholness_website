@@ -3,6 +3,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { z } from "zod";
 import { createLimiter } from "@/lib/api/rateLimit";
 import { ChatMessagesSchema, EmailSchema, readJson } from "@/lib/api/schemas";
+import { noEmDash } from "@/lib/noEmDash";
 import { log, maskEmail } from "@/lib/log";
 import { LEAD_TTL_SECONDS, leadKey } from "@/lib/discoveryLeads";
 import { redis } from "@/lib/redis";
@@ -26,23 +27,23 @@ async function generateInsights(messages: MessageParam[]): Promise<string> {
   const response = await client.messages.create({
     model: "claude-haiku-4-5-20251001",
     max_tokens: 800,
-    system: `You are Dwayne Holness — filmmaker, creative director, and brand strategist at Corex Creative. You've just completed a discovery session with someone. Based on their answers, write a personalized brand story insights report.
+    system: `You are Dwayne Holness: filmmaker, creative director, and brand strategist at Corex Creative. You've just completed a discovery session with someone. Based on their answers, write a personalized brand story insights report.
 
 Structure your response exactly like this:
 
-[Opening — 2 sentences that name the specific thread or tension you noticed across their answers. Be specific, not generic.]
+[Opening: 2 sentences that name the specific thread or tension you noticed across their answers. Be specific, not generic.]
 
 Your 3 Brand Story Insights:
 
-1. [Title in 3-5 words] — [1-2 sentences of specific insight tied to what they actually said]
+1. [Title in 3-5 words]: [1-2 sentences of specific insight tied to what they actually said]
 
-2. [Title in 3-5 words] — [1-2 sentences of specific insight tied to what they actually said]
+2. [Title in 3-5 words]: [1-2 sentences of specific insight tied to what they actually said]
 
-3. [Title in 3-5 words] — [1-2 sentences of specific insight tied to what they actually said]
+3. [Title in 3-5 words]: [1-2 sentences of specific insight tied to what they actually said]
 
-[Closing — 2 sentences. Name one clear next step they could take, and end with an invitation to book a strategy session at dwayneholness.com]
+[Closing: 2 sentences. Name one clear next step they could take, and end with an invitation to book a strategy session at dwayneholness.com]
 
-Tone: direct, warm, cinematic. Like a trusted advisor who sees them clearly. No corporate language. No generic advice. Make it feel written specifically for them.`,
+Tone: direct, warm, cinematic. Like a trusted advisor who sees them clearly. No corporate language. No generic advice. Make it feel written specifically for them. Never use em dashes; use a comma, colon or period instead.`,
     messages: [
       ...messages,
       {
@@ -53,7 +54,7 @@ Tone: direct, warm, cinematic. Like a trusted advisor who sees them clearly. No 
     ],
   });
 
-  return response.content.find((b) => b.type === "text")?.text ?? "";
+  return noEmDash(response.content.find((b) => b.type === "text")?.text ?? "");
 }
 
 async function syncToBeehiiv(email: string): Promise<void> {
