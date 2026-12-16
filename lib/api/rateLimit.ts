@@ -29,6 +29,8 @@ function buildUpstash({ prefix, requests, windowSeconds }: LimiterOptions): Rate
     redis: new Redis({ url, token }),
     limiter: Ratelimit.slidingWindow(requests, `${windowSeconds} s`),
     prefix,
+    // Give up on Redis after 1.5 s; the in-memory limit takes over.
+    timeout: 1500,
   })
 }
 
@@ -51,7 +53,9 @@ export function createLimiter(options: LimiterOptions): Limiter {
       if (upstash === undefined) upstash = buildUpstash(options)
       if (!upstash) return memory(ip)
       try {
-        const { success } = await upstash.limit(ip)
+        const { success, reason } = await upstash.limit(ip)
+        // The library answers success when it times out; that is an outage, not a pass.
+        if (reason === "timeout") throw new Error("Upstash rate limit timed out")
         return success
       } catch (err) {
         log.error("rate limit: upstash failed, using in-memory limit", {

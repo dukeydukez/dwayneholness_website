@@ -71,6 +71,17 @@ describe("createLimiter", () => {
     expect(log.error).toHaveBeenCalled()
   })
 
+  it("treats an Upstash timeout answer as an outage and falls back to the in-memory limit", async () => {
+    withUpstash()
+    limit.mockResolvedValue({ success: true, reason: "timeout" })
+    const limiter = createLimiter({ prefix: freshPrefix(), requests: 5, windowSeconds: 600 })
+    const r = req({ "x-forwarded-for": "203.0.113.20" })
+    for (let i = 0; i < 5; i++) expect(await limiter.allow(r)).toBe(true)
+    expect(await limiter.allow(r)).toBe(false)
+    expect(log.error).toHaveBeenCalled()
+    expect(ctor).toHaveBeenCalledWith(expect.objectContaining({ timeout: 1500 }))
+  })
+
   it("uses the in-memory limiter when Upstash is not configured", async () => {
     vi.stubEnv("UPSTASH_REDIS_REST_URL", "")
     vi.stubEnv("UPSTASH_REDIS_REST_TOKEN", "")
