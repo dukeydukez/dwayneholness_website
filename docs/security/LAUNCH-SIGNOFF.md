@@ -111,7 +111,7 @@ Not covered by automation: a VoiceOver pass by a person (step 4) and 200% deskto
 
 ## Held back from this launch (and why)
 
-- **Mobile touch-target test** (`home.spec.ts`, "timeline clips and bin rows have 44 px touch targets"): it fails both with and without this work. Some timeline clips or bin rows on mobile may be under 44 px. It's not a security issue, and WCAG 2.2 AA only asks for 24 px, but it should be checked before launch or listed as known.
 - Two mobile e2e tests (loader Escape, timeline drag) failed once under a full parallel run and passed on two reruns each. They're unreliable, not broken.
+- Not held back: the "44 px touch targets" test failed only because the dev server's Next.js badge covered timeline clips 4 to 6 at 390 px. On a production build it passed, and axe's WCAG 2.2 AA `target-size` rule found 0 violations across the mobile homepage's 41 tappable elements. The test now hides the dev badge. Two items are under 44 px but pass WCAG AA through spacing: the Index button (14 px tall) and the name mark link (17 px tall). Making the Index button's tap area taller is an optional design change.
 
 Signed: ____________ Dwayne Holness, date ________

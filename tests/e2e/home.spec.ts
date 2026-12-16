@@ -290,6 +290,9 @@ test("mobile: timeline clips and bin rows have 44 px touch targets; clips show n
   await skipLoader(page)
   await page.goto("/")
   await ready(page)
+  // The dev server's Next.js badge sits over the timeline at 390 px and takes the edge taps;
+  // visitors never see it, so hide it before probing.
+  await page.addStyleTag({ content: "nextjs-portal { display: none !important; }" })
   const m = await page.evaluate(() => {
     const bar = document.querySelector<HTMLElement>(".timeline")!.getBoundingClientRect()
     const clips = Array.from(document.querySelectorAll<HTMLElement>(".timeline .tclip"))
