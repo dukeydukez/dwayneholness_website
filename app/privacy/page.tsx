@@ -107,7 +107,7 @@ export default function PrivacyPage() {
           </p>
           <p style={{ marginBottom: "1.25rem" }}>
             <strong>When you send a form, view an article or react to one</strong>, the site briefly uses your IP
-            address as a counter to stop spam and abuse. Each counter expires within 10 minutes. View and reaction
+            address as a counter to stop spam and abuse. Each counter expires within about half an hour. View and reaction
             counts are totals per article. They don&apos;t record who you are.
           </p>
           <p style={{ marginBottom: "1.25rem" }}>
@@ -170,7 +170,7 @@ export default function PrivacyPage() {
         <Section title="How long I keep it">
           <p style={{ marginBottom: "1.25rem" }}>
             You stay on the newsletter until you unsubscribe, using the link at the bottom of any issue. The Beehiiv
-            backup copy expires after 30 days. Spam counters expire within 10 minutes. Discovery chat emails stay until
+            backup copy expires after 30 days. Spam counters expire within about half an hour. Discovery chat emails stay until
             you ask me to delete them.
           </p>
         </Section>
