@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import type { CSSProperties, ReactNode } from "react";
 
-// DRAFT FOR DWAYNE: wording to be approved before merge.
 const EMAIL = "dwayne@corexcreative.com";
 const DESCRIPTION = "What happens to your information when you visit dwayneholness.com, join the newsletter or use the discovery chat.";
 
