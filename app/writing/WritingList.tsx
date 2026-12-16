@@ -1,4 +1,5 @@
 "use client";
+import { okJson } from "@/lib/okJson";
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -42,7 +43,7 @@ export default function WritingList({ articles = [] }: { articles: Article[] }) 
     Promise.all(
       articles.map((a) =>
         fetch(`/api/reactions/${encodeURIComponent(a.slug)}`)
-          .then((r) => r.json())
+          .then(okJson<{ reactions?: Record<string, number>; views?: number; count?: number }>)
           .then((data) => [a.slug, (data.reactions ?? {})] as const)
           .catch(() => [a.slug, { heart: INITIAL_LIKES[a.slug] ?? 0 }] as const)
       )
@@ -51,7 +52,7 @@ export default function WritingList({ articles = [] }: { articles: Article[] }) 
     Promise.all(
       articles.map((a) =>
         fetch(`/api/views/${encodeURIComponent(a.slug)}`)
-          .then((r) => r.json())
+          .then(okJson<{ reactions?: Record<string, number>; views?: number; count?: number }>)
           .then((data) => [a.slug, (data.views ?? 0) as number] as const)
           .catch(() => [a.slug, 0] as const)
       )
@@ -70,12 +71,13 @@ export default function WritingList({ articles = [] }: { articles: Article[] }) 
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ type }),
     })
-      .then((r) => r.json())
+      .then(okJson<{ reactions?: Record<string, number>; views?: number; count?: number }>)
       .then((data) => {
-        if (typeof data.count === "number") {
+        const count = data.count;
+        if (typeof count === "number") {
           setReactionCounts((prev) => ({
             ...prev,
-            [slug]: { ...(prev[slug] ?? {}), [type]: data.count },
+            [slug]: { ...(prev[slug] ?? {}), [type]: count },
           }));
         }
       })

@@ -1,4 +1,5 @@
 "use client";
+import { okJson } from "@/lib/okJson";
 import { useState, useEffect, useRef, useCallback } from "react";
 
 const REACTIONS = [
@@ -24,7 +25,7 @@ export default function ReactionBar({ slug }: { slug: string }) {
 
   useEffect(() => {
     fetch(`/api/reactions/${encodeURIComponent(slug)}`)
-      .then((r) => r.json())
+      .then(okJson<{ reactions?: Record<string, number>; count?: number }>)
       .then((data) => setCounts(data.reactions ?? {}))
       .catch(() => setCounts({}));
   }, [slug]);
@@ -61,10 +62,11 @@ export default function ReactionBar({ slug }: { slug: string }) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ type }),
     })
-      .then((r) => r.json())
+      .then(okJson<{ count?: number }>)
       .then((data) => {
-        if (typeof data.count === "number") {
-          setCounts((prev) => ({ ...prev, [type]: data.count }));
+        const count = data.count;
+        if (typeof count === "number") {
+          setCounts((prev) => ({ ...prev, [type]: count }));
         }
       })
       .catch(() => {
