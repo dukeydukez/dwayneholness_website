@@ -62,7 +62,7 @@ export default function PrivacyPage() {
             marginBottom: "1.5rem",
           }}
         >
-          Effective December 16, 2026
+          Effective December 31, 2026
         </p>
         <h1
           style={{

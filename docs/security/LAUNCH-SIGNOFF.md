@@ -16,7 +16,7 @@ Gate 1 note: no `SECURITY-PLAN.md` was written before Route B was built. This si
 - [x] Each role tested: **not applicable.** There is no login and there are no roles.
 - [ ] Retention: enquiries are kept 24 months after last contact. **Open:** the deletion runs by hand once a year in Gmail and isn't scheduled yet.
 - [ ] Keyboard and screen-reader pass (WCAG 2.2 AA). Keyboard and automated checks: done. **Open:** a short VoiceOver pass by Dwayne. Formula escaping for exports: not applicable, nothing is exported.
-- [ ] Privacy page live; privacy contact named. The page is written and approved, and the contact is dwayne@corexcreative.com. **Open:** set the effective date to launch day; the page goes live with Route B.
+- [ ] Privacy page live; privacy contact named. The page is written and approved, the contact is dwayne@corexcreative.com, and the effective date is set to the launch day, December 31, 2026. **Open:** the page goes live with Route B.
 - [x] Pen test: **not needed.** The site holds no data on minors, finances, health or pastoral notes, and has no admin roles or payments.
 - [x] `INCIDENTS.md` created (`docs/security/INCIDENTS.md`)
 
@@ -24,7 +24,7 @@ Gate 1 note: no `SECURITY-PLAN.md` was written before Route B was built. This si
 
 1. Set these in Vercel, **Production**, marked Sensitive: `TURNSTILE_SECRET_KEY`, `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`, `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`. Also `NEXT_PUBLIC_TURNSTILE_SITE_KEY` (public by design). Without the first three, the form refuses every enquiry. That's deliberate: it won't run without its spam guards.
 2. In Cloudflare Turnstile, allow only `dwayneholness.com` and `www.dwayneholness.com`.
-3. Set the privacy page's effective date to launch day.
+3. Launch is December 31, 2026; the privacy page already says so. If the date moves, change it to match.
 4. VoiceOver pass: on the homepage, press Cmd+F5, Tab through the enquiry form, and submit it empty. Each field should say what it asks for, and the error should be read out.
 5. Add a yearly reminder to clear Gmail enquiries older than 24 months.
 6. After deploy: run `launch-check.sh` with the live URL to check the headers, then send one real enquiry and confirm it arrives untagged.

@@ -17,6 +17,10 @@ describe("privacy page matches what the site actually does", () => {
     }
   })
 
+  it("takes effect on the Route B launch day", () => {
+    expect(page).toContain("Effective December 31, 2026")
+  })
+
   it("follows the site's house style: no em dashes", () => {
     expect(page).not.toContain("—")
   })
