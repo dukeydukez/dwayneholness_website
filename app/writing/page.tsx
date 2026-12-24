@@ -1,32 +1,41 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import WritingList from "./WritingList";
-import { PAGE_SIZE, writingPageHref } from "@/lib/writingPages";
+import { PAGE_SIZE, isFilteredView, parseWritingView, writingPageHref } from "@/lib/writingPages";
 import { getAllArticles } from "@/lib/articles";
 
-type Props = { searchParams: Promise<{ page?: string | string[] }> };
+type Props = {
+  searchParams: Promise<{ page?: string | string[]; tag?: string | string[]; sort?: string | string[] }>;
+};
 
-/** `?page=N` as a whole number; anything else (missing, junk, < 1) is page 1. */
-function parsePage(raw: string | string[] | undefined): number {
-  const value = Array.isArray(raw) ? raw[0] : raw;
-  const n = Number(value);
-  return Number.isInteger(n) && n >= 1 ? n : 1;
-}
+const DESCRIPTION =
+  "Essays and thinking from Dwayne Holness on filmmaking, brand strategy, and creative entrepreneurship.";
 
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
-  const page = parsePage((await searchParams).page);
+  const view = parseWritingView(await searchParams);
+
+  // A tag or sort is the same articles reshuffled: point Google at the plain list instead.
+  if (isFilteredView(view)) {
+    return {
+      title: view.tag ? `Thoughts on ${view.tag} | Dwayne Holness` : "Thoughts | Dwayne Holness",
+      description: DESCRIPTION,
+      alternates: { canonical: "/writing" },
+      robots: { index: false, follow: true },
+    };
+  }
+
   return {
-    title: page === 1 ? "Thoughts | Dwayne Holness" : `Thoughts, page ${page} | Dwayne Holness`,
-    description:
-      "Essays and thinking from Dwayne Holness on filmmaking, brand strategy, and creative entrepreneurship.",
-    alternates: { canonical: writingPageHref(page) },
+    title: view.page === 1 ? "Thoughts | Dwayne Holness" : `Thoughts, page ${view.page} | Dwayne Holness`,
+    description: DESCRIPTION,
+    alternates: { canonical: writingPageHref(view.page) },
   };
 }
 
 export default async function WritingPage({ searchParams }: Props) {
-  const page = parsePage((await searchParams).page);
+  const view = parseWritingView(await searchParams);
   const articles = getAllArticles();
+  // Past-the-end is judged on the full list; the client clamps a filtered list to its last page.
   const totalPages = Math.max(1, Math.ceil(articles.length / PAGE_SIZE));
-  if (page > totalPages) notFound();
-  return <WritingList articles={articles} page={page} />;
+  if (view.page > totalPages) notFound();
+  return <WritingList articles={articles} view={view} />;
 }

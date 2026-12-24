@@ -8,7 +8,7 @@ import type { Article } from "@/lib/articles";
 import { INITIAL_LIKES } from "@/lib/likes";
 import { formatDisplayDate } from "@/lib/dates";
 import { monoLabel } from "@/lib/ui/monoLabel";
-import { PAGE_SIZE, writingPageHref } from "@/lib/writingPages";
+import { PAGE_SIZE, WRITING_TAGS, writingHref, type WritingTag, type WritingView } from "@/lib/writingPages";
 
 /** Render a title string with \n line breaks. *Highlight* markers render as plain text (Route B: no accent words). */
 function renderInlineTitle(text: string): React.ReactNode {
@@ -25,13 +25,19 @@ function renderInlineTitle(text: string): React.ReactNode {
 
 const ease = [0.25, 0.46, 0.45, 0.94] as const;
 
-type SortMode = "recent" | "popular";
-
-/** `page` comes from `?page=N`, read on the server, so every page has a crawlable URL. */
-export default function WritingList({ articles = [], page: requestedPage = 1 }: { articles: Article[]; page?: number }) {
+/**
+ * Page, tag and sort all come from the URL (read on the server), so every page has a
+ * crawlable address and Back, reload and shared links restore the same view.
+ */
+export default function WritingList({
+  articles = [],
+  view = { page: 1, tag: null, sort: "recent" },
+}: {
+  articles: Article[];
+  view?: WritingView;
+}) {
   const router = useRouter();
-  const [activeTag, setActiveTag] = useState<string | null>(null);
-  const [sortMode, setSortMode] = useState<SortMode>("recent");
+  const { page: requestedPage, tag: activeTag, sort: sortMode } = view;
   // slug → { heart: N, fire: N, lightbulb: N, accurate: N }
   const [reactionCounts, setReactionCounts] = useState<Record<string, Record<string, number>>>({});
   const [viewCounts, setViewCounts] = useState<Record<string, number>>({});
@@ -95,8 +101,6 @@ export default function WritingList({ articles = [], page: requestedPage = 1 }: 
       });
   }
 
-  const allTags = ["Founder-Led Content", "Thought Leadership", "Entrepreneurship", "Brand Strategy", "Strategy", "Filmmaking"];
-
   const filtered = activeTag
     ? articles.filter((a) => a.tags.includes(activeTag))
     : articles;
@@ -117,18 +121,15 @@ export default function WritingList({ articles = [], page: requestedPage = 1 }: 
   const page = Math.min(requestedPage, totalPages);
   const paginated = sorted.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
-  function backToFirstPage() {
-    if (requestedPage !== 1) router.push(writingPageHref(1), { scroll: false });
+  // The pager keeps the reader's tag and sort; a new tag or sort starts again at page 1.
+  const pageHref = (p: number) => writingHref({ tag: activeTag, sort: sortMode, page: p });
+
+  function handleTagChange(tag: WritingTag | null) {
+    router.push(writingHref({ tag, sort: sortMode }), { scroll: false });
   }
 
-  function handleTagChange(tag: string | null) {
-    setActiveTag(tag);
-    backToFirstPage();
-  }
-
-  function handleSortChange(mode: SortMode) {
-    setSortMode(mode);
-    backToFirstPage();
+  function handleSortChange(mode: WritingView["sort"]) {
+    router.push(writingHref({ tag: activeTag, sort: mode }), { scroll: false });
   }
 
   const pagerEdgeStyle = (disabled: boolean) => ({
@@ -211,13 +212,14 @@ export default function WritingList({ articles = [], page: requestedPage = 1 }: 
       >
         {/* Tag filters */}
         <div style={{ display: "flex", gap: "0.625rem", flexWrap: "wrap" }}>
-          <button onClick={() => handleTagChange(null)} className="rb-press" style={sortBtnStyle(activeTag === null)}>
+          <button onClick={() => handleTagChange(null)} aria-pressed={activeTag === null} className="rb-press" style={sortBtnStyle(activeTag === null)}>
             All
           </button>
-          {allTags.map((tag) => (
+          {WRITING_TAGS.map((tag) => (
             <button
               key={tag}
               onClick={() => handleTagChange(activeTag === tag ? null : tag)}
+              aria-pressed={activeTag === tag}
               className="rb-press" style={sortBtnStyle(activeTag === tag)}
             >
               {tag}
@@ -227,10 +229,10 @@ export default function WritingList({ articles = [], page: requestedPage = 1 }: 
 
         {/* Sort toggle */}
         <div style={{ display: "flex", gap: "0.5rem" }}>
-          <button onClick={() => handleSortChange("recent")} className="rb-press" style={sortBtnStyle(sortMode === "recent")}>
+          <button onClick={() => handleSortChange("recent")} aria-pressed={sortMode === "recent"} className="rb-press" style={sortBtnStyle(sortMode === "recent")}>
             Recent
           </button>
-          <button onClick={() => handleSortChange("popular")} className="rb-press" style={sortBtnStyle(sortMode === "popular")}>
+          <button onClick={() => handleSortChange("popular")} aria-pressed={sortMode === "popular"} className="rb-press" style={sortBtnStyle(sortMode === "popular")}>
             Popular
           </button>
         </div>
@@ -367,7 +369,7 @@ export default function WritingList({ articles = [], page: requestedPage = 1 }: 
                 ← Prev
               </span>
             ) : (
-              <Link href={writingPageHref(page - 1)} rel="prev" className="rb-press rb-pager__prev" style={pagerEdgeStyle(false)}>
+              <Link href={pageHref(page - 1)} rel="prev" className="rb-press rb-pager__prev" style={pagerEdgeStyle(false)}>
                 ← Prev
               </Link>
             )}
@@ -376,7 +378,7 @@ export default function WritingList({ articles = [], page: requestedPage = 1 }: 
               {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
                 <Link
                   key={p}
-                  href={writingPageHref(p)}
+                  href={pageHref(p)}
                   className="rb-press"
                   aria-current={p === page ? "page" : undefined}
                   aria-label={`Page ${p}`}
@@ -404,7 +406,7 @@ export default function WritingList({ articles = [], page: requestedPage = 1 }: 
                 Next →
               </span>
             ) : (
-              <Link href={writingPageHref(page + 1)} rel="next" className="rb-press rb-pager__next" style={pagerEdgeStyle(false)}>
+              <Link href={pageHref(page + 1)} rel="next" className="rb-press rb-pager__next" style={pagerEdgeStyle(false)}>
                 Next →
               </Link>
             )}
