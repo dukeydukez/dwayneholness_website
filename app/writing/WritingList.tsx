@@ -1,12 +1,14 @@
 "use client";
 import { okJson } from "@/lib/okJson";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import type { Article } from "@/lib/articles";
 import { INITIAL_LIKES } from "@/lib/likes";
 import { formatDisplayDate } from "@/lib/dates";
 import { monoLabel } from "@/lib/ui/monoLabel";
+import { PAGE_SIZE, writingPageHref } from "@/lib/writingPages";
 
 /** Render a title string with \n line breaks. *Highlight* markers render as plain text (Route B: no accent words). */
 function renderInlineTitle(text: string): React.ReactNode {
@@ -22,38 +24,43 @@ function renderInlineTitle(text: string): React.ReactNode {
 }
 
 const ease = [0.25, 0.46, 0.45, 0.94] as const;
-const PAGE_SIZE = 5;
 
 type SortMode = "recent" | "popular";
 
-export default function WritingList({ articles = [] }: { articles: Article[] }) {
+/** `page` comes from `?page=N`, read on the server, so every page has a crawlable URL. */
+export default function WritingList({ articles = [], page: requestedPage = 1 }: { articles: Article[]; page?: number }) {
+  const router = useRouter();
   const [activeTag, setActiveTag] = useState<string | null>(null);
-  const [page, setPage] = useState(1);
   const [sortMode, setSortMode] = useState<SortMode>("recent");
   // slug → { heart: N, fire: N, lightbulb: N, accurate: N }
   const [reactionCounts, setReactionCounts] = useState<Record<string, Record<string, number>>>({});
   const [viewCounts, setViewCounts] = useState<Record<string, number>>({});
 
+  // A page click re-renders on the server and hands over a new `articles` array with the
+  // same slugs. Keying the fetch on the slugs keeps it to one round per visit.
+  const slugKey = articles.map((a) => a.slug).join("|");
+
   // Fetch all reaction counts and view counts
   useEffect(() => {
+    const slugs = slugKey ? slugKey.split("|") : [];
     Promise.all(
-      articles.map((a) =>
-        fetch(`/api/reactions/${encodeURIComponent(a.slug)}`)
+      slugs.map((slug) =>
+        fetch(`/api/reactions/${encodeURIComponent(slug)}`)
           .then(okJson<{ reactions?: Record<string, number>; views?: number; count?: number }>)
-          .then((data) => [a.slug, (data.reactions ?? {})] as const)
-          .catch(() => [a.slug, { heart: INITIAL_LIKES[a.slug] ?? 0 }] as const)
+          .then((data) => [slug, (data.reactions ?? {})] as const)
+          .catch(() => [slug, { heart: INITIAL_LIKES[slug] ?? 0 }] as const)
       )
     ).then((pairs) => setReactionCounts(Object.fromEntries(pairs)));
 
     Promise.all(
-      articles.map((a) =>
-        fetch(`/api/views/${encodeURIComponent(a.slug)}`)
+      slugs.map((slug) =>
+        fetch(`/api/views/${encodeURIComponent(slug)}`)
           .then(okJson<{ reactions?: Record<string, number>; views?: number; count?: number }>)
-          .then((data) => [a.slug, (data.views ?? 0) as number] as const)
-          .catch(() => [a.slug, 0] as const)
+          .then((data) => [slug, (data.views ?? 0) as number] as const)
+          .catch(() => [slug, 0] as const)
       )
     ).then((pairs) => setViewCounts(Object.fromEntries(pairs)));
-  }, [articles]);
+  }, [slugKey]);
 
   function handleListReaction(slug: string, type: string, e: React.MouseEvent) {
     e.preventDefault();
@@ -105,23 +112,38 @@ export default function WritingList({ articles = [] }: { articles: Article[] }) 
       })
     : filtered; // already sorted by date from server
 
-  const totalPages = Math.ceil(sorted.length / PAGE_SIZE);
+  const totalPages = Math.max(1, Math.ceil(sorted.length / PAGE_SIZE));
+  // A tag filter can leave fewer pages than the URL asks for.
+  const page = Math.min(requestedPage, totalPages);
   const paginated = sorted.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
-  function changePage(next: number) {
-    setPage(next);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+  function backToFirstPage() {
+    if (requestedPage !== 1) router.push(writingPageHref(1), { scroll: false });
   }
 
   function handleTagChange(tag: string | null) {
     setActiveTag(tag);
-    setPage(1);
+    backToFirstPage();
   }
 
   function handleSortChange(mode: SortMode) {
     setSortMode(mode);
-    setPage(1);
+    backToFirstPage();
   }
+
+  const pagerEdgeStyle = (disabled: boolean) => ({
+    ...monoLabel,
+    display: "inline-flex",
+    alignItems: "center",
+    justifyContent: "center",
+    minHeight: "2.75rem",
+    padding: "0 1.25rem",
+    border: "1px solid",
+    borderColor: disabled ? "var(--line)" : "var(--paper-faint)",
+    color: "var(--cream-dim)",
+    backgroundColor: "transparent",
+    textDecoration: "none",
+  });
 
   const sortBtnStyle = (active: boolean) => ({
     ...monoLabel,
@@ -340,64 +362,52 @@ export default function WritingList({ articles = [] }: { articles: Article[] }) 
         {/* Pagination */}
         {totalPages > 1 && (
           <nav className="rb-pager" aria-label="Pages">
-            <button
-              onClick={() => changePage(page - 1)}
-              disabled={page === 1}
-              className="rb-press rb-pager__prev"
-              style={{
-                ...monoLabel,
-                minHeight: "2.75rem",
-                padding: "0 1.25rem",
-                border: "1px solid",
-                borderColor: page === 1 ? "var(--line)" : "var(--paper-faint)",
-                color: "var(--cream-dim)",
-                backgroundColor: "transparent",
-                cursor: page === 1 ? "default" : "pointer",
-              }}
-            >
-              ← Prev
-            </button>
+            {page === 1 ? (
+              <span aria-disabled="true" className="rb-press rb-pager__prev" style={pagerEdgeStyle(true)}>
+                ← Prev
+              </span>
+            ) : (
+              <Link href={writingPageHref(page - 1)} rel="prev" className="rb-press rb-pager__prev" style={pagerEdgeStyle(false)}>
+                ← Prev
+              </Link>
+            )}
 
             <div className="rb-pager__nums">
               {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
-                <button
+                <Link
                   key={p}
-                  onClick={() => changePage(p)}
+                  href={writingPageHref(p)}
                   className="rb-press"
                   aria-current={p === page ? "page" : undefined}
+                  aria-label={`Page ${p}`}
                   style={{
                     ...monoLabel,
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "center",
                     width: "2.75rem",
                     height: "2.75rem",
                     border: "1px solid",
                     borderColor: p === page ? "var(--paper)" : "var(--paper-faint)",
                     color: p === page ? "var(--ink)" : "var(--cream-dim)",
                     backgroundColor: p === page ? "var(--paper)" : "transparent",
-                    cursor: "pointer",
+                    textDecoration: "none",
                   }}
                 >
                   {p}
-                </button>
+                </Link>
               ))}
             </div>
 
-            <button
-              onClick={() => changePage(page + 1)}
-              disabled={page === totalPages}
-              className="rb-press rb-pager__next"
-              style={{
-                ...monoLabel,
-                minHeight: "2.75rem",
-                padding: "0 1.25rem",
-                border: "1px solid",
-                borderColor: page === totalPages ? "var(--line)" : "var(--paper-faint)",
-                color: "var(--cream-dim)",
-                backgroundColor: "transparent",
-                cursor: page === totalPages ? "default" : "pointer",
-              }}
-            >
-              Next →
-            </button>
+            {page === totalPages ? (
+              <span aria-disabled="true" className="rb-press rb-pager__next" style={pagerEdgeStyle(true)}>
+                Next →
+              </span>
+            ) : (
+              <Link href={writingPageHref(page + 1)} rel="next" className="rb-press rb-pager__next" style={pagerEdgeStyle(false)}>
+                Next →
+              </Link>
+            )}
           </nav>
         )}
       </div>

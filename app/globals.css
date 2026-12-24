@@ -144,6 +144,9 @@
 .rb-press:disabled,
 .rb-press:disabled:hover { opacity: 0.4; }
 .rb-press:disabled:active { transform: none; }
+.rb-press[aria-disabled="true"],
+.rb-press[aria-disabled="true"]:hover { opacity: 0.4; }
+.rb-press[aria-disabled="true"]:active { transform: none; }
 /* Writing list: post rows and pager, single column on narrow screens */
 .rb-post {
   display: grid; grid-template-columns: 4rem 1fr auto; gap: 2rem; align-items: start;
