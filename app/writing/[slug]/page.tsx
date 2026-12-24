@@ -71,6 +71,7 @@ export async function generateMetadata({
   return {
     title: `${article.title.replace(/\*/g, "")} | Dwayne Holness`,
     description: article.excerpt,
+    alternates: { canonical: `/writing/${slug}` },
   };
 }
 
