@@ -131,6 +131,15 @@ export async function generateMetadata({
   return {
     title: `${project.title} | Dwayne Holness`,
     description: project.overview,
+    alternates: { canonical: `/work/${slug}` },
+    openGraph: {
+      title: `${project.title} | Dwayne Holness`,
+      description: project.overview,
+      url: `https://dwayneholness.com/work/${slug}`,
+      siteName: "Dwayne Holness",
+      type: "website",
+      images: [{ url: "https://dwayneholness.com/images/og-route-b.jpg", width: 1200, height: 630, alt: project.title }],
+    },
   };
 }
 

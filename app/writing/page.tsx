@@ -28,6 +28,14 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
     title: view.page === 1 ? "Thoughts | Dwayne Holness" : `Thoughts, page ${view.page} | Dwayne Holness`,
     description: DESCRIPTION,
     alternates: { canonical: writingPageHref(view.page) },
+    openGraph: {
+      title: "Thoughts | Dwayne Holness",
+      description: DESCRIPTION,
+      url: `https://dwayneholness.com${writingPageHref(view.page)}`,
+      siteName: "Dwayne Holness",
+      type: "website",
+      images: [{ url: "https://dwayneholness.com/images/og-route-b.jpg", width: 1200, height: 630, alt: "Thoughts by Dwayne Holness" }],
+    },
   };
 }
 

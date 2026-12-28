@@ -64,10 +64,19 @@ export async function generateMetadata({
   const { slug } = await params;
   const article = getArticleBySlug(slug);
   if (!article) return {};
+  const title = `${article.title.replace(/\*/g, "")} | Dwayne Holness`;
   return {
-    title: `${article.title.replace(/\*/g, "")} | Dwayne Holness`,
+    title,
     description: article.excerpt,
     alternates: { canonical: `/writing/${slug}` },
+    openGraph: {
+      title,
+      description: article.excerpt,
+      url: `https://dwayneholness.com/writing/${slug}`,
+      siteName: "Dwayne Holness",
+      type: "article",
+      images: [{ url: "https://dwayneholness.com/images/og-route-b.jpg", width: 1200, height: 630, alt: title }],
+    },
   };
 }
 
