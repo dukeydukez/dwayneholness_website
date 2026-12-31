@@ -1,10 +1,12 @@
 "use client";
 import { okJson } from "@/lib/okJson";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import type { Article } from "@/lib/articles";
 import { INITIAL_LIKES } from "@/lib/likes";
+import { PAGE_SIZE, WRITING_TAGS, writingHref, type WritingTag, type WritingView } from "@/lib/writingPages";
 
 /** Render a title string that may contain *highlighted* segments and \n line breaks. */
 function renderInlineTitle(text: string): React.ReactNode {
@@ -26,38 +28,49 @@ function renderInlineTitle(text: string): React.ReactNode {
 }
 
 const ease = [0.25, 0.46, 0.45, 0.94] as const;
-const PAGE_SIZE = 5;
 
-type SortMode = "recent" | "popular";
-
-export default function WritingList({ articles = [] }: { articles: Article[] }) {
-  const [activeTag, setActiveTag] = useState<string | null>(null);
-  const [page, setPage] = useState(1);
-  const [sortMode, setSortMode] = useState<SortMode>("recent");
+/**
+ * Page, tag and sort all come from the URL (read on the server), so every page has a
+ * crawlable address and Back, reload and shared links restore the same view.
+ */
+export default function WritingList({
+  articles = [],
+  view = { page: 1, tag: null, sort: "recent" },
+}: {
+  articles: Article[];
+  view?: WritingView;
+}) {
+  const router = useRouter();
+  const { page: requestedPage, tag: activeTag, sort: sortMode } = view;
   // slug → { heart: N, fire: N, lightbulb: N, accurate: N }
   const [reactionCounts, setReactionCounts] = useState<Record<string, Record<string, number>>>({});
   const [viewCounts, setViewCounts] = useState<Record<string, number>>({});
 
+  // A page click re-renders on the server and hands over a new `articles` array with the
+  // same slugs. Keying the fetch on the slugs keeps it to one round per visit.
+  const slugKey = articles.map((a) => a.slug).join("|");
+
   // Fetch all reaction counts and view counts
   useEffect(() => {
+    const slugs = slugKey ? slugKey.split("|") : [];
     Promise.all(
-      articles.map((a) =>
-        fetch(`/api/reactions/${encodeURIComponent(a.slug)}`)
+      slugs.map((slug) =>
+        fetch(`/api/reactions/${encodeURIComponent(slug)}`)
           .then(okJson<{ reactions?: Record<string, number>; views?: number; count?: number }>)
-          .then((data) => [a.slug, (data.reactions ?? {})] as const)
-          .catch(() => [a.slug, { heart: INITIAL_LIKES[a.slug] ?? 0 }] as const)
+          .then((data) => [slug, (data.reactions ?? {})] as const)
+          .catch(() => [slug, { heart: INITIAL_LIKES[slug] ?? 0 }] as const)
       )
     ).then((pairs) => setReactionCounts(Object.fromEntries(pairs)));
 
     Promise.all(
-      articles.map((a) =>
-        fetch(`/api/views/${encodeURIComponent(a.slug)}`)
+      slugs.map((slug) =>
+        fetch(`/api/views/${encodeURIComponent(slug)}`)
           .then(okJson<{ reactions?: Record<string, number>; views?: number; count?: number }>)
-          .then((data) => [a.slug, (data.views ?? 0) as number] as const)
-          .catch(() => [a.slug, 0] as const)
+          .then((data) => [slug, (data.views ?? 0) as number] as const)
+          .catch(() => [slug, 0] as const)
       )
     ).then((pairs) => setViewCounts(Object.fromEntries(pairs)));
-  }, [articles]);
+  }, [slugKey]);
 
   function handleListReaction(slug: string, type: string, e: React.MouseEvent) {
     e.preventDefault();
@@ -92,8 +105,6 @@ export default function WritingList({ articles = [] }: { articles: Article[] }) 
       });
   }
 
-  const allTags = ["Founder-Led Content", "Thought Leadership", "Entrepreneurship", "Brand Strategy", "Strategy", "Filmmaking"];
-
   const filtered = activeTag
     ? articles.filter((a) => a.tags.includes(activeTag))
     : articles;
@@ -109,22 +120,20 @@ export default function WritingList({ articles = [] }: { articles: Article[] }) 
       })
     : filtered; // already sorted by date from server
 
-  const totalPages = Math.ceil(sorted.length / PAGE_SIZE);
+  const totalPages = Math.max(1, Math.ceil(sorted.length / PAGE_SIZE));
+  // A tag filter can leave fewer pages than the URL asks for.
+  const page = Math.min(requestedPage, totalPages);
   const paginated = sorted.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
-  function changePage(next: number) {
-    setPage(next);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+  // The pager keeps the reader's tag and sort; a new tag or sort starts again at page 1.
+  const pageHref = (p: number) => writingHref({ tag: activeTag, sort: sortMode, page: p });
+
+  function handleTagChange(tag: WritingTag | null) {
+    router.push(writingHref({ tag, sort: sortMode }), { scroll: false });
   }
 
-  function handleTagChange(tag: string | null) {
-    setActiveTag(tag);
-    setPage(1);
-  }
-
-  function handleSortChange(mode: SortMode) {
-    setSortMode(mode);
-    setPage(1);
+  function handleSortChange(mode: WritingView["sort"]) {
+    router.push(writingHref({ tag: activeTag, sort: mode }), { scroll: false });
   }
 
   const sortBtnStyle = (active: boolean) => ({
@@ -138,6 +147,21 @@ export default function WritingList({ articles = [] }: { articles: Article[] }) 
     color: active ? "var(--gold)" : "var(--cream-dim)",
     backgroundColor: active ? "rgba(201,168,76,0.08)" : "transparent",
     cursor: "pointer" as const,
+    transition: "all 0.2s ease",
+  });
+
+  const pagerEdgeStyle = (enabled: boolean) => ({
+    fontSize: "0.6875rem" as const,
+    letterSpacing: "0.14em",
+    textTransform: "uppercase" as const,
+    fontWeight: 600,
+    padding: "0.5rem 1.25rem",
+    textDecoration: "none" as const,
+    border: "1px solid",
+    borderColor: enabled ? "rgba(200,194,180,0.25)" : "rgba(200,194,180,0.1)",
+    color: enabled ? "var(--cream-dim)" : "rgba(200,194,180,0.25)",
+    backgroundColor: "transparent",
+    cursor: enabled ? ("pointer" as const) : ("default" as const),
     transition: "all 0.2s ease",
   });
 
@@ -206,13 +230,14 @@ export default function WritingList({ articles = [] }: { articles: Article[] }) 
       >
         {/* Tag filters */}
         <div style={{ display: "flex", gap: "0.625rem", flexWrap: "wrap" }}>
-          <button onClick={() => handleTagChange(null)} style={sortBtnStyle(activeTag === null)}>
+          <button onClick={() => handleTagChange(null)} aria-pressed={activeTag === null} style={sortBtnStyle(activeTag === null)}>
             All
           </button>
-          {allTags.map((tag) => (
+          {WRITING_TAGS.map((tag) => (
             <button
               key={tag}
               onClick={() => handleTagChange(activeTag === tag ? null : tag)}
+              aria-pressed={activeTag === tag}
               style={sortBtnStyle(activeTag === tag)}
             >
               {tag}
@@ -222,10 +247,10 @@ export default function WritingList({ articles = [] }: { articles: Article[] }) 
 
         {/* Sort toggle */}
         <div style={{ display: "flex", gap: "0.5rem" }}>
-          <button onClick={() => handleSortChange("recent")} style={sortBtnStyle(sortMode === "recent")}>
+          <button onClick={() => handleSortChange("recent")} aria-pressed={sortMode === "recent"} style={sortBtnStyle(sortMode === "recent")}>
             Recent
           </button>
-          <button onClick={() => handleSortChange("popular")} style={sortBtnStyle(sortMode === "popular")}>
+          <button onClick={() => handleSortChange("popular")} aria-pressed={sortMode === "popular"} style={sortBtnStyle(sortMode === "popular")}>
             Popular
           </button>
         </div>
@@ -389,36 +414,32 @@ export default function WritingList({ articles = [] }: { articles: Article[] }) 
               borderTop: "1px solid rgba(200,194,180,0.08)",
             }}
           >
-            <button
-              onClick={() => changePage(page - 1)}
-              disabled={page === 1}
-              style={{
-                fontSize: "0.6875rem",
-                letterSpacing: "0.14em",
-                textTransform: "uppercase",
-                fontWeight: 600,
-                padding: "0.5rem 1.25rem",
-                border: "1px solid",
-                borderColor: page === 1 ? "rgba(200,194,180,0.1)" : "rgba(200,194,180,0.25)",
-                color: page === 1 ? "rgba(200,194,180,0.25)" : "var(--cream-dim)",
-                backgroundColor: "transparent",
-                cursor: page === 1 ? "default" : "pointer",
-                transition: "all 0.2s ease",
-              }}
-            >
-              ← Prev
-            </button>
+            {page > 1 ? (
+              <Link href={pageHref(page - 1)} rel="prev" style={pagerEdgeStyle(true)}>
+                ← Prev
+              </Link>
+            ) : (
+              <span aria-disabled="true" style={pagerEdgeStyle(false)}>
+                ← Prev
+              </span>
+            )}
 
             <div style={{ display: "flex", gap: "0.5rem" }}>
               {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
-                <button
+                <Link
                   key={p}
-                  onClick={() => changePage(p)}
+                  href={pageHref(p)}
+                  aria-current={p === page ? "page" : undefined}
+                  aria-label={`Page ${p}`}
                   style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "center",
                     width: "2rem",
                     height: "2rem",
                     fontSize: "0.75rem",
                     fontWeight: 600,
+                    textDecoration: "none",
                     border: "1px solid",
                     borderColor: p === page ? "var(--gold)" : "rgba(200,194,180,0.15)",
                     color: p === page ? "var(--gold)" : "var(--cream-dim)",
@@ -428,29 +449,19 @@ export default function WritingList({ articles = [] }: { articles: Article[] }) 
                   }}
                 >
                   {p}
-                </button>
+                </Link>
               ))}
             </div>
 
-            <button
-              onClick={() => changePage(page + 1)}
-              disabled={page === totalPages}
-              style={{
-                fontSize: "0.6875rem",
-                letterSpacing: "0.14em",
-                textTransform: "uppercase",
-                fontWeight: 600,
-                padding: "0.5rem 1.25rem",
-                border: "1px solid",
-                borderColor: page === totalPages ? "rgba(200,194,180,0.1)" : "rgba(200,194,180,0.25)",
-                color: page === totalPages ? "rgba(200,194,180,0.25)" : "var(--cream-dim)",
-                backgroundColor: "transparent",
-                cursor: page === totalPages ? "default" : "pointer",
-                transition: "all 0.2s ease",
-              }}
-            >
-              Next →
-            </button>
+            {page < totalPages ? (
+              <Link href={pageHref(page + 1)} rel="next" style={pagerEdgeStyle(true)}>
+                Next →
+              </Link>
+            ) : (
+              <span aria-disabled="true" style={pagerEdgeStyle(false)}>
+                Next →
+              </span>
+            )}
           </div>
         )}
       </div>
