@@ -17,7 +17,7 @@ This is Corex OS, the AI operating system I built to run Corex Creative. And aft
 
 ## How we got here
 
-Corex Creative bills over $2M a year. We produce documentary-style brand films, run content systems for founders, and build brand strategy for companies that need positioning, not just pretty pictures. We're good at the creative work. We were drowning in the operational work.
+At Corex Creative we produce documentary-style brand films, run content systems for founders, and build brand strategy for companies that need positioning, not just pretty pictures. We're good at the creative work. We were drowning in the operational work.
 
 Proposals. Invoices. Contracts. Content calendars. Lead prospecting. Client reports. Pipeline tracking. Every agency knows the feeling: you got into this to do creative work, and you spend 60% of your time on everything but.
 
@@ -51,7 +51,7 @@ Before Corex OS, our annual tool stack cost roughly $30,000. Project management 
 
 More importantly, the time savings compound. When a skill generates a proposal in four minutes instead of two hours, that's not just efficiency. That's capacity. That's one more client you can serve without hiring. That's margin.
 
-We run a $2M agency with zero project managers. The system is the project manager.
+We run an agency with zero project managers. The system is the project manager.
 
 ## Why I'm releasing it
 
