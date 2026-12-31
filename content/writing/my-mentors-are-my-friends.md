@@ -1,5 +1,5 @@
 ---
-title: "My Mentors Are My Friends"
+title: "My Mentors Are My *Friends*"
 date: "29 December 2026"
 readTime: "4 min read"
 category: "Leadership"

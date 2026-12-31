@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
+import { hasTitleAccent } from "./titleAccent";
 
 const CONTENT_DIR = path.join(process.cwd(), "content/writing");
 
@@ -31,6 +32,11 @@ function validateFrontmatter(data: unknown, slug: string): ArticleFrontmatter {
   }
   if (!Array.isArray(d.tags)) {
     throw new Error(`Article "${slug}" has invalid "tags" — expected an array`);
+  }
+  if (!hasTitleAccent(String(d.title))) {
+    throw new Error(
+      `Article "${slug}" title has no *key word* marker for the gold accent: wrap one word or phrase in asterisks`
+    );
   }
   return d as unknown as ArticleFrontmatter;
 }

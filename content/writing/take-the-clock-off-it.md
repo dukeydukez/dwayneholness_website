@@ -1,5 +1,5 @@
 ---
-title: "Take the clock off it"
+title: "Take the *clock* off it"
 date: "22 December 2026"
 readTime: "4 min read"
 category: "Entrepreneurship"

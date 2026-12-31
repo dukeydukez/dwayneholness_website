@@ -1,5 +1,5 @@
 ---
-title: "The part of running a business nobody films"
+title: "The part of running a business *nobody films*"
 date: "10 December 2026"
 readTime: "4 min read"
 category: "Leadership"

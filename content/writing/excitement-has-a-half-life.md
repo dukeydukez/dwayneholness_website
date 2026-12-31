@@ -1,5 +1,5 @@
 ---
-title: "Excitement Has a Half-Life"
+title: "Excitement Has a *Half-Life*"
 date: "17 November 2026"
 readTime: "5 min read"
 category: "Entrepreneurship"

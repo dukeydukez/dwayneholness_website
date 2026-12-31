@@ -1,5 +1,5 @@
 ---
-title: "Nothing Is Wrong With You"
+title: "Nothing Is *Wrong* With You"
 date: "19 November 2026"
 readTime: "4 min read"
 category: "Leadership"

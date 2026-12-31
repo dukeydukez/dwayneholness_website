@@ -1,5 +1,5 @@
 ---
-title: "Build the Ledger Before the Logo"
+title: "Build the *Ledger* Before the Logo"
 date: "1 December 2026"
 readTime: "5 min read"
 category: "Entrepreneurship"

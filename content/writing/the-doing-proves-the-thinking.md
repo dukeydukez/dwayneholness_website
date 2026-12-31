@@ -1,5 +1,5 @@
 ---
-title: "The Doing Proves the Thinking"
+title: "The Doing *Proves* the Thinking"
 date: "15 December 2026"
 readTime: "4 min read"
 category: "Creative Direction"

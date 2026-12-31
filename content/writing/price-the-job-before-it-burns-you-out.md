@@ -1,5 +1,5 @@
 ---
-title: "Price the Job Before It Burns You Out"
+title: "Price the Job Before It *Burns You Out*"
 date: "3 December 2026"
 readTime: "5 min read"
 category: "Entrepreneurship"

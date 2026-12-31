@@ -1,5 +1,5 @@
 ---
-title: "161 Skills, Zero Project Managers: The AI System Behind a $2M Agency"
+title: "161 Skills, *Zero Project Managers*: The AI System Behind My Agency"
 date: "March 2026"
 readTime: "5 min read"
 category: "Media Infrastructure"
