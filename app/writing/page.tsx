@@ -8,11 +8,14 @@ type Props = {
   searchParams: Promise<{ page?: string | string[]; tag?: string | string[]; sort?: string | string[] }>;
 };
 
+const totalPagesOf = (count: number) => Math.max(1, Math.ceil(count / PAGE_SIZE));
+
 const DESCRIPTION =
   "Essays and thinking from Dwayne Holness on filmmaking, brand strategy, and creative entrepreneurship.";
 
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
   const view = parseWritingView(await searchParams);
+  if (view.page > totalPagesOf(getAllArticles().length)) notFound();
 
   // A tag or sort is the same articles reshuffled: point Google at the plain list instead.
   if (isFilteredView(view)) {
@@ -41,9 +44,10 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 
 export default async function WritingPage({ searchParams }: Props) {
   const view = parseWritingView(await searchParams);
-  const articles = getAllArticles();
+  // The list never shows article bodies, so leave them out of every page payload.
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const articles = getAllArticles().map(({ content: _body, ...card }) => card);
   // Past-the-end is judged on the full list; the client clamps a filtered list to its last page.
-  const totalPages = Math.max(1, Math.ceil(articles.length / PAGE_SIZE));
-  if (view.page > totalPages) notFound();
+  if (view.page > totalPagesOf(articles.length)) notFound();
   return <WritingList articles={articles} view={view} />;
 }

@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import type { Article } from "@/lib/articles";
+
+type ArticleCard = Omit<Article, "content">;
 import { INITIAL_LIKES } from "@/lib/likes";
 import { PAGE_SIZE, WRITING_TAGS, writingHref, type WritingTag, type WritingView } from "@/lib/writingPages";
 
@@ -37,7 +39,7 @@ export default function WritingList({
   articles = [],
   view = { page: 1, tag: null, sort: "recent" },
 }: {
-  articles: Article[];
+  articles: ArticleCard[];
   view?: WritingView;
 }) {
   const router = useRouter();
