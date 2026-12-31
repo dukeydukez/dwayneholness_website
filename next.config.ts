@@ -34,6 +34,13 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // Unpublished articles: send old links to the writing index instead of a 404.
+  async redirects() {
+    return [
+      // Promoted Corex OS, which was shut down 15 Dec 2026. Unpublished 30 Dec 2026.
+      { source: "/writing/161-skills-zero-project-managers", destination: "/writing", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {
